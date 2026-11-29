@@ -29,7 +29,10 @@ class CfgPatches {
             "gm_weapons_launchers_strela",
             "gm_weapons_machinepistols_gm_mp2",
             "gm_characters_ge_characters",
-            "gm_vehicles_air_helicopters_ch53"
+            "gm_vehicles_air_helicopters_ch53",
+            "gm_vehicles_land_wheeled_brdm2",
+            "gm_vehicles_land_wheeled_btr60",
+            "gm_vehicles_land_wheeled_fuchs"
         };
         units[] = {
             "land_gm_euro_bridge_02_20_mainroad",
