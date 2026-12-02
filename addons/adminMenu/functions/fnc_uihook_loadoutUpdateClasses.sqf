@@ -21,20 +21,22 @@ params ["_factionListCtrl", "_lbCurSel"];
 
 private _currFaction = _factionListCtrl lbText _lbCurSel;
 private _missionConfigPath = EGVAR(assignGear,customLoadoutPaths) getOrDefault [_currFaction, missionConfigFile >> "CfgLoadouts" >> _currFaction, true];
-private _loadOutList = (ctrlParentControlsGroup _factionListCtrl) controlsGroupCtrl POTATO_LOADOUTS_LOADOUT_SELECT;
-lbClear _loadOutList;
+private _loadOutListCtrl = (ctrlParentControlsGroup _factionListCtrl) controlsGroupCtrl POTATO_LOADOUTS_LOADOUT_SELECT;
+lbClear _loadOutListCtrl;
 private _cfgVehicles = configFile >> "CfgVehicles";
-private _extraClasses = [_missionConfigPath >> "fallback"] select {isClass _x};
 {
     private _cfgName = format ["%1_%2", _currFaction, configName _x];
-    if (_cfgName isKindOf "CAManBase") then {
-        private _idx = _loadOutList lbAdd getText (_cfgVehicles >> _cfgName >> "displayName");
+    if (_cfgName isKindOf "CAManBase" || configName _x == "fallback") then {
+        private _name = getText (_cfgVehicles >> _cfgName >> "displayName");
+        if (_name == "") then {_name = configName _x};
+        private _idx = _loadOutListCtrl lbAdd _name;
         private _cfg = configName _x;
-        _loadOutList lbSetData [_idx, _cfg];
-        _loadOutList lbSetTooltip [_idx, _cfg];
+        _loadOutListCtrl lbSetData [_idx, _cfg];
+        _loadOutListCtrl lbSetTooltip [_idx, _cfg];
         if (_cfg == "rifleman") then {
-            _loadOutList lbSetCurSel _idx;
+            _loadOutListCtrl lbSetCurSel _idx;
         };
     };
-} forEach ("true" configClasses _missionConfigPath) + _extraClasses;
-if (lbCurSel _loadOutList < 0) then {_loadOutList lbSetCurSel 0;};
+} forEach ("true" configClasses _missionConfigPath);
+lbSort _loadOutListCtrl;
+if (lbCurSel _loadOutListCtrl < 0) then {_loadOutListCtrl lbSetCurSel 0;};
