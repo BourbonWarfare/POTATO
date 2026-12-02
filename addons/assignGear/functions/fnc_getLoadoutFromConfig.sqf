@@ -1,4 +1,3 @@
-#define DEBUG_MODE_FULL
 #include "script_component.hpp"
 /*
  * Author: PabstMirror
@@ -38,10 +37,10 @@ private _configItems = getArray (_path >> "items");
 private _configLinkedItems = getArray (_path >> "linkedItems");
 private _configAttachments = getArray (_path >> "attachments");
 private _configSecondaryAttachments = getArray (_path >> "secondaryAttachments");
+
 private _configHandgunAttachments = getArray (_path >> "handgunAttachments");
 private _adminFixes = (GVAR(loadoutCache) getOrDefault [ADMIN_FIXES_HASHNAME, createHashMap, true]) getOrDefault [_path, [createHashMap, []], true];
 TRACE_2("adminLoadoutFixes",configName _path,_adminFixes);
-
 { // loadout overrides - hashmap: _x - loadout array index, _y - array of possible entries
     switch (_x) do {
         case LA_PRIMARY_WEAPON_INDEX: { _configWeapons = _y };
