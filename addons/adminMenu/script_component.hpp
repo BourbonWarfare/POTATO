@@ -45,8 +45,8 @@
 #define UI_TAB_RADIOS                  ((uiNamespace getVariable QGVAR(adminMenuDialog)) displayCtrl 2311)
 #define UI_TAB_LOADOUTS                ((uiNamespace getVariable QGVAR(adminMenuDialog)) displayCtrl 2312)
 
-#define UI_TABS_NAMES    ["Zeus",      "Supplies",     "End Mission", "Teleport",     "Safe Start",     "Tests",            "Send Hint",        "Player Fixes", "Loadouts Fixes",      "Give Items",      "Markers",      "Radios"]
-#define UI_TABS_CONTROLS [UI_TAB_ZEUS, UI_TAB_SUPPLIES, UI_TAB_END,   UI_TAB_TELEPORT, UI_TAB_SAFESTART, UI_TAB_CHECKMODS,  UI_TAB_MISSIONHINT, UI_TAB_FIX_UNIT, UI_TAB_LOADOUTS, UI_TAB_GIVE_ITEMS, UI_TAB_MARKERS, UI_TAB_RADIOS]
+#define UI_TABS_NAMES    ["Zeus",      "Supplies",     "End Mission", "Teleport",     "Safe Start",     "Tests",            "Send Hint",        "Player Fixes", "Loadouts Fixes (WIP)",      "Give Items",      "Markers",      "Radios"]
+#define UI_TABS_CONTROLS [UI_TAB_ZEUS, UI_TAB_SUPPLIES, UI_TAB_END,   UI_TAB_TELEPORT, UI_TAB_SAFESTART, UI_TAB_CHECKMODS,  UI_TAB_MISSIONHINT, UI_TAB_FIX_UNIT,       UI_TAB_LOADOUTS, UI_TAB_GIVE_ITEMS, UI_TAB_MARKERS, UI_TAB_RADIOS]
 
 #define UI_TABS_INDEX_ZEUS 0
 #define UI_TABS_INDEX_SUPPLIES 1
