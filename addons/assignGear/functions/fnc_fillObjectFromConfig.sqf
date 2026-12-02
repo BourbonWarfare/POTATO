@@ -11,8 +11,10 @@
  * 1: The config path to the box contents to fill <CONFIG>
  * 2: Max recusion depth (Default, 1) <NUMBER>
  * 3: Name format string (Default, "%1") <STRING>
+ * 4: Array of classnames to not craete (Default, []) <ARRAY>
  *
  * Return Value:
+ * -2 - Recursion loop in objects (object creates itself)
  * -1 - Either object or path is null
  *  0 - Filled with inventory from config
  *  1 - Filled with ACE Cargo from config
@@ -27,14 +29,19 @@ params [
     ["_theObject", objNull, [objNull]],
     ["_path", configNull, [configNull]],
     ["_maxDepth", 1, [1]],
-    ["_formatString", "%1", [""]]
+    ["_formatString", "%1", [""]],
+    ["_blacklist", [], [[]]]
 ];
-
 
 if (isNull _theObject || isNull _path) exitWith {
     TRACE_2("Bad object or path",_theObject,_path);
     -1
 };
+if (typeOf _theObject in _blacklist) exitWith {
+    WARNING_2("Recursive box contents found for [%1] at depth [%2]",typeOf _theObject,count _blacklist);
+    -2
+};
+_blacklist pushBack typeOf _theObject;
 if (_theObject isKindOf "ReammoBox_F") then {
     [_theObject, 1] call ACEFUNC(cargo,setSize);
 };
@@ -74,7 +81,7 @@ if (_subBoxes isNotEqualTo [] && _maxDepth > 0) then {
                 WARNING_3("Failed to create %1 %2 sub-box(es) for %3 - out of space",_subBoxType,"x" + str (_boxCount - _i + 1),typeOf _theObject);
                 deleteVehicle _subBox;
             };
-            [_subBox, _x, _maxDepth, ["%1", "%1 " + str _i] select (_boxCount > 1)] call FUNC(fillObjectFromConfig);
+            [_subBox, _x, _maxDepth, ["%1", "%1 " + str _i] select (_boxCount > 1), _blacklist] call FUNC(fillObjectFromConfig);
             _subBox setVariable [QGVAR(initialized), true];
         };
     } forEach _subBoxes;
