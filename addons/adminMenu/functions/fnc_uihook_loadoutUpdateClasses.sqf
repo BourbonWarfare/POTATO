@@ -1,27 +1,30 @@
 #include "..\script_component.hpp"
 /*
 * Author: Lambda.Tiger
-* This function handle outputs all unit and group radio channels for groups
-* and units that currently exist in a mission.
+* This function updates the list box with all the classes for the given
+* loadout. The loadouts are collected from the loadout's config path and are
+* used to populate loadouts in the main edit box.
 *
 * Arguments:
-* None
+* _factionListCtrl - The faction list control <CONTROL>
+* _lbCurSel - The index of the current selection of _factionListCtrl <NUMBER>
 *
 * Return Value:
 * None
 *
 * Examples:
-* [] call potato_adminMenu_fnc_uihook_listRadioChannels
+* (BIS EH Args for combo selection changed)
 *
 * Public: No
 */
-params ["_factionList", "_lbCurSel"];
+params ["_factionListCtrl", "_lbCurSel"];
 
-private _currFaction = _factionList lbText _lbCurSel;
-private _missionConfigPath = missionConfigFile >> "CfgLoadouts" >> _currFaction;
-private _loadOutList = (ctrlParentControlsGroup _factionList) controlsGroupCtrl POTATO_LOADOUTS_LOADOUT_SELECT;
+private _currFaction = _factionListCtrl lbText _lbCurSel;
+private _missionConfigPath = EGVAR(assignGear,customLoadoutPaths) getOrDefault [_currFaction, missionConfigFile >> "CfgLoadouts" >> _currFaction, true];
+private _loadOutList = (ctrlParentControlsGroup _factionListCtrl) controlsGroupCtrl POTATO_LOADOUTS_LOADOUT_SELECT;
 lbClear _loadOutList;
 private _cfgVehicles = configFile >> "CfgVehicles";
+private _extraClasses = [_missionConfigPath >> "fallback"] select {isClass _x};
 {
     private _cfgName = format ["%1_%2", _currFaction, configName _x];
     if (_cfgName isKindOf "CAManBase") then {
@@ -33,5 +36,5 @@ private _cfgVehicles = configFile >> "CfgVehicles";
             _loadOutList lbSetCurSel _idx;
         };
     };
-} forEach ("true" configClasses _missionConfigPath);
+} forEach ("true" configClasses _missionConfigPath) + _extraClasses;
 if (lbCurSel _loadOutList < 0) then {_loadOutList lbSetCurSel 0;};

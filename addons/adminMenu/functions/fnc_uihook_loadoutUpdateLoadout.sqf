@@ -2,27 +2,30 @@
 #include "\z\potato\addons\assignGear\shared_macros.hpp"
 /*
 * Author: Lambda.Tiger
-* This function handle outputs all unit and group radio channels for groups
-* and units that currently exist in a mission.
+* This function takes a selected class, gathers relevant information from the
+* current admin menu tab, and then populates the edit box with a readout of all
+* the current classes with the applied adminFixes, and an additional additions
+* array.
 *
 * Arguments:
-* None
+* _classListCtrl - The listBox control of classes <CONTROL>
+* _lbCurSel - The current selection index of _classListCtrl <NUMBER>
 *
 * Return Value:
 * None
 *
 * Examples:
-* [] call potato_adminMenu_fnc_uihook_listRadioChannels
+* (BIS EH Args for listBox selection changed)
 *
 * Public: No
 */
-params ["_classList", "_lbCurSel"];
-private _ctrlGrp = ctrlParentControlsGroup _classList;
+params ["_classListCtrl", "_lbCurSel"];
+private _ctrlGrp = ctrlParentControlsGroup _classListCtrl;
 private _loadoutEditBox = _ctrlGrp controlsGroupCtrl POTATO_LOADOUTS_EDITBOX;
 private _factionList = _ctrlGrp controlsGroupCtrl POTATO_LOADOUTS_FACTION_SELECT;
 private _faction = _factionList lbText lbCurSel _factionList;
 private _factionPath = EGVAR(assignGear,customLoadoutPaths) getOrDefault [_faction, missionConfigFile >> "CfgLoadouts" >> _faction, true];
-private _loadPath = _factionPath >> (_classList lbData _lbCurSel);
+private _loadPath = _factionPath >> (_classListCtrl lbData _lbCurSel);
 private _adminFixesHash = EGVAR(assignGear,loadoutCache) getOrDefault ["adminFixes", createHashMap, true];
 (_adminFixesHash getOrDefault [_loadPath, [createHashMap, []], true]) params ["_override", "_additions"];
 

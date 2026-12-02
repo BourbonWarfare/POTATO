@@ -2,11 +2,24 @@
 #include "\z\potato\addons\assignGear\shared_macros.hpp"
 /*
 * Author: Lambda.Tiger
-* This function handle outputs all unit and group radio channels for groups
-* and units that currently exist in a mission.
+* This function handles buton presses for the loadout fixes tab. The function
+* starts by gathering current information about the loadout faction and path.
+* If the clear button is pressed the local adminfixes array is checked to
+* see if a change is warranted, and if it is it broadcasts as well as clears
+* the JIP queue for other loadout events for the loadout type. The override
+* and addition buttons load and parse the current admin overrides and parse
+* the edit box text. The override code checks if there are any differences
+* between the current parsed text and the loadout with admin overrides. If
+* no differences are detected the it doesn't send the new changes, otherwise
+* it sends only the changes from the current CfgLoadouts example. The addition
+* button only looks for the custom "additions[]" array and will compare that
+* to the version it has and only submit if there are differences. Both the
+* additions and override methods check for valid input before submitting. If
+* any entry in the input is not valid, it does not send, and displays a hint
+* for the player.
 *
 * Arguments:
-* None
+* _buttonIdx - The button pressed, see defines for indexes <NUMBER>
 *
 * Return Value:
 * None
@@ -17,7 +30,7 @@
 * Public: No
 */
 params ["_buttonIdx"];
-
+TRACE_1("pressed button",_buttonIdx);
 private _ctrlGrp = UI_TAB_LOADOUTS;
 private _classSelect = _ctrlGrp controlsGroupCtrl POTATO_LOADOUTS_LOADOUT_SELECT;
 private _factionList = _ctrlGrp controlsGroupCtrl POTATO_LOADOUTS_FACTION_SELECT;
@@ -32,14 +45,13 @@ if (_buttonIdx == POTATO_LOADOUTS_BUTTON_CLEAR) then {
         [QGVAR(loadoutFixes), [_faction, _unitType, ADMIN_FIXES_EVENT_CLEAR]] call CBA_fnc_globalEvent;
         [format ["%1:%2:%3", _faction, _unitType, ADMIN_FIXES_EVENT_SET_OVERRIDE]] call CBA_fnc_removeGlobalEventJIP;
         [format ["%1:%2:%3", _faction, _unitType, ADMIN_FIXES_EVENT_SET_ADDITION]] call CBA_fnc_removeGlobalEventJIP;
-        _adminFixesHash set [_unitCfg, [createHashMap, []]]; // event
     };
 } else {
     private _loadoutEditBox = _ctrlGrp controlsGroupCtrl POTATO_LOADOUTS_EDITBOX;
     private _loadoutToParse = (ctrlText _loadoutEditBox) regexReplace [endl + "| |\[\]|=",""] splitString ";";
     private _searchHash = createHashMap;
     private _notFound = [];
-    private _fnc_confirmOutput = {
+    private _fnc_confirmOutput = { // Thank you Pabo (adapted from missionMaking - onMissionSave)
         private _item = _this;
         if (_item isEqualType "") exitWith {
             if (_item == "") exitWith {};
@@ -132,7 +144,7 @@ if (_buttonIdx == POTATO_LOADOUTS_BUTTON_CLEAR) then {
                     _arr call _fnc_confirmOutput;
                     _additions = _arr;
                 };
-            } forEach _loadoutToParse;
+            } forEachReversed _loadoutToParse; // should be the last one
             if (_additions isNotEqualTo (_currChanges#1)) then {
                 if (_notFound isEqualTo []) then {
                     ["potato_adminMsg", [format ["Adding loadout items for %1 [%2]", _unitType, _faction], profileName]] call CBA_fnc_globalEvent;

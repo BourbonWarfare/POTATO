@@ -14,7 +14,7 @@
  * None
  *
  * Example:
- * ["potato_e_", ["aar", "mmgag"], createHashMapFromArray [[ADMIN_FIXES_MAGAZINE_INDEX, magazines player], [LA_PRIMARY_WEAPON_INDEX, weapons player]], ADMIN_FIXES_OVERWRITE] call potato_assignGear_fnc_adminLoadoutHandle;
+ * ["potato_e", "aar", ADMIN_FIXES_EVENT_CLEAR] call potato_assignGear_fnc_adminLoadoutHandle;
  *
  * Public: No
  */
