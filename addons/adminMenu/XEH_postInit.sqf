@@ -1,4 +1,5 @@
 #include "script_component.hpp"
+#include "\z\potato\addons\assignGear\shared_macros.hpp"
 
 [QGVAR(resetGear), {
     params [["_unit", objNull, [objNull]]];
@@ -22,6 +23,8 @@
         };
     }, _unit, 0.5] call CBA_fnc_waitAndExecute;
 }] call CBA_fnc_addEventHandler;
+
+[QGVAR(loadoutFixes), {call EFUNC(assignGear,adminLoadoutHandle)}] call CBA_fnc_addEventHandler;
 
 [QGVAR(resetSpectator), {
     if !(missionNamespace getVariable [QEGVAR(spectate,enabled), false]) exitWith {};
