@@ -42,9 +42,3 @@
 
 //// Admin fixes defines
 #define ADMIN_FIXES_HASHNAME "adminFixes"
-
-// Type of override
-#define ADMIN_FIXES_ADD_CLASSADD 0
-#define ADMIN_FIXES_ADD_CLASSOVERRIDE 1
-#define ADMIN_FIXES_OVERRIDE_CLASSADD 2
-#define ADMIN_FIXES_OVERRIDE_CLASSOVERRIDE 3
