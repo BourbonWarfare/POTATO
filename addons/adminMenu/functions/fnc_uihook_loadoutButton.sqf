@@ -45,6 +45,7 @@ if (_buttonIdx == POTATO_LOADOUTS_BUTTON_CLEAR) then {
         [QGVAR(loadoutFixes), [_faction, _unitType, ADMIN_FIXES_EVENT_CLEAR]] call CBA_fnc_globalEvent;
         [format ["%1:%2:%3", _faction, _unitType, ADMIN_FIXES_EVENT_SET_OVERRIDE]] call CBA_fnc_removeGlobalEventJIP;
         [format ["%1:%2:%3", _faction, _unitType, ADMIN_FIXES_EVENT_SET_ADDITION]] call CBA_fnc_removeGlobalEventJIP;
+        _classSelect lbSetCurSel lbCurSel _classSelect;
     };
 } else {
     private _loadoutEditBox = _ctrlGrp controlsGroupCtrl POTATO_LOADOUTS_EDITBOX;
@@ -99,9 +100,13 @@ if (_buttonIdx == POTATO_LOADOUTS_BUTTON_CLEAR) then {
             private _changesMade = false;
             { // loadout overrides - hashmap: _x - loadout array index, _y - array of possible entries
                 private _idx = _x find "[";
-                if (_idx < 0) then {continue};
-                private _arr = parseSimpleArray (_x select [_idx]);
                 private _key = _x select [0, _idx];
+                private _arr = if (_idx > -1) then {
+                    parseSimpleArray (_x select [_idx])
+                } else {
+                    _key = _x;
+                    []
+                };
                 private _enum = switch (_key) do {
                     case "uniform": {LA_UNIFORM_INDEX};
                     case "vest": {LA_VEST_INDEX};

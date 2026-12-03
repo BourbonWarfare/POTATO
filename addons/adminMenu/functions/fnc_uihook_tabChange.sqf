@@ -402,16 +402,17 @@ Someone can't see any markers
 case UI_TABS_INDEX_LOADOUTS: {
     TRACE_1("showing loadouts tab",_sel);
     private _ctrlGrp = UI_TAB_LOADOUTS;
-    private _factionList = _ctrlGrp controlsGroupCtrl POTATO_LOADOUTS_FACTION_SELECT;
+    private _factionListCtrl = _ctrlGrp controlsGroupCtrl POTATO_LOADOUTS_FACTION_SELECT;
     private _factions = allUnits apply {faction _x};
     _factions = _factions arrayIntersect _factions;
     private _missionConfigPath = missionConfigFile >> "CfgLoadouts";
+    lbClear _factionListCtrl;
     {
         if (isClass (_missionConfigPath >> _x)) then {
-            private _idx = _factionList lbAdd _x;
-            _factionList lbSetTooltip [_idx, getText (_missionConfigPath >> _x >> "description")];
+            private _idx = _factionListCtrl lbAdd _x;
+            _factionListCtrl lbSetTooltip [_idx, getText (_missionConfigPath >> _x >> "description")];
         };
     } forEach _factions;
-    _factionList lbSetCurSel 0;
+    _factionListCtrl lbSetCurSel 0;
     };
 };
