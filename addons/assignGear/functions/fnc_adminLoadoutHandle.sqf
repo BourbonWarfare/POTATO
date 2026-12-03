@@ -5,7 +5,7 @@
  *
  * Arguments:
  * 0: The faction prefix, must be in the CfgLoadouts prefixes array, default "" <STRING>
- * 1: Array of effected classes, option inheritance flag in 3 <ARRAY>
+ * 1: Unit type classname <STRING>
  * 2: The mode to apply changes in add/override to the class override or class additions <NUMBER>
  * 3: Incoming data package for changes <ARRAY> <HASHMAP>
  *
