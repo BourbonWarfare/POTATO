@@ -1,3 +1,5 @@
+#define CLOSE_ARMOR_WINDOW(ANIM) class ANIM: gm_source_user_base {initPhase = 1;}
+class gm_source_user_base;
 class CfgVehicles {
     /// Add GM bridges
     class gm_structure_euro_80_base;
@@ -203,4 +205,33 @@ class CfgVehicles {
             };
         };
     };
+
+    // Close the armor shields
+    class gm_wheeled_base;
+    class gm_wheeled_APC_base: gm_wheeled_base {
+        class AnimationSources;
+    };
+    class gm_brdm2_base: gm_wheeled_APC_base {
+        class AnimationSources: AnimationSources {
+            CLOSE_ARMOR_WINDOW(armor_1_1_source);
+            CLOSE_ARMOR_WINDOW(armor_1_2_source);
+        };
+    };
+    class gm_btr60_base: gm_wheeled_APC_base {
+        class AnimationSources: AnimationSources {
+            CLOSE_ARMOR_WINDOW(armor_1_1_source);
+            CLOSE_ARMOR_WINDOW(armor_1_2_source);
+        };
+    };
+    class gm_fuchs_base: gm_wheeled_APC_base {
+        class AnimationSources: AnimationSources {
+            CLOSE_ARMOR_WINDOW(armor_1_1_source);
+            CLOSE_ARMOR_WINDOW(armor_2_1_source);
+            CLOSE_ARMOR_WINDOW(armor_2_2_source);
+            CLOSE_ARMOR_WINDOW(Door_1_1_armor_source);
+            CLOSE_ARMOR_WINDOW(Door_1_2_armor_source);
+            CLOSE_ARMOR_WINDOW(Door_2_2_armor_source);
+        };
+    };
+
 };
