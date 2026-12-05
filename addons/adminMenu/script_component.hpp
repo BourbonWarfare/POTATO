@@ -43,11 +43,22 @@
 #define UI_TAB_MARKERS_PLAYERS         ((uiNamespace getVariable QGVAR(adminMenuDialog)) displayCtrl IDC_LISTBOX_MARKERS_PLAYERS)
 #define UI_TAB_MARKERS_MARKERS         ((uiNamespace getVariable QGVAR(adminMenuDialog)) displayCtrl IDC_LISTBOX_MARKERS_MARKERS)
 #define UI_TAB_RADIOS                  ((uiNamespace getVariable QGVAR(adminMenuDialog)) displayCtrl 2311)
+#define UI_TAB_LOADOUTS                ((uiNamespace getVariable QGVAR(adminMenuDialog)) displayCtrl 2312)
 
-#define UI_TABS_NAMES    ["Zeus",      "Supplies",     "End Mission", "Teleport",     "Safe Start",     "Tests",            "Send Hint",        "Player Fixes",       "Give Items",      "Markers",      "Radios"]
-#define UI_TABS_CONTROLS [UI_TAB_ZEUS, UI_TAB_SUPPLIES, UI_TAB_END,   UI_TAB_TELEPORT, UI_TAB_SAFESTART, UI_TAB_CHECKMODS,  UI_TAB_MISSIONHINT, UI_TAB_FIX_UNIT, UI_TAB_GIVE_ITEMS, UI_TAB_MARKERS, UI_TAB_RADIOS]
+#define UI_TABS_NAMES    ["Zeus",      "Supplies",     "End Mission", "Teleport",     "Safe Start",     "Tests",            "Send Hint",        "Player Fixes", "Loadouts Fixes (WIP)",      "Give Items",      "Markers",      "Radios"]
+#define UI_TABS_CONTROLS [UI_TAB_ZEUS, UI_TAB_SUPPLIES, UI_TAB_END,   UI_TAB_TELEPORT, UI_TAB_SAFESTART, UI_TAB_CHECKMODS,  UI_TAB_MISSIONHINT, UI_TAB_FIX_UNIT,       UI_TAB_LOADOUTS, UI_TAB_GIVE_ITEMS, UI_TAB_MARKERS, UI_TAB_RADIOS]
 
-#define UI_TABS_INDEX_MARKERS 9
+#define UI_TABS_INDEX_ZEUS 0
+#define UI_TABS_INDEX_SUPPLIES 1
+#define UI_TABS_INDEX_END_MISSION 2
+#define UI_TABS_INDEX_TELEPORT 3
+#define UI_TABS_INDEX_SAFESTART 4
+#define UI_TABS_INDEX_TESTS 5
+#define UI_TABS_INDEX_HINT 6
+#define UI_TABS_INDEX_PLAYER_FIXES 7
+#define UI_TABS_INDEX_GIVE_ITEMS 9
+#define UI_TABS_INDEX_MARKERS 10
+#define UI_TABS_INDEX_LOADOUTS 8
 
 #define UI_TAB      7
 #define MARKERS_TAB 9
@@ -68,3 +79,12 @@
 #define POTATO_RADIO_SWITCH_ARCADE_MODE 2
 #define POTATO_RADIO_INGAME_ONLY_343 3
 #define POTATO_RADIO_END_RADIO_SIM 4
+
+// Loadout changes defines
+#define POTATO_LOADOUTS_EDITBOX 23120
+#define POTATO_LOADOUTS_FACTION_SELECT 23122
+#define POTATO_LOADOUTS_LOADOUT_SELECT 23123
+#define POTATO_LOADOUTS_BUTTON_OVERRIDE 0
+#define POTATO_LOADOUTS_BUTTON_ADD 1
+#define POTATO_LOADOUTS_BUTTON_CLEAR 2
+#define POTATO_LOADOUTS_CLASSES ["uniform","vest","headgear","backpack","items","linkedItems","weapons","attachments","launchers","secondaryAttachments","handguns","handgunAttachments","magazines","backpackItems"]

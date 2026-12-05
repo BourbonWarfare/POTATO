@@ -797,6 +797,62 @@ class GVAR(adminMenuDialog) {
                 };
             };
         };
+        class CONTROL_LOADOUTS: RscControlsGroup {
+            idc = 2312;
+            x = QUOTE(0.35 * safezoneW + safezoneX);
+            y = QUOTE(0.205 * safezoneH + safezoneY);
+            w = QUOTE(0.54 * safezoneW);
+            h = QUOTE(0.58 * safezoneH);
+            class controls {
+                class RscEdit_loadoutBox: RscEdit {
+                    idc = POTATO_LOADOUTS_EDITBOX;
+                    style = 16;
+                    x = QUOTE(0.01 * safezoneW);
+                    y = QUOTE(0.01 * safezoneH);
+                    w = QUOTE(0.31 * safezoneW);
+                    h = QUOTE(0.56 * safezoneH);
+                    sizeEx = QUOTE(0.02 * safezoneH);
+                };
+                class RscCombo_factionSelect: RscCombo {
+                    idc = POTATO_LOADOUTS_FACTION_SELECT;
+                    onLBSelChanged = QUOTE(call FUNC(uihook_loadoutUpdateClasses));
+                    x = QUOTE(0.33 * safezoneW);
+                    y = QUOTE(0.02 * safezoneH);
+                    w = QUOTE(0.12 * safezoneW);
+                    h = QUOTE(0.03 * safezoneH);
+                };
+                class RscListBox_loadoutSelect: RscListBox {
+                    idc = POTATO_LOADOUTS_LOADOUT_SELECT;
+                    onLBSelChanged = QUOTE(call FUNC(uihook_loadoutUpdateLoadout));
+                    x = QUOTE(0.33 * safezoneW);
+                    y = QUOTE(0.075 * safezoneH);
+                    w = QUOTE(0.2 * safezoneW);
+                    h = QUOTE(0.33 * safezoneH);
+                };
+                class overwriteLoadoutEntries: RscButton {
+                    idc = -1;
+                    text = "Overwrite Selected Loadout";
+                    tooltip = "Overwrites a selected loadout on the server.";
+                    x = QUOTE(0.33 * safezoneW);
+                    y = QUOTE(0.41 * safezoneH);
+                    w = QUOTE(0.2 * safezoneW);
+                    h = QUOTE(0.05 * safezoneH);
+                    action = QUOTE([POTATO_LOADOUTS_BUTTON_OVERRIDE] call FUNC(uihook_loadoutButton));
+                };
+                class addLoadoutEntries: overwriteLoadoutEntries {
+                    text = "Add Additions to Selected Loadout";
+                    tooltip = "Add items in additions array to selected loadout.";
+                    y = QUOTE(0.465 * safezoneH);
+                    action = QUOTE([POTATO_LOADOUTS_BUTTON_ADD] call FUNC(uihook_loadoutButton));
+                };
+                class clearAdminLoadout: overwriteLoadoutEntries {
+                    text = "Clear Changes to Selected";
+                    tooltip = "Clear admin changes to selected loadout.";
+                    y = QUOTE(0.52 * safezoneH);
+                    action = QUOTE([POTATO_LOADOUTS_BUTTON_CLEAR] call FUNC(uihook_loadoutButton));
+                };
+            };
+        };
     };
 };
 

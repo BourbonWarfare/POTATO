@@ -2,6 +2,7 @@ TRACE_1("",QUOTE(ADDON));
 
 PREP(addItemsToContainer);
 PREP(addSupplyBoxActions);
+PREP(adminLoadoutHandle);
 PREP(assignGearMan);
 PREP(assignGearPotatoBox);
 PREP(assignGearSupplyBox);

@@ -64,7 +64,7 @@ private _fnc_setListOfPlayers = {
 } forEach UI_TABS_CONTROLS;
 
 switch (_sel) do {
-case (0): {
+case UI_TABS_INDEX_ZEUS: {
         TRACE_1("showing zeus tab",_sel);
         [
             UI_TAB_ZEUS_PLAYERS,
@@ -81,7 +81,7 @@ case (0): {
             }
         ] call _fnc_setListOfPlayers;
     };
-case (1): {
+case UI_TABS_INDEX_SUPPLIES: {
         TRACE_1("showing supplies tab",_sel);
         lbClear UI_TAB_SUPPLIES_TYPE;
         GVAR(supplyClassNames) = [];
@@ -118,7 +118,7 @@ case (1): {
         } forEach allGroups;
         UI_TAB_SUPPLIES_GROUP lbSetCurSel 0;
     };
-case (2): {
+case UI_TABS_INDEX_END_MISSION: {
         TRACE_2("showing end mission tab",_sel,GVAR(openEndMission));
         if (GVAR(openEndMission)) then {
             UI_TAB_END_TEXT ctrlShow true;
@@ -134,7 +134,7 @@ case (2): {
             UI_TAB_END_UNLOCK ctrlShow true;
         };
     };
-case (3): {
+case UI_TABS_INDEX_TELEPORT: {
         TRACE_1("showing teleport tab",_sel);
         [
             UI_TAB_TELEPORT_PERSON,
@@ -157,7 +157,7 @@ case (3): {
         } forEach allGroups;
         UI_TAB_TELEPORT_GROUP lbSetCurSel 0;
     };
-case (6): {
+case UI_TABS_INDEX_HINT: {
         TRACE_1("showing mission hint tab",_sel);
         lbClear UI_TAB_MISSIONHINT_SIDE;
         lbClear UI_TAB_MISSIONHINT_RANK;
@@ -182,7 +182,7 @@ case (6): {
         } forEach MISSION_HINT_RANKS;
         UI_TAB_MISSIONHINT_RANK lbSetCurSel 0;
     };
-case (7): {
+case UI_TABS_INDEX_PLAYER_FIXES: {
         TRACE_1("showing fix unit tab",_sel);
 
         private _loadouts = [
@@ -398,5 +398,21 @@ Someone can't see any markers
                 }
             }
         ] call _fnc_setListOfPlayers;
+    };
+case UI_TABS_INDEX_LOADOUTS: {
+    TRACE_1("showing loadouts tab",_sel);
+    private _ctrlGrp = UI_TAB_LOADOUTS;
+    private _factionListCtrl = _ctrlGrp controlsGroupCtrl POTATO_LOADOUTS_FACTION_SELECT;
+    private _factions = allUnits apply {faction _x};
+    _factions = _factions arrayIntersect _factions;
+    private _missionConfigPath = missionConfigFile >> "CfgLoadouts";
+    lbClear _factionListCtrl;
+    {
+        if (isClass (_missionConfigPath >> _x)) then {
+            private _idx = _factionListCtrl lbAdd _x;
+            _factionListCtrl lbSetTooltip [_idx, getText (_missionConfigPath >> _x >> "description")];
+        };
+    } forEach _factions;
+    _factionListCtrl lbSetCurSel 0;
     };
 };

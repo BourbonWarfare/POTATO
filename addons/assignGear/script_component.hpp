@@ -14,17 +14,7 @@
 // magnified optic zoom threshold
 #define MAG_OPTIC_ZOOM_THRESHOLD 0.25
 
-// loadout array indexes
-#define LA_PRIMARY_WEAPON_INDEX 0
-#define LA_LAUNCHER_WEAPON_INDEX 1
-#define LA_HANDGUN_WEAPON_INDEX 2
-#define LA_UNIFORM_INDEX 3
-#define LA_VEST_INDEX 4
-#define LA_BACKPACK_INDEX 5
-#define LA_HELMET_INDEX 6
-#define LA_FACEWARE_INDEX 7
-#define LA_BINOCULAR_INDEX 8
-#define LA_LINKED_ITEMS_INDEX 9
+#include "shared_macros.hpp"
 
 // loadout array weapon indexes
 #define LAW_WEAPON_INDEX 0
@@ -49,3 +39,6 @@
 #define POINTER_TYPE 301
 #define BIPOD_TYPE 302
 #define BINO_TYPE 4096
+
+//// Admin fixes defines
+#define ADMIN_FIXES_HASHNAME "adminFixes"

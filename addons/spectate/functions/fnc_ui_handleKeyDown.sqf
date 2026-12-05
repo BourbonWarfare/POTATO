@@ -193,7 +193,6 @@ if (_key == DIK_F1) exitWith {
         QGVAR(cycleGravestones),
         QGVAR(cycleMarks)
     ];
-    lmd_tst_var = +_args;
     _ctrlText ctrlSetStructuredText parseText format ([QUOTE(HELP_TEXT_INSERT)] + _args);
     false
 };

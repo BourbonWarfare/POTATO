@@ -37,47 +37,29 @@ private _configItems = getArray (_path >> "items");
 private _configLinkedItems = getArray (_path >> "linkedItems");
 private _configAttachments = getArray (_path >> "attachments");
 private _configSecondaryAttachments = getArray (_path >> "secondaryAttachments");
+
 private _configHandgunAttachments = getArray (_path >> "handgunAttachments");
-
-
-// temp - add splints to medics for old missions
-if ([_unit] call ACEFUNC(common,isMedic)) then {
-    if ((_configBackpackItems findIf {(_x select [0,10]) == "ACE_splint"}) != -1) exitWith {}; // added via mission
-    INFO_2("adding splints %1 - %2",_unit,configName _path);
-    _configBackpackItems pushBack "ACE_splint:12";
-};
-
-// temp - handle dropping mnp
-_configUniform = _configUniform apply {
-    if (_x select [0,4] != "mnp_") then { _x } else {
-        GVAR(mnpFallback) = true;
-        switch (getNumber ((configOf _unit) >> "side")) do {
-            case 1: { "U_B_CombatUniform_mcam" }; // west
-            case 2: { "U_I_CombatUniform" }; // indy
-            default { "U_B_CTRG_2" }; // east/unknown
-        };
+private _adminFixes = (GVAR(loadoutCache) getOrDefault [ADMIN_FIXES_HASHNAME, createHashMap, true]) getOrDefault [_path, [createHashMap, []], true];
+TRACE_2("adminLoadoutFixes",configName _path,_adminFixes);
+{ // loadout overrides - hashmap: _x - loadout array index, _y - array of possible entries
+    switch (_x) do {
+        case LA_PRIMARY_WEAPON_INDEX: { _configWeapons = _y };
+        case LA_LAUNCHER_WEAPON_INDEX: { _configLaunchers = _y };
+        case LA_HANDGUN_WEAPON_INDEX: { _configHandguns = _y };
+        case LA_UNIFORM_INDEX: { _configUniform = _y };
+        case LA_VEST_INDEX: { _configVest = _y };
+        case LA_BACKPACK_INDEX: { _configBackpack = _y };
+        case LA_HELMET_INDEX: { _configHeadgear = _y };
+        case LA_LINKED_ITEMS_INDEX: { _configLinkedItems = _y };
+        case ADMIN_FIXES_MAGAZINE_INDEX: { _configMagazines = _y };
+        case ADMIN_FIXES_ATTACHEMENTS_INDEX: { _configAttachments = _y };
+        case ADMIN_FIXES_SECONDARY_ATTACHEMENTS_INDEX: { _configSecondaryAttachments = _y };
+        case ADMIN_FIXES_HANDGUN_ATTACHEMENTS_INDEX: { _configHandgunAttachments = _y };
+        case ADMIN_FIXES_BACKPACK_ITEMS_INDEX: { _configBackpackItems = _y };
+        case ADMIN_FIXES_ITEMS_INDEX: { _configItems = _y };
     };
-};
-_configVest = _configVest apply {
-    if (_x select [0,4] != "mnp_") then { _x } else {
-        GVAR(mnpFallback) = true;
-        switch (getNumber ((configOf _unit) >> "side")) do {
-            case 1: { "V_PlateCarrier1_blk" }; // west
-            case 2: { "V_PlateCarrierIA1_dgtl" }; // indy
-            default { "V_PlateCarrierL_CTRG" }; // east/unknown
-        };
-    };
-};
-_configBackpack = _configBackpack apply {
-    if (_x select [0,4] != "mnp_") then { _x } else {
-        GVAR(mnpFallback) = true;
-        switch (getNumber ((configOf _unit) >> "side")) do {
-            case 1: { "B_Carryall_mcamo" }; // west
-            case 2: { "B_Carryall_oli" }; // indy
-            default { "B_Carryall_oucamo" }; // east/unknown
-        };
-    };
-};
+} forEach ( _adminFixes select 0 );
+_configItems = _configItems + ( _adminFixes select 1 ); // throws additional items in uniform => vest => Backpack
 
 private _containersArray = [];
 
