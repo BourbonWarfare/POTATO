@@ -55,7 +55,7 @@ class Display3DEN {
         class MenuStrip: ctrlMenuStrip {
             class Items {
                 class PREFIX {
-                    items[] += {QGVAR(copyMapName), QGVAR(fixFloating), QGVAR(vehicleReport), GVAR(checkThermalDisable)};
+                    items[] += {QGVAR(copyMapName), QGVAR(fixFloating), QGVAR(vehicleReport), QGVAR(checkThermalDisable)};
                 };
                 class GVAR(copyMapName) {
                     text = "Copy Mapname to Clipboard";
