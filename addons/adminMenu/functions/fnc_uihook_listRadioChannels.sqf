@@ -15,8 +15,7 @@
 *
 * Public: No
 */
-private _debugMsg = format ["Added Potato Radio Channels List"];
-["potato_adminMsg", [_debugMsg, profileName]] call CBA_fnc_globalEvent;
+["potato_adminMsg", ["Added Potato Radio Channels List", profileName]] call CBA_fnc_globalEvent;
 
 // Needs a player to add to breifing:
 if ((isNull player) || {!alive player}) exitWith {};
@@ -99,16 +98,16 @@ if !(player diarySubjectExists "POTATO") then {
 // find the diary
 private _diaryEntries = player allDiaryRecords "POTATO";
 // find and replace existing orbat pages
-private _noOrbatFound = true;
+private _entryNotFound = true;
 {
     _x params ["_idx", "_title", "", "", "", "", "", "", "_record"];
     if (_title == "Radio Report") then {
         player setDiaryRecordText [["POTATO", _record], ["Radio Report", _diaryBuilder joinString "<br/>"]];
-        _noOrbatFound = false;
+        _entryNotFound = false;
     };
 } forEach _diaryEntries;
 
 // if we didn't find and replace, add one
-if (_noOrbatFound) then {
+if (_entryNotFound) then {
     player createDiaryRecord ["POTATO", ["Radio Report", _diaryBuilder joinString "<br/>"], taskNull, "NONE", false];
 };
