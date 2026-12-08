@@ -34,6 +34,7 @@ private _fncGetWeaponInfo = {
         private _weaponName = getText (_muzzleConfig >> "displayName");
         private _mags = [_muzzleConfig] call CBA_fnc_compatibleMagazines;
         private _weaponPic = getText (_muzzleConfig >> "picture");
+        if (!fileExists _weaponPic && {fileExists (_weaponPic + ".paa")}) then {_weaponPic = _weaponPic + ".paa"};
         private _muzzleText = if (_weaponClassname == "throw") then {
             format [""];
         } else {
@@ -67,6 +68,9 @@ private _fncGetWeaponInfo = {
             } forEach (magazinesAmmoFull _unit);
             if (_count > 0) then {
                 private _magPic = getText (_cfgMagazines >> _magazineClassname >> "picture");
+                if (!fileExists _magPic && {fileExists (_magPic + ".paa")}) then {
+                    _magPic = _magPic + ".paa"
+                };
                 _muzzleText = _muzzleText + format ["<img image='%1' width='16' height='16'/>:%2 ", _magPic, _count];
             };
         } forEach _mags;
@@ -130,8 +134,9 @@ private _fncGetWeaponInfo = {
             _uniqueMed set [_forEachIndex, [_medItem, {_x == _medItem} count _itemMag]];
         } forEach _uniqueMed;
         _unitText = _unitText + "[Medical]<br/>";
-        if (_uniqueMed isEqualTo [] || {count _uniqueMed == 1 && _uniqueMed#0#1 < 4}) then {
+        if (_uniqueMed isEqualTo []) then {
             _noMedical pushBack _classname;
+            _unitText = _unitText + "<font color='#FF0000' size='18'>NONE</font><br/>";
         };
         {
             _x params ["_classname", "_count"];
@@ -150,7 +155,8 @@ private _fncGetWeaponInfo = {
         };
         private _has343 = [_unit, "ACRE_PRC343"] call acre_api_fnc_hasKindOfRadio;
         private _has148 = [_unit, "ACRE_PRC148"] call acre_api_fnc_hasKindOfRadio;
-        _unitText = _unitText + format ["[Radios: %1%2]<BR/>", ["", "343 "] select _has343, ["", "148"] select _has148];
+        private _has117 = [_unit, "ACRE_PRC117F"] call acre_api_fnc_hasKindOfRadio;
+        _unitText = _unitText + format ["[Radios: %1%2%3]<BR/>", ["", "343 "] select _has343, ["", "148"] select _has148, ["", "117"] select _has117];
 
         _sideArray pushBack _unitText;
     };
