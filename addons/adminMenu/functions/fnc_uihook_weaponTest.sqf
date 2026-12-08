@@ -124,6 +124,7 @@ private _fncGetWeaponInfo = {
         private _extraAmmo = (magazines _unit) - _usedAmmo;
         private _itemMag = _items + _extraAmmo; // catch PKs
         private _uniqueMed = (_itemMag arrayIntersect _itemMag) select {1 == getNumber ((_x call CBA_fnc_getItemConfig) >> "ACE_isMedicalItem")};
+        _extraAmmo = _extraAmmo - _uniqueMed;
         {
             private _medItem = _x;
             _uniqueMed set [_forEachIndex, [_medItem, {_x == _medItem} count _itemMag]];
@@ -139,8 +140,6 @@ private _fncGetWeaponInfo = {
             private _itemPic = getText (_class >> "picture");
             _unitText = _unitText + format ["%2x <img image='%1' width='16' height='16'/>%3<br/>", _itemPic, _count, getText (_class >> "displayName")];
         } forEach _uniqueMed;
-        //_unitText = _unitText + format ["%2x <img image='%1' width='16' height='16'/>%3<br/>", getText (_cfgMagazines >> "potato_pkblister" >> "picture"), {_x == "potato_pkblister"} count _extraAmmo, getText (_cfgMagazines >> "potato_pkblister" >> "displayName")];
-        _extraAmmo = _extraAmmo - ["potato_pkblister"];
         if (_extraAmmo isNotEqualTo []) then {
             _unitText = _unitText + "[Extra: ";
             {
