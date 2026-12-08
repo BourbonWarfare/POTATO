@@ -116,10 +116,15 @@ _configMagazines = [_configMagazines, _containersArray, UNIFORM_INDEX] call FUNC
 TRACE_1("Remaining magazines: ",_configBackpackItems);
 
 if (((count _configItems) + (count _configBackpackItems) + (count _configMagazines)) > 0) then {
-    WARNING_1("~~~~~~~~~ Items not added for: %1 ~~~~~~~~~~~",configName _path);
+    //IGNORE_PRIVATE_WARNING["_unitClassname", "_faction"];
+    WARNING_2("~~~~~~~~~ Items not added for: %1 (%2) ~~~~~~~~~~~",configName _path,_faction);
     WARNING_1("Items: %1",_configItems);
     WARNING_1("BackpackItems: %1",_configBackpackItems);
     WARNING_1("Magazines: %1",_configMagazines);
+    if (is3DEN) then {
+        if (isNil QGVAR(overfullLoads)) then {GVAR(overfullLoads) = []};
+        GVAR(overfullLoads) pushBackUnique format ["%1 (%2)", _unitClassname, _faction];
+    };
 };
 
 TRACE_1("Adding Items End: ",_containersArray);
