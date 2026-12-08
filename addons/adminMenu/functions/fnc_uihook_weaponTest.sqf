@@ -2,8 +2,7 @@
 
 TRACE_1("params",_this);
 
-private _debugMsg = format ["Doing Weapon Test"];
-["potato_adminMsg", [_debugMsg, profileName]] call CBA_fnc_globalEvent;
+["potato_adminMsg", ["Doing Weapon Test", profileName]] call CBA_fnc_globalEvent;
 
 //Needs a player to add to breifing:
 if ((isNull player) || {!alive player}) exitWith {};
@@ -14,6 +13,7 @@ private _indClasses = [];
 private _civClasses = [];
 
 private _handledClasses = [];
+private _noMedical = [];
 private _cfgWeapons = configFile >> "CfgWeapons";
 private _cfgMagazines = configFile >> "CfgMagazines";
 
@@ -89,7 +89,6 @@ private _fncGetWeaponInfo = {
 
     if (!(_classname in _handledClasses)) then {
         _handledClasses pushBack _classname;
-
         private _displayName = getText (configFile >> "CfgVehicles" >> _classname >> "displayName");
         private _xIcon = getText (configFile >> "CfgVehicles" >> _classname >> "icon");
         private _image = getText (configFile >> "CfgVehicleIcons" >> _xIcon);
@@ -123,20 +122,24 @@ private _fncGetWeaponInfo = {
         // Medical items
         private _items = items _unit;
         private _extraAmmo = (magazines _unit) - _usedAmmo;
-        private _uniqueMed = (_items arrayIntersect _items) select {1 == getNumber (configFile >> "CfgWeapons" >> _x >> "ACE_isMedicalItem")};
+        private _itemMag = _items + _extraAmmo; // catch PKs
+        private _uniqueMed = (_itemMag arrayIntersect _itemMag) select {1 == getNumber ((_x call CBA_fnc_getItemConfig) >> "ACE_isMedicalItem")};
         {
             private _medItem = _x;
-            _uniqueMed set [_forEachIndex, [_medItem, {_x == _medItem} count _items]];
+            _uniqueMed set [_forEachIndex, [_medItem, {_x == _medItem} count _itemMag]];
         } forEach _uniqueMed;
         _unitText = _unitText + "[Medical]<br/>";
+        if (_uniqueMed isEqualTo [] || {count _uniqueMed == 1 && _uniqueMed#0#1 < 4}) then {
+            _noMedical pushBack _classname;
+        };
         {
             _x params ["_classname", "_count"];
             if (_count == 0) then {continue};
-            private _class = _cfgWeapons >> _classname;
+            private _class = _classname call CBA_fnc_getItemConfig;
             private _itemPic = getText (_class >> "picture");
             _unitText = _unitText + format ["%2x <img image='%1' width='16' height='16'/>%3<br/>", _itemPic, _count, getText (_class >> "displayName")];
         } forEach _uniqueMed;
-        _unitText = _unitText + format ["%2x <img image='%1' width='16' height='16'/>%3<br/>", getText (_cfgMagazines >> "potato_pkblister" >> "picture"), {_x == "potato_pkblister"} count _extraAmmo, getText (_cfgMagazines >> "potato_pkblister" >> "displayName")];
+        //_unitText = _unitText + format ["%2x <img image='%1' width='16' height='16'/>%3<br/>", getText (_cfgMagazines >> "potato_pkblister" >> "picture"), {_x == "potato_pkblister"} count _extraAmmo, getText (_cfgMagazines >> "potato_pkblister" >> "displayName")];
         _extraAmmo = _extraAmmo - ["potato_pkblister"];
         if (_extraAmmo isNotEqualTo []) then {
             _unitText = _unitText + "[Extra: ";
@@ -156,13 +159,39 @@ private _fncGetWeaponInfo = {
 
 
 private _textArray = ["<font size=28>Weapon Report</font>", format ["Weapon Report at %1 minutes:", floor (time/60)]];
+if (_noMedical isNotEqualTo []) then {
+    _textArray pushBack "<font size=20>No medical for classes</font>";
+    private _subStr = "";
+    {
+        if (_forEachIndex > 0) then {
+            _subStr = format ["%1, %2", _subStr, _x];
+        } else {
+            _subStr = _x;
+        };
+    } forEach _noMedical;
+    _textArray pushBack _subStr;
+    _textArray pushBack "";
+};
 
 _textArray append _westClasses;
 _textArray append _eastClasses;
 _textArray append _indClasses;
 _textArray append _civClasses;
 
-if (!(player diarySubjectExists "POTATO")) then {
+if !(player diarySubjectExists "POTATO") then {
     player createDiarySubject ["POTATO", "POTATO"];
 };
-player createDiaryRecord ["POTATO", ["Weapon Report", _textArray joinString "<br/>"], taskNull, "NONE", false];
+
+private _noEntryFound = true;
+private _diaryEntries = player allDiaryRecords "POTATO";
+{
+    _x params ["_idx", "_title", "", "", "", "", "", "", "_record"];
+    if (_title == "Weapon Report") exitWith {
+        player setDiaryRecordText [["POTATO", _record], ["Weapon Report", _textArray joinString "<br/>"]];
+        _noEntryFound = false;
+    };
+} forEach _diaryEntries;
+
+if (_noEntryFound) then {
+    player createDiaryRecord ["POTATO", ["Weapon Report", _textArray joinString "<br/>"], taskNull, "NONE", false];
+};
