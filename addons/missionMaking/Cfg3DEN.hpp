@@ -55,7 +55,7 @@ class Display3DEN {
         class MenuStrip: ctrlMenuStrip {
             class Items {
                 class PREFIX {
-                    items[] += {QGVAR(copyMapName), QGVAR(fixFloating), QGVAR(vehicleReport)};
+                    items[] += {QGVAR(copyMapName), QGVAR(fixFloating), QGVAR(vehicleReport), QGVAR(overfullLoadouts)};
                 };
                 class GVAR(copyMapName) {
                     text = "Copy Mapname to Clipboard";
@@ -68,6 +68,10 @@ class Display3DEN {
                 class GVAR(vehicleReport) {
                     text = "Vehicle Crew Capacity";
                     action = QUOTE(call compile preprocessFileLineNumbers QUOTE(QPATHTOF(functions\fnc_vehicleReport.sqf)););
+                };
+                class GVAR(overfullLoadouts) {
+                    text = "Check Overfull Loadouts";
+                    action = QUOTE(call compile preprocessFileLineNumbers QUOTE(QPATHTOF(functions\fnc_displayLoadoutErrors.sqf)););
                 };
             };
         };

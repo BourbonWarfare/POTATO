@@ -1,5 +1,5 @@
 /*
- * Author: BadWolf, Pabo
+ * Author: BadWolf, Pabo, Lambda.Tiger
  * Function is called once when the Breifings dialog is opened.
  *
  * Arguments:
@@ -45,6 +45,7 @@ private _fncGetWeaponInfo = {
         private _weaponName = getText (_muzzleConfig >> "displayName");
         private _mags = [_muzzleConfig] call CBA_fnc_compatibleMagazines;
         private _weaponPic = getText (_muzzleConfig >> "picture");
+        if (!fileExists _weaponPic && {fileExists (_weaponPic + ".paa")}) then {_weaponPic = _weaponPic + ".paa"};
         private _muzzleText = if (_weaponClassname == "throw") then {
             format [""];
         } else {
@@ -78,6 +79,9 @@ private _fncGetWeaponInfo = {
             } forEach (magazinesAmmoFull _unit);
             if (_count > 0) then {
                 private _magPic = getText (_cfgMagazines >> _magazineClassname >> "picture");
+                if (!fileExists _magPic && {fileExists (_magPic + ".paa")}) then {
+                    _magPic = _magPic + ".paa"
+                };
                 _muzzleText = _muzzleText + format ["<img image='%1' width='16' height='16'/>:%2 ", _magPic, _count];
             };
         } forEach _mags;
@@ -130,21 +134,24 @@ private _fncGetWeaponInfo = {
         // Medical items
         private _items = items _unit;
         private _extraAmmo = (magazines _unit) - _usedAmmo;
-        private _uniqueMed = (_items arrayIntersect _items) select {1 == getNumber (configFile >> "CfgWeapons" >> _x >> "ACE_isMedicalItem")};
+        private _itemMag = _items + _extraAmmo; // catch PKs
+        private _uniqueMed = (_itemMag arrayIntersect _itemMag) select {1 == getNumber ((_x call CBA_fnc_getItemConfig) >> "ACE_isMedicalItem")};
+        _extraAmmo = _extraAmmo - _uniqueMed;
         {
             private _medItem = _x;
-            _uniqueMed set [_forEachIndex, [_medItem, {_x == _medItem} count _items]];
+            _uniqueMed set [_forEachIndex, [_medItem, {_x == _medItem} count _itemMag]];
         } forEach _uniqueMed;
         _unitText = _unitText + "[Medical]<br/>";
+        if (_uniqueMed isEqualTo []) then {
+            _unitText = _unitText + "<t color='#FF0000' size='1'>NONE</t><br/>";
+        };
         {
             _x params ["_classname", "_count"];
             if (_count == 0) then {continue};
-            private _class = _cfgWeapons >> _classname;
+            private _class = _classname call CBA_fnc_getItemConfig;
             private _itemPic = getText (_class >> "picture");
             _unitText = _unitText + format ["%2x <img image='%1' width='16' height='16'/>%3<br/>", _itemPic, _count, getText (_class >> "displayName")];
         } forEach _uniqueMed;
-        _unitText = _unitText + format ["%2x <img image='%1' width='16' height='16'/>%3<br/>", getText (_cfgMagazines >> "potato_pkblister" >> "picture"), {_x == "potato_pkblister"} count _extraAmmo, getText (_cfgMagazines >> "potato_pkblister" >> "displayName")];
-        _extraAmmo = _extraAmmo - ["potato_pkblister"];
         // Misc magazine items
         if (_extraAmmo isNotEqualTo []) then {
             _unitText = _unitText + "[Extra: ";

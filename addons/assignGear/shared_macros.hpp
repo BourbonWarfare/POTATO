@@ -21,3 +21,5 @@
 #define ADMIN_FIXES_EVENT_SET_OVERRIDE 1
 #define ADMIN_FIXES_EVENT_SET_ADDITION 2
 #define ADMIN_FIXES_EVENT_SET_BOTH 3
+// Admin fixes defines
+#define ADMIN_FIXES_HASHNAME "adminFixes"

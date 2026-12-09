@@ -39,6 +39,3 @@
 #define POINTER_TYPE 301
 #define BIPOD_TYPE 302
 #define BINO_TYPE 4096
-
-//// Admin fixes defines
-#define ADMIN_FIXES_HASHNAME "adminFixes"
