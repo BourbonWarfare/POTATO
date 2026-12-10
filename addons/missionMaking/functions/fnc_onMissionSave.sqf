@@ -2,7 +2,7 @@
 #include "\z\potato\addons\missionTesting\script_macros.hpp"
 
 // Used in reset loadout button to import config without full save output
-if (!isNil QGVAR(skipSaveTest) && {GVAR(skipSaveTest)}) exitWith {nil};
+if (!isNil QGVAR(skipSaveTest) && {GVAR(skipSaveTest)}) exitWith {EGVAR(assignGear,overfullLoads) = []; nil};
 private _startTime = diag_tickTime;
 
 diag_log text "";
@@ -180,7 +180,6 @@ if (_classesNone isNotEqualTo []) then {
     _problems pushBack ["Unit placed that have no loadout", _classesNone];
 };
 
-
 // go thru entire cfgLoadout and look for missing items
 private _notFound = [];
 private _searchHash = ["potato_w_", "potato_e_", "potato_i_", "potato_nolambs_w_", "potato_nolambs_e_", "potato_nolambs_i_"] createHashMapFromArray [];
@@ -301,6 +300,13 @@ if (_checkMedical isNotEqualTo []) then {
 };
 if (_checkGroupIDs isNotEqualTo []) then {
     _problems pushBack ["Set group callsign(s) (e.g., Blufor ASL)", _checkGroupIDs];
+};
+private _overfull = missionNamespace getVariable [QEGVAR(assignGear,overfullLoads), []];
+if (_overfull isNotEqualTo [] && _overfull isEqualType []) then {
+    if (count _overfull > 5) then {
+        _overfull resize 5;
+    };
+    _problems pushBack ["Loadouts overflowed out of inventory", _overfull];
 };
 
 private _fortifies = (all3DENEntities select 3) select {_x isKindOf "potato_fortify_setupModule"};

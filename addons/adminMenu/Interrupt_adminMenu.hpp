@@ -453,27 +453,36 @@ class GVAR(adminMenuDialog) {
                 };
                 class RscButton_MissionRadios: RscButton {
                     idc = -1;
-                    text = "List Radio Channel Settings"; //--- ToDo: Localize;
+                    text = "List Radio Channel Settings";
                     x = QUOTE(0.01 * safezoneW);
                     y = QUOTE(0.22 * safezoneH);
                     w = QUOTE(0.52 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE(call FUNC(uihook_listRadioChannels));
                 };
-                class RscButton_160055444: RscButton {
+                class RscButton_LoadoutOverflows: RscButton {
                     idc = -1;
-                    text = "Weapons Test"; //--- ToDo: Localize;
+                    text = "List Loadout Overflows";
                     x = QUOTE(0.01 * safezoneW);
                     y = QUOTE(0.29 * safezoneH);
+                    w = QUOTE(0.52 * safezoneW);
+                    h = QUOTE(0.05 * safezoneH);
+                    action = QUOTE(call compile preprocessFileLineNumbers QUOTE(QPATHTOF(functions\fnc_uihook_listLoadoutOverflows.sqf)););
+                };
+                class RscButton_160055444: RscButton {
+                    idc = -1;
+                    text = "Weapons Test";
+                    x = QUOTE(0.01 * safezoneW);
+                    y = QUOTE(0.36 * safezoneH);
                     w = QUOTE(0.52 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([] call FUNC(uihook_weaponTest));
                 };
                 class RscButton_MissionTesting: RscButton {
                     idc = -1;
-                    text = "Enable Mission Checklist"; //--- ToDo: Localize;
+                    text = "Enable Mission Checklist";
                     x = QUOTE(0.01 * safezoneW);
-                    y = QUOTE(0.36 * safezoneH);
+                    y = QUOTE(0.43 * safezoneH);
                     w = QUOTE(0.52 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([] call FUNC(uihook_enableMissionTesting));
