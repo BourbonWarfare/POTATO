@@ -38,6 +38,7 @@ class MainTurret: MainTurret {\
 #include "CfgAmmo.hpp"
 class CfgVehicles {
     #include "CfgVehiclesA10A.hpp"
+    #include "customeSoloAH6.hpp"
     // Base classes
     class Car;
     class Car_F: Car {
@@ -354,6 +355,29 @@ class CfgVehicles {
                     visionMode[] = {"Normal"};
                 };
             };
+        };
+    };
+    class Helicopter;
+    class Helicopter_Base_F: Helicopter {
+
+        class HitPoints;
+    };
+    class Helicopter_Base_H: Helicopter_Base_F {
+        class HitPoints: HitPoints {
+            class HitGlass1;
+            class HitGlass2;
+            class HitGlass3;
+            class HitGlass4;
+            class HitGlass5;
+        };
+    };
+    class CUP_UH1H_base: Helicopter_Base_H {
+        class HitPoints: HitPoints {
+            class HitGlass1: HitGlass1 {armor = 16;};
+            class HitGlass2: HitGlass2 {armor = 8;};
+            class HitGlass3: HitGlass3 {armor = 8;};
+            class HitGlass4: HitGlass4 {armor = 8;};
+            class HitGlass5: HitGlass5 {armor = 8;};
         };
     };
 };
@@ -863,9 +887,43 @@ class CfgWeapons {
             aiRateOfFireDistance = 1054;
         };
     };
+    class CUP_Vmlauncher_FFAR_veh: RocketPods {
+        ballisticsComputer = 0;
+    };
+    class MGun;
+    class CUP_Vlmg_M134_veh: MGun {
+        showAimCursorInternal = 0;
+        class LowROF;
+        class HighROF: LowROF {};
+        class Close: HighROF {};
+        class short: Close {};
+        class medium: LowROF {};
+        class Far: medium {};
+    };
+    class CUP_Vlmg_TwinM134_veh: CUP_Vlmg_M134_veh {
+    muzzleEnd = "konec hlavne";
+    muzzlePos = "usti hlavne";
+    ballisticsComputer = 0;
+    class LowROF: LowROF {multiplier = 1;};
+    class HighROF: HighROF {multiplier = 1;};
+    class Close: Close {multiplier = 1;};
+    class short: short {multiplier = 1;};
+    class medium: medium {multiplier = 1;};
+    class Far: Far {multiplier = 1;};
+
+    };
+    // SPG-9 fixes
+    class CUP_Vacannon_SPG9_veh: CannonCore {
+        cursor = "rocket";
+        cursorAim = "rocket";
+        nameSound = "rockets";
+        aiRateOfFireDispersion = 0;
+        ballisticsComputer = 0;
+        dexterity = 0.5;
+        recoil = "launcherBase";
+    };
 };
 
 class CBA_DisposableLaunchers {
     GVARMAIN(CUP_launch_M47_loaded)[] = {QGVARMAIN(CUP_launch_M47),QGVARMAIN(CUP_launch_M47_used)};
 };
-
