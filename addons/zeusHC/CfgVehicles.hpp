@@ -877,7 +877,7 @@ class CfgVehicles {
         };
     };
     class GVAR(garrisonFill): GVAR(build_a_group) {
-        displayName = "Garrison Building";
+        displayName = "Spawn Units to Garrison Building";
         function = QFUNC(garrisonFillModule);
     };
 
