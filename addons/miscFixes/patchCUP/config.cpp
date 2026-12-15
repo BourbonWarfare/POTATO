@@ -372,12 +372,46 @@ class CfgVehicles {
         };
     };
     class CUP_UH1H_base: Helicopter_Base_H {
+        class Damage {
+            mat[] = {
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_damage.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_destruct.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_cockpit1.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_cockpit1.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_cockpit1_destruct.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_cockpit2.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_cockpit2.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_cockpit2_destruct.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_cockpit3.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_cockpit3.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_cockpit3_destruct.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_glass.rvmat",
+                "A3\Data_F\Glass_veh_armored_damage.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_glass_damage.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_in.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_in.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_in_destruct.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_instruments.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_instruments.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_instruments_destruct.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_rotor.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_rotor.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\UH1D_rotor_destruct.rvmat",
+                "a3\data_f\default.rvmat",
+                "a3\data_f\default.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\default_destruct.rvmat",
+                "a3\data_f\default.rvmat",
+                "a3\data_f\default.rvmat",
+                "CUP\AirVehicles\CUP_AirVehicles_UH1H\Data\default_destruct.rvmat"
+            };
+        };
         class HitPoints: HitPoints {
-            class HitGlass1: HitGlass1 {armor = 16;};
-            class HitGlass2: HitGlass2 {armor = 8;};
-            class HitGlass3: HitGlass3 {armor = 8;};
-            class HitGlass4: HitGlass4 {armor = 8;};
-            class HitGlass5: HitGlass5 {armor = 8;};
+            class HitGlass1: HitGlass1 {armor = 8;};
+            class HitGlass2: HitGlass2 {armor = 4;};
+            class HitGlass3: HitGlass3 {armor = 4;};
+            class HitGlass4: HitGlass4 {armor = 4;};
+            class HitGlass5: HitGlass5 {armor = 4;};
         };
     };
 };
