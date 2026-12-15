@@ -3,7 +3,10 @@
 * Author: Lambda.Tiger
 *
 * Description:
-*
+* This module handles the closing of the QGVAR(garrison_fill_dialog) module
+* if the "OK" button was clicked, it will find the closest valid building to
+* the position saved on the dialog and attempt to fill that with groups of
+* ~10 AI until the requested # of positions are filled.
 *
 * Arguments:
 * _display - The display of the dialog closing
