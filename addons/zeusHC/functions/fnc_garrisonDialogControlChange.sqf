@@ -45,6 +45,10 @@ switch (_controlIndex) do {
         _sliderIdc = GARRISON_UNITS_SLIDER_IDC;
         _editIdc = GARRISON_UNITS_EDIT_IDC;
     };
+    case (5): { // Used in garrison_fill
+        _sliderIdc = GARRISON_FILL_SLIDER_IDC;
+        _editIdc = GARRISON_FILL_EDIT_IDC;
+    };
 };
 
 if (_sliderIdc == -1 || _editIdc == -1) exitWith { TRACE_1("Control index is in a bad state",_controlIndex) };
@@ -55,6 +59,22 @@ private _newValue = if (_isSlider) then {
     (sliderRange _sliderIdc) params ["_min","_max"];
     private _returnValue = floor (parseNumber (ctrlText _editIdc));
     [_returnValue,_min,_max] call EFUNC(core,ensureRange)
+};
+
+if (_controlIndex == 1) then {
+    private _drawArr = [];
+    private _baseArrBox = [[0,0,1,1], "#(rgb,8,8,3)color(0,0,1,1)"];
+    private _baseArrIcon = ["\A3\ui_f\data\map\markers\military\dot_CA.paa", [1,0,0,1]];
+    {
+        if (count (_x buildingPos -1) < 1) then {continue};
+        if (_x isKindOf "CBA_BuildingPos") then {
+            _drawArr pushBack [true, _baseArrIcon + [getPosASL _x]];
+        } else {
+            private _bounds = 0 boundingBoxReal _x;
+            _drawArr pushBack [false, [getPosASL _x, _bounds#0#0, _bounds#0#1, getDir _x] + _baseArrBox];
+        };
+    } forEach (nearestObjects [GVAR(garrisonLocation), ["house", "CBA_BuildingPos"], _newValue]);
+    (findDisplay GARRISON_IDD) setVariable [QGVAR(builds), _drawArr];
 };
 
 sliderSetPosition [_sliderIdc, _newValue];

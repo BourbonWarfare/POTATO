@@ -28,7 +28,7 @@
 #include "script_component.hpp"
 TRACE_1("Params",_this);
 
-params ["_faction","_unitLimit","_occupyChance","_occupyRadius","_occupyMinNumber","_occupyMaxNumber",["_garrisonLocation",[0,0,0],[[]],3]];
+params ["_faction","_unitLimit","_occupyChance","_occupyRadius","_occupyMinNumber","_occupyMaxNumber",["_garrisonLocation",[0,0,0],[[]],3],["_garrisonCBAPos", 0, [0]]];
 
 // validate input data
 _unitLimit = [_unitLimit, 1, [] call FUNC(garrisonUnitLimit)] call EFUNC(core,ensureRange);
@@ -50,12 +50,12 @@ private _buildingPositions = [];
 {
     if ((floor random 100) <= _occupyChance) then {
         private _positions = (_x buildingPos -1);
-        if ((count _positions) >= _occupyMinNumber) then {
+        if ((count _positions) >= _occupyMinNumber || {_x isKindOf "CBA_BuildingPos"}) then {
             _buildingPositions pushBack _positions;
         };
     };
     nil
-} count (nearestObjects [_garrisonLocation, ["house"], _occupyRadius]);
+} count (nearestObjects [_garrisonLocation, [["house"], ["house", "CBA_BuildingPos"], ["CBA_BuildingPos"]] select _garrisonCBAPos, _occupyRadius]);
 
 TRACE_3("",_garrisonLocation,_occupyChance,count _buildingPositions);
 
@@ -64,7 +64,7 @@ if (count _buildingPositions < 1) exitWith {
 };
 
 diag_log text format ["[POTATO] Garrison Running With Max [%1]", _unitLimit];
-
+if (_garrisonCBAPos == 2) then {_occupyMin = 1; _occupyMax = 1;};
 [_buildingPositions, _side, _units, _unitLimit, _occupyMin, _occupyMax] spawn {
     params ["_buildingPositions","_side","_units","_unitLimit","_occupyMin","_occupyMax"];
     TRACE_6("params",count _buildingPositions,_side,_units,_unitLimit,_occupyMin,_occupyMax);

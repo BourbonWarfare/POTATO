@@ -47,6 +47,9 @@ PREP(garrisonIsFacingWall);
 PREP(garrisonDialogCheckMinMax);
 PREP(garrisonDialogControlChange);
 
+PREP(garrisonFillDialogClose);
+PREP(garrisonFillModule);
+
 PREP(reinforceContactHandler);
 PREP(reinforceSpawn);
 PREP(reinforceSpawnVehicle);
