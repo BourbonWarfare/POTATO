@@ -55,7 +55,7 @@ for "_i" from 0 to (_countPoses - 1) do {
         [
             {[_this,QFUNC(garrisonLocal)] call FUNC(hcPassthrough)},
             [_unitsToAdd, _unitPositions, _side],
-            GVAR(delayBetweenGroupCreation) * floor (_i/10)
+            GVAR(delayBetweenGroupCreation) * 2 * floor (_i/10)
         ] call CBA_fnc_waitAndExecute;
         _unitsToAdd = [];
         _unitPositions = [];
@@ -65,7 +65,7 @@ if (_unitsToAdd isNotEqualTo []) then {
     [
         {[_this,QFUNC(garrisonLocal)] call FUNC(hcPassthrough)},
         [_unitsToAdd, _unitPositions, _side],
-        GVAR(delayBetweenGroupCreation) * floor (_i/10)
+        GVAR(delayBetweenGroupCreation) * 2 * floor (_countPoses/10)
     ] call CBA_fnc_waitAndExecute;
     _unitsToAdd = [];
     _unitPositions = [];
