@@ -34,7 +34,7 @@ class CfgPatches {
             "NFCW_Cfg_Factions",
             "NFCW_cfg_sound",
             "sounds_f_vietnam_c",
-            "jsrs_soundmod_complete_edition"
+            "jsrs_soundmod_complete_edition_thisPatchNeedsUpdating"
         };
         skipWhenMissingDependencies = 1;
         author = "Bourbon Warfare";
