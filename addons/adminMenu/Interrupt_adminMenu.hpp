@@ -340,14 +340,14 @@ class GVAR(adminMenuDialog) {
                     text = "Move to Group";
                     x = QUOTE(0.22 * safezoneW);
                     y = QUOTE(0.52 * safezoneH);
-                    w = QUOTE(0.09 * safezoneW);
+                    w = QUOTE(0.15 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([] call FUNC(uihook_teleportButton));
                 };
                 class RscButton_160056: RscButton_160055 {
                     idc = -1;
                     text = "Move to Group And Join-Group";
-                    x = QUOTE((.22 + 0.095) * safezoneW);
+                    x = QUOTE((.22 + 0.155) * safezoneW);
                     action = QUOTE([true] call FUNC(uihook_teleportButton));
                 };
             };

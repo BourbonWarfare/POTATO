@@ -1,9 +1,9 @@
 #include "script_component.hpp"
 /* Arguments:
- * None
+ * 0: Join Group <BOOL> (Optional)
  *
  * Return Value:
- * 0: Join Group <BOOL> (Optional)
+ * None
  *
  * Example:
  * [] call potato_adminMenu_fnc_uihook_teleportButton
