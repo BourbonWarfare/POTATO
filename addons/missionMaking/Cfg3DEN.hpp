@@ -1,4 +1,23 @@
 class Cfg3DEN {
+    class Attributes {
+        class Default;
+        class TitleWide: Default {
+            class Controls;
+        };
+        class AmmoBox: TitleWide {
+            class Controls: Controls {
+                class ButtonClear;
+                class CopyToClipboard: ButtonClear {
+                    idc = 20260512;
+                    text = "Copy for BWMF";
+                    tooltip = "Copy loadout to clipboard for use with CfgLoadouts or a faction loadout";
+                    onButtonClick = QUOTE(call compileScript [QUOTE(QPATHTOF(functions\fnc_exportBox.sqf))];);
+                    x = "5 * (pixelW * pixelGrid * 0.50)";
+                    w = "50 * (pixelW * pixelGrid * 0.50)";
+                };
+            };
+        };
+    };
     class EventHandlers {
         class ADDON {
             onMissionSave = QUOTE(call compile preprocessFileLineNumbers QUOTE(QPATHTOF(functions\fnc_onMissionSave.sqf)));
@@ -31,12 +50,12 @@ class Cfg3DEN {
 
 class ctrlMenu;
 class ctrlMenuStrip;
-class display3DEN {
+class Display3DEN {
     class Controls {
         class MenuStrip: ctrlMenuStrip {
             class Items {
                 class PREFIX {
-                    items[] += {QGVAR(copyMapName), QGVAR(fixFloating), QGVAR(vehicleReport)};
+                    items[] += {QGVAR(copyMapName), QGVAR(fixFloating), QGVAR(vehicleReport), QGVAR(overfullLoadouts)};
                 };
                 class GVAR(copyMapName) {
                     text = "Copy Mapname to Clipboard";
@@ -49,6 +68,10 @@ class display3DEN {
                 class GVAR(vehicleReport) {
                     text = "Vehicle Crew Capacity";
                     action = QUOTE(call compile preprocessFileLineNumbers QUOTE(QPATHTOF(functions\fnc_vehicleReport.sqf)););
+                };
+                class GVAR(overfullLoadouts) {
+                    text = "Check Overfull Loadouts";
+                    action = QUOTE(call compile preprocessFileLineNumbers QUOTE(QPATHTOF(functions\fnc_displayLoadoutErrors.sqf)););
                 };
             };
         };

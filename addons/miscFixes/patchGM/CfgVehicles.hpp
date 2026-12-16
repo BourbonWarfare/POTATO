@@ -1,3 +1,5 @@
+#define CLOSE_ARMOR_WINDOW(ANIM) class ANIM: gm_source_user_base {initPhase = 1;}
+class gm_source_user_base;
 class CfgVehicles {
     /// Add GM bridges
     class gm_structure_euro_80_base;
@@ -180,4 +182,56 @@ class CfgVehicles {
         displayName = "Highway Bridge (Single Collapse)";
         model = "\gm\gm_structures\gm_structures_euro_80_winter\roads\gm_euro_bridge_03_50_highway_half_win.p3d";
     };
+
+    // CH-53 but quieter?
+    class gm_helicopter_base;
+    class gm_ch53_base: gm_helicopter_base {
+        class Sounds {
+            class RotorExt {
+                volume = "0.71*camPos* (rotorSpeed *2) * (1 - (distance factor [0,250]))";
+            };
+            class RotorExt_far {
+                volume = "0.71*camPos*((rotorSpeed *2) * ((distance factor [0,250])))";
+            };
+        };
+        class SoundsExt {
+            class Sounds {
+                class RotorExt {
+                    volume = "0.71*camPos* (rotorSpeed *2) * (1 - (distance factor [0,250]))";
+                };
+                class RotorExt_far {
+                    volume = "0.71*camPos*((rotorSpeed *2) * ((distance factor [0,250])))";
+                };
+            };
+        };
+    };
+
+    // Close the armor shields
+    class gm_wheeled_base;
+    class gm_wheeled_APC_base: gm_wheeled_base {
+        class AnimationSources;
+    };
+    class gm_brdm2_base: gm_wheeled_APC_base {
+        class AnimationSources: AnimationSources {
+            CLOSE_ARMOR_WINDOW(armor_1_1_source);
+            CLOSE_ARMOR_WINDOW(armor_1_2_source);
+        };
+    };
+    class gm_btr60_base: gm_wheeled_APC_base {
+        class AnimationSources: AnimationSources {
+            CLOSE_ARMOR_WINDOW(armor_1_1_source);
+            CLOSE_ARMOR_WINDOW(armor_1_2_source);
+        };
+    };
+    class gm_fuchs_base: gm_wheeled_APC_base {
+        class AnimationSources: AnimationSources {
+            CLOSE_ARMOR_WINDOW(armor_1_1_source);
+            CLOSE_ARMOR_WINDOW(armor_2_1_source);
+            CLOSE_ARMOR_WINDOW(armor_2_2_source);
+            CLOSE_ARMOR_WINDOW(Door_1_1_armor_source);
+            CLOSE_ARMOR_WINDOW(Door_1_2_armor_source);
+            CLOSE_ARMOR_WINDOW(Door_2_2_armor_source);
+        };
+    };
+
 };

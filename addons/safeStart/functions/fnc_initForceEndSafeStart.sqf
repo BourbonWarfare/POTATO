@@ -6,8 +6,7 @@
  * is already off, or disabled for the mission, this function exits.
  *
  * Arguments:
- * 0: The minimum amount of time to delay before adding a Safe Start
- *    event (NUMBER).
+ * 0: The minimum amount of time to delay before adding a Safe Start event <NUMBER>
  *
  * Return Value:
  * None
@@ -28,7 +27,7 @@ if (!(isServer && GVAR(enabled) && GVAR(safeStartEnabled)) ||
     TRACE_2("Did not initialize force end safe start",isServer,GVAR(enabled));
     // Send message to admins
     private _missionType = getMissionConfigValue[QEGVAR(missionTesting,missionType), 0];
-    if (isServer && isMultiplayer && !(is3DEN || is3DENPreview) && _missionType == 2) then {
+    if (isServer && isMultiplayer && !(is3DEN || is3DENPreview) && _missionType in [1, 3]) then {
         [
             "potato_adminMsg",
             [
@@ -41,7 +40,12 @@ if (!(isServer && GVAR(enabled) && GVAR(safeStartEnabled)) ||
 
 // Check safe start "0" time or use CBA_missionTime
 private _serverStartTimePV = missionNamespace getVariable [QGVAR(startTime_PV), CBA_missionTime];
-private _safeStartLength = (getMissionConfigValue [QEGVAR(missionTesting,SSTimeGiven), 15]) * 60 + _serverStartTimePV;
+private _safeStartLength = (getMissionConfigValue [QEGVAR(missionTesting,SSTimeGiven), 60 * 15]) + _serverStartTimePV;
+// TEMP CODE Remove cicrca 2026-10-01
+if (_safeStartLength > 0 && _safeStartLength < 30) then {
+    _safeStartLength = _safeStartLength * 60; // assume it was in minutes, convert to seconds
+};
+// END TEMP CODE Remove cicrca 2026-10-01
 
 [
     {

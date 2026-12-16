@@ -1,5 +1,8 @@
 #include "script_component.hpp"
+#include "\z\potato\addons\missionTesting\script_macros.hpp"
 
+// Used in reset loadout button to import config without full save output
+if (!isNil QGVAR(skipSaveTest) && {GVAR(skipSaveTest)}) exitWith {EGVAR(assignGear,overfullLoads) = []; nil};
 private _startTime = diag_tickTime;
 
 diag_log text "";
@@ -7,7 +10,7 @@ diag_log text "------------------------------------------------------";
 diag_log text "[POTATO] Saving - Doing mission test:";
 diag_log text "------------------------------------------------------";
 
-private _allMissionObjects = (all3DENEntities select 0);
+private _allMissionObjects = all3DENEntities select 0;
 private _allUnits = _allMissionObjects select {(_x isKindOf "CaManBase") && {!((_x isKindOf "B_UAV_AI") || {_x isKindOf "O_UAV_AI"} || {_x isKindOf "UAV_AI_base_F"})}};
 private _sideCounts = [west, east, resistance] apply {
     private _side = _x;
@@ -15,7 +18,7 @@ private _sideCounts = [west, east, resistance] apply {
 };
 private _sortedCounts = +_sideCounts;
 _sortedCounts sort false;
-private _isTVT = (_sortedCounts select 1) > 10;
+private _isTVT = "tvt" in toLowerANSI (A_MISSION_TYPE select (getMissionConfigValue [QEGVAR(missionTesting,missionType), -1]));
 INFO_3("Placed on mission: [Units: %1] [Non-unit Objects: %2][Playable Slots: %3]",count _allUnits,(count _allMissionObjects) - (count _allUnits),_sideCounts);
 
 private _bwmfDate = getText (missionConfigFile >> "bwmfDate");
@@ -97,6 +100,10 @@ if (_fog > 0.25) then {
 
 
 // Check briefing/author/onLoad attributies:
+private _briefingName = ("Scenario" get3DENMissionAttribute "IntelbriefingName");
+if (_briefingName != "") then {
+    _problems pushBackUnique ["Remove Title (let it just use the filename of the pbo)", ["Attributes -> General -> Title"]];
+};
 private _author = "Scenario" get3DENMissionAttribute "author";
 if (_author == "*** Insert author name here. ***") then {
     _problems pushBackUnique ["Need to set author", ["Attributes -> General -> Author"]];
@@ -114,13 +121,16 @@ if (_onLoadName == "*** Insert mission name here. ***") then {
     _problems pushBackUnique ["Minor: Need to set loading screen info", ["description.ext -> onLoadName"]];
 };
 private _missionType = (getMissionConfigValue QEGVAR(missionTesting,missionType));
-if (_missionType == 0) then {
+if (_missionType < 0) then {
     _problems pushBackUnique ["Need to select mission type", ["POTATO -> Mission Testing Attributes -> Mission Type"]];
 };
 private _missionLength = getMissionConfigValue QEGVAR(missionTesting,missionTimeLength);
 if (_missionLength isEqualType "") then { _missionLength = parseNumber _missionLength; }; // BWC with old attribute that was string
 if (_missionLength == 0) then {
     _problems pushBackUnique ["Need to set mission length value", ["POTATO -> Mission Testing Attributes -> Mission Length"]];
+};
+if !("Scenario" get3DENMissionAttribute "SaveBinarized") then {
+    _problems pushBackUnique ["Please binarize your scenario file before export", ["Attributes -> General -> Misc -> Binarize the Scenario File"]];
 };
 
 // Check if cleanup.bat still exists
@@ -170,12 +180,38 @@ if (_classesNone isNotEqualTo []) then {
     _problems pushBack ["Unit placed that have no loadout", _classesNone];
 };
 
+// go thru entire cfgLoadout and look for missing items
+private _notFound = [];
+private _searchHash = ["potato_w_", "potato_e_", "potato_i_", "potato_nolambs_w_", "potato_nolambs_e_", "potato_nolambs_i_"] createHashMapFromArray [];
+private _fnc_check = {
+    private _item = _this;
+    if (_item isEqualType configNull && {isText _item}) then {
+        if ((toLowerANSI configName _item) in ["boxcustomname", "author", "description", "init"]) exitWith {};
+        _item = getText _item; // and continue
+    };
+    if (_item isEqualType "") exitWith {
+        if (_item == "") exitWith {};
+        (_item splitString ":") params ["_split"];
+        _searchHash getOrDefaultCall [_split, {
+            private _cfg = _split call CBA_fnc_getItemConfig;
+            if (isNull _cfg) then { _notFound pushBackUnique _item; };
+            true
+        }, true]
+    };
+    if (_item isEqualType []) exitWith { {_x call _fnc_check} forEach _item; };
+    if (isClass _item) exitWith { {_x call _fnc_check} forEach (configProperties [_item]); };
+    if (isArray _item) exitWith { {_x call _fnc_check} forEach (getArray _item); };
+};
+(missionConfigFile >> "CfgLoadouts") call _fnc_check;
+if (_notFound isNotEqualTo []) then {
+    _problems pushBack ["Items not found in CfgLoadouts", _notFound];
+};
+
 
 // Verify units have weapons and enough magazines:
 private _checkWeapons = [];
 private _checkMagazines = [];
 private _checkMedical = [];
-private _checkDeprecatedGear = [];
 {
     private _unit = _x;
     private _typeOf = toLower typeOf _unit;
@@ -242,18 +278,16 @@ private _checkDeprecatedGear = [];
         };
     };
 
-    // Check deprecated gear:
-    /*
-    private _gear = (weapons _unit);
-    _gear append [uniform _unit, vest _unit, backpack _unit];
-    {
-        if ((_x select [0, 5]) == "XXX_") then {
-            _checkDeprecatedGear pushBackUnique _x;
-        };
-    } forEach _gear;
-    */
 
 } forEach _allUnits;
+
+private _checkGroupIDs = [];
+{
+  private _groupID = groupId _x;
+  if ("-" in _groupID && {"Alpha" in _groupID || {"Bravo" in _groupID} || {"Charlie" in _groupID}} && {playableUnits arrayIntersect  units _x isNotEqualTo []}) then {
+	_checkGroupIDs pushBack _groupID;
+  };
+} forEach allGroups;
 
 if (_checkWeapons isNotEqualTo []) then {
     _problems pushBack ["Units missing weapons", _checkWeapons];
@@ -264,8 +298,15 @@ if (_checkMagazines isNotEqualTo []) then {
 if (_checkMedical isNotEqualTo []) then {
     _problems pushBack ["Units missing medical", _checkMedical];
 };
-if (_checkDeprecatedGear isNotEqualTo []) then {
-    _problems pushBack ["Units using gear from mod we will drop", _checkDeprecatedGear];
+if (_checkGroupIDs isNotEqualTo []) then {
+    _problems pushBack ["Set group callsign(s) (e.g., Blufor ASL)", _checkGroupIDs];
+};
+private _overfull = missionNamespace getVariable [QEGVAR(assignGear,overfullLoads), []];
+if (_overfull isNotEqualTo [] && _overfull isEqualType []) then {
+    if (count _overfull > 5) then {
+        _overfull resize 5;
+    };
+    _problems pushBack ["Loadouts overflowed out of inventory", _overfull];
 };
 
 private _fortifies = (all3DENEntities select 3) select {_x isKindOf "potato_fortify_setupModule"};
@@ -281,7 +322,7 @@ INFO_2("Finished test with %1 problems in %2 ms:",count _problems,((diag_tickTim
 if (_problems isEqualTo []) then {
     private _msg = "Saved: No Problems Detected!";
     systemChat _msg;
-    [_msg] call BIS_fnc_3DENNotification;
+    [_msg, nil, nil, nil, 0.05] call BIS_fnc_3DENNotification; // quiet (1st beep is still normal from the base save notif)
     INFO_1("%1",_msg);
 } else {
     [_problems] spawn {
@@ -294,13 +335,14 @@ if (_problems isEqualTo []) then {
                 _errorArray resize 5;
                 _errorArray pushBack format [" + %1 more", _errorCount - 5];
             };
-            private _msg = format ["[%1/%2] %3:%4", (_forEachIndex + 1), count _problems, _errorCode, _errorArray];
+            private _msg = format ["[%1/%2] %3: %4", (_forEachIndex + 1), count _problems, _errorCode, _errorArray];
             systemChat _msg;
-            [_msg] call BIS_fnc_3DENNotification;
+            [_msg, nil, nil, nil, 0.05] call BIS_fnc_3DENNotification;
             INFO_1("%1",_msg);
             uiSleep 1.5;
         } forEach _problems;
     };
 };
+call compileScript [QPATHTOF(functions\fnc_checkModDeprecation.sqf)];
 
 nil

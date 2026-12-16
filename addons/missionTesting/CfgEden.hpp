@@ -5,7 +5,7 @@
 class ctrlMenuStrip;
 
 // Adds the menu item to the POTATO Drop down in EDEN.
-class display3DEN {
+class Display3DEN {
     class Controls {
         class MenuStrip: ctrlMenuStrip {
             class Items {
@@ -13,7 +13,7 @@ class display3DEN {
                     items[] += {QGVAR(missionTesting),QGVAR(editorOpenMenu)};
                 };
                 class GVAR(missionTesting) {
-                    text = "Mission Testing Attributes";
+                    text = "Mission Attributes";
                     action = QUOTE(edit3DENMissionAttributes QUOTE(QGVAR(missionTestingInfo)););
                 };
                 class GVAR(editorOpenMenu) {
@@ -30,7 +30,7 @@ class display3DEN {
 class Cfg3DEN {
     class Mission {
         class GVAR(missionTestingInfo) {
-            displayName = "Mission Testing Information";
+            displayName = "Mission Information";
             display = "Display3DENEditAttributes";
             class AttributeCategories {
                 class MissionGeneraInfo {
@@ -41,20 +41,37 @@ class Cfg3DEN {
                             displayName = "Mission Type:";
                             property = QGVAR(missionType);
                             control = QUOTE(combo);
-                            defaultValue = 0;
+                            defaultValue = -2607;
                             typeName = "NUMBER";
                             class Values {
-                                class SELECT {
-                                    name = "SELECT";
+                                class INVALID {
+                                    name = "Select an Option";
+                                    value = -1;
+                                };
+                                class AFTER_HOURS {
+                                    name = "After-Hours/Offnight";
                                     value = 0;
+                                    default = 1;
                                 };
                                 class COOP {
                                     name = "COOP";
                                     value = 1;
                                 };
+                                class LONG_COOP {
+                                    name = "Long COOP";
+                                    value = 3;
+                                };
+                                class UNCONVENTIONAL_COOP {
+                                    name = "Unconventional COOP";
+                                    value = 5;
+                                };
                                 class TVT {
                                     name = "TVT";
                                     value = 2;
+                                };
+                                class UNCONVENTIONAL_TVT {
+                                    name = "Unconventional TVT";
+                                    value = 4;
                                 };
                             };
                         };
@@ -64,6 +81,7 @@ class Cfg3DEN {
                             property = QGVAR(missionVersion);
                             defaultValue = 1;
                             typeName = "STRING";
+                            validate = "number";
                         };
                     };
                 };
@@ -77,6 +95,7 @@ class Cfg3DEN {
                             control = QUOTE(EditShort);
                             defaultValue = "20";
                             typeName = "STRING";
+                            validate = "number";
                         };
                         class GVAR(playerCountRecommended) {
                             displayName = "Player Count Recommended:";
@@ -84,6 +103,7 @@ class Cfg3DEN {
                             control = QUOTE(EditShort);
                             defaultValue = "40";
                             typeName = "STRING";
+                            validate = "number";
                         };
                         class GVAR(playerCountMaximum) {
                             displayName = "Player Count Maximum:";
@@ -91,6 +111,7 @@ class Cfg3DEN {
                             control = QUOTE(EditShort);
                             defaultValue = "60";
                             typeName = "STRING";
+                            validate = "number";
                         };
                     };
                 };
@@ -99,24 +120,30 @@ class Cfg3DEN {
                     collapsed = 0;
                     class Attributes{
                         class GVAR(SSTimeGiven) {
-                            displayName = "Safe Start Time Length (mins):";
+                            displayName = "Safe Start Length:";
                             property = QGVAR(SSTimeGiven);
-                            control = QUOTE(EditShort);
+                            control = QEGVAR(editorExtensions,sliderTime);
+                            increment = 15;
+                            maxTimeSeconds = 1800;
                             defaultValue = 0;
                             typeName = "NUMBER";
+                            validate = "number";
                         };
                         class GVAR(SSForceEnd) {
                             displayName = "Force End Safe Start:";
                             property = QGVAR(SSForceEnd);
-                            control = QUOTE(Checkbox);
-                            defaultValue = QUOTE(false);
+                            control = "Checkbox";
+                            defaultValue = "false";
                         };
                         class GVAR(missionTimeLength) {
-                            displayName = "Mission Length (mins):";
+                            displayName = "Mission Length:";
                             property = QGVAR(missionTimeLength);
-                            control = QUOTE(EditShort);
+                            control = QEGVAR(editorExtensions,sliderTime);
+                            increment = 150;
+                            maxTimeSeconds = 10800;
                             defaultValue = 0;
                             typeName = "NUMBER";
+                            validate = "number";
                         };
                     };
                 };

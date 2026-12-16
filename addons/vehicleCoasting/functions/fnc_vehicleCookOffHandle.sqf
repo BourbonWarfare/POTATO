@@ -8,7 +8,7 @@
 *
 *
 * Arguments:
-* _vehicle - A vehicle suffering a cook-off or engine fire event
+* 0: _vehicle - A vehicle suffering a cook-off or engine fire event <OBJECT>
 *
 * Return:
 * None
@@ -41,6 +41,6 @@ if (speed _vehicle < 4 || alive _driver ||
     !(_vehicle isKindOf "LandVehicle")) exitWith {
     TRACE_3("invalid vehicle",speed _vehicle,alive _driver,typeOf _vehicle);
 };
-TRACE_3("Continuing",_unit,_vehicle,speed _vehicle);
+TRACE_3("Continuing",_driver,_vehicle,speed _vehicle);
 [_vehicle, _driver] call FUNC(addCoastingVehicle);
 [_vehicle] call FUNC(forceBail);

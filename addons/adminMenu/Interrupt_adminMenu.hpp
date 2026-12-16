@@ -11,7 +11,7 @@ class RscEdit;
 class RscShortcutButton;
 class RscButtonMenuCancel;
 class RscButtonMenuOK;
-class RscCheckbox;
+class RscCheckBox;
 
 #define QQUOTE(var1) QUOTE(QUOTE(var1))
 #define SEND_ADMIN_MSG(msg) [ARR_2(QQUOTE(potato_adminMsg),[ARR_2(QQUOTE(msg),profileName)])] call CBA_fnc_globalEvent;
@@ -451,20 +451,38 @@ class GVAR(adminMenuDialog) {
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([] call FUNC(uihook_unitGroupSideBrief));
                 };
-                class RscButton_160055444: RscButton {
+                class RscButton_MissionRadios: RscButton {
                     idc = -1;
-                    text = "Weapons Test"; //--- ToDo: Localize;
+                    text = "List Radio Channel Settings";
                     x = QUOTE(0.01 * safezoneW);
                     y = QUOTE(0.22 * safezoneH);
+                    w = QUOTE(0.52 * safezoneW);
+                    h = QUOTE(0.05 * safezoneH);
+                    action = QUOTE(call FUNC(uihook_listRadioChannels));
+                };
+                class RscButton_LoadoutOverflows: RscButton {
+                    idc = -1;
+                    text = "List Loadout Overflows";
+                    x = QUOTE(0.01 * safezoneW);
+                    y = QUOTE(0.29 * safezoneH);
+                    w = QUOTE(0.52 * safezoneW);
+                    h = QUOTE(0.05 * safezoneH);
+                    action = QUOTE(call compile preprocessFileLineNumbers QUOTE(QPATHTOF(functions\fnc_uihook_listLoadoutOverflows.sqf)););
+                };
+                class RscButton_160055444: RscButton {
+                    idc = -1;
+                    text = "Weapons Test";
+                    x = QUOTE(0.01 * safezoneW);
+                    y = QUOTE(0.36 * safezoneH);
                     w = QUOTE(0.52 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([] call FUNC(uihook_weaponTest));
                 };
                 class RscButton_MissionTesting: RscButton {
                     idc = -1;
-                    text = "Enable Mission Checklist"; //--- ToDo: Localize;
+                    text = "Enable Mission Checklist";
                     x = QUOTE(0.01 * safezoneW);
-                    y = QUOTE(0.29 * safezoneH);
+                    y = QUOTE(0.43 * safezoneH);
                     w = QUOTE(0.52 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([] call FUNC(uihook_enableMissionTesting));
@@ -520,6 +538,7 @@ class GVAR(adminMenuDialog) {
             w = QUOTE(0.54 * safezoneW);
             h = QUOTE(0.58 * safezoneH);
             class controls {
+#define FIX_BUTTONS_YOFFSET(INDEX) ((0.01 + INDEX * 0.06) * safezoneH)
                 class PlayerList: RscListBox {
                     idc = 2180;
                     x = QUOTE(0.01 * safezoneW);
@@ -532,7 +551,7 @@ class GVAR(adminMenuDialog) {
                     idc = -1;
                     text = "Reset Gear";
                     x = QUOTE(0.255 * safezoneW);
-                    y = QUOTE(0.52 * safezoneH);
+                    y = QUOTE(FIX_BUTTONS_YOFFSET(5));
                     w = QUOTE(0.125 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([] call FUNC(uihook_resetGearButton));
@@ -540,7 +559,7 @@ class GVAR(adminMenuDialog) {
                 class ResetGearList: RscCombo {
                     idc = 2181;
                     x = QUOTE(0.387 * safezoneW);
-                    y = QUOTE(0.52 * safezoneH);
+                    y = QUOTE(FIX_BUTTONS_YOFFSET(5));
                     w = QUOTE(0.12 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                 };
@@ -548,7 +567,7 @@ class GVAR(adminMenuDialog) {
                     idc = -1;
                     text = "Reset Spectator";
                     x = QUOTE(0.255 * safezoneW);
-                    y = QUOTE(0.42 * safezoneH);
+                    y = QUOTE(FIX_BUTTONS_YOFFSET(3));
                     w = QUOTE(0.26 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([] call FUNC(uihook_resetSpectateButton));
@@ -557,7 +576,7 @@ class GVAR(adminMenuDialog) {
                     idc = -1;
                     text = "Reset Medical (Full Heal)";
                     x = QUOTE(0.255 * safezoneW);
-                    y = QUOTE(0.12 * safezoneH);
+                    y = QUOTE(FIX_BUTTONS_YOFFSET(0));
                     w = QUOTE(0.2 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([false] call FUNC(uihook_resetMedicalButton));
@@ -567,7 +586,7 @@ class GVAR(adminMenuDialog) {
                     text = "Stabilize";
                     tooltip = "Stops bleeding by bandaging wounds. Does not heal damage/pain.";
                     x = QUOTE((0.255 + 0.2) * safezoneW);
-                    y = QUOTE(0.12 * safezoneH);
+                    y = QUOTE(FIX_BUTTONS_YOFFSET(0));
                     w = QUOTE(0.06 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([2] call FUNC(uihook_resetMedicalButton));
@@ -576,20 +595,49 @@ class GVAR(adminMenuDialog) {
                     idc = -1;
                     text = "Reset Medical Group (Full Heal)";
                     x = QUOTE(0.255 * safezoneW);
-                    y = QUOTE(0.22 * safezoneH);
-                    w = QUOTE(0.26 * safezoneW);
+                    y = QUOTE(FIX_BUTTONS_YOFFSET(1));
+                    w = QUOTE(0.2 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     tooltip = "Heal all group members of the selected unit.";
                     action = QUOTE([true] call FUNC(uihook_resetMedicalButton));
+                };
+                class StabilizeGroupButton: RscButton {
+                    idc = -1;
+                    text = "Stabilize Group";
+                    tooltip = "Stops bleeding by bandaging wounds for full group. Does not heal damage/pain.";
+                    x = QUOTE((0.255 + 0.2) * safezoneW);
+                    y = QUOTE(FIX_BUTTONS_YOFFSET(1));
+                    w = QUOTE(0.06 * safezoneW);
+                    h = QUOTE(0.05 * safezoneH);
+                    action = QUOTE([3] call FUNC(uihook_resetMedicalButton));
                 };
                 class ResetMarkersButton: RscButton {
                     idc = -1;
                     text = "Reset Markers";
                     x = QUOTE(0.255 * safezoneW);
-                    y = QUOTE(0.32 * safezoneH);
+                    y = QUOTE(FIX_BUTTONS_YOFFSET(2));
                     w = QUOTE(0.26 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([UI_TAB] call FUNC(uihook_resetMarkersButton));
+                };
+                class AddBaseLinkedButton: RscButton {
+                    idc = -1;
+                    text = "Add Map/Compass/Watch";
+                    x = QUOTE(0.255 * safezoneW);
+                    y = QUOTE(FIX_BUTTONS_YOFFSET(4));
+                    w = QUOTE(0.26 * safezoneW);
+                    h = QUOTE(0.05 * safezoneH);
+                    action = QUOTE([] call FUNC(uihook_addBaseLinked));
+                };
+                class FixSpeaker: RscButton {
+                    idc = -1;
+                    text = "Fix Speaker/Voice Callouts";
+                    tooltip = "Attempts to fix player doing AI callouts";
+                    x = QUOTE(0.255 * safezoneW);
+                    y = QUOTE(FIX_BUTTONS_YOFFSET(6));
+                    w = QUOTE(0.26 * safezoneW);
+                    h = QUOTE(0.05 * safezoneH);
+                    action = QUOTE([] call FUNC(uihook_fixSpeaker));
                 };
             };
         };
@@ -717,6 +765,100 @@ class GVAR(adminMenuDialog) {
                     tooltip = "Sometimes markers don't properly initialize. Run again to fix missing player markers.";
                     y = QUOTE(0.515 * safezoneH);
                     action = QUOTE(remoteExecCall [ARR_2(QQEFUNC(markers,initLocalMarkers),0)];SEND_ADMIN_MSG(Reload all markers); [] call FUNC(reloadMarkersTab););
+                };
+            };
+        };
+        class CONTROL_RADIOS: RscControlsGroup {
+            idc = 2311;
+            x = QUOTE(0.35 * safezoneW + safezoneX);
+            y = QUOTE(0.205 * safezoneH + safezoneY);
+            w = QUOTE(0.54 * safezoneW);
+            h = QUOTE(0.58 * safezoneH);
+            class controls {
+                class RestToDefault: RscButton {
+                    idc = -1;
+                    text = "Reset To Default Sim";
+                    x = QUOTE(0.01 * safezoneW);
+                    y = QUOTE(0.01 * safezoneH);
+                    w = QUOTE(0.52 * safezoneW);
+                    h = QUOTE(0.05 * safezoneH);
+                    onButtonClick = QUOTE([ARR_2(POTATO_RADIO_RESET_TO_DEFAULT,_this#0)] call FUNC(uihook_radios));
+                };
+                class onlyRun343Sim: RestToDefault {
+                    text = "Only simulate 343";
+                    y = QUOTE(0.08 * safezoneH);
+                    onButtonClick = QUOTE([ARR_2(POTATO_RADIO_ACRE_ONLY_343,_this#0)] call FUNC(uihook_radios));
+                };
+                class arcadeMode: RestToDefault {
+                    text = "Arcade mode";
+                    y = QUOTE(0.15 * safezoneH);
+                    onButtonClick = QUOTE([ARR_2(POTATO_RADIO_SWITCH_ARCADE_MODE,_this#0)] call FUNC(uihook_radios));
+                };
+                class onlyRunBasic: RestToDefault {
+                    text = "Only in-game 343 arcade";
+                    y = QUOTE(0.22 * safezoneH);
+                    onButtonClick = QUOTE([ARR_2(POTATO_RADIO_INGAME_ONLY_343,_this#0)] call FUNC(uihook_radios));
+                };
+                class nukeRadios: RestToDefault {
+                    text = "Nuke Radios";
+                    y = QUOTE(0.29 * safezoneH);
+                    onButtonClick = QUOTE([ARR_2(POTATO_RADIO_END_RADIO_SIM,_this#0)] call FUNC(uihook_radios));
+                };
+            };
+        };
+        class CONTROL_LOADOUTS: RscControlsGroup {
+            idc = 2312;
+            x = QUOTE(0.35 * safezoneW + safezoneX);
+            y = QUOTE(0.205 * safezoneH + safezoneY);
+            w = QUOTE(0.54 * safezoneW);
+            h = QUOTE(0.58 * safezoneH);
+            class controls {
+                class RscEdit_loadoutBox: RscEdit {
+                    idc = POTATO_LOADOUTS_EDITBOX;
+                    style = 16;
+                    x = QUOTE(0.01 * safezoneW);
+                    y = QUOTE(0.01 * safezoneH);
+                    w = QUOTE(0.31 * safezoneW);
+                    h = QUOTE(0.56 * safezoneH);
+                    sizeEx = QUOTE(0.02 * safezoneH);
+                };
+                class RscCombo_factionSelect: RscCombo {
+                    idc = POTATO_LOADOUTS_FACTION_SELECT;
+                    onLBSelChanged = QUOTE(call FUNC(uihook_loadoutUpdateClasses));
+                    x = QUOTE(0.33 * safezoneW);
+                    y = QUOTE(0.02 * safezoneH);
+                    w = QUOTE(0.12 * safezoneW);
+                    h = QUOTE(0.03 * safezoneH);
+                };
+                class RscListBox_loadoutSelect: RscListBox {
+                    idc = POTATO_LOADOUTS_LOADOUT_SELECT;
+                    onLBSelChanged = QUOTE(call FUNC(uihook_loadoutUpdateLoadout));
+                    x = QUOTE(0.33 * safezoneW);
+                    y = QUOTE(0.075 * safezoneH);
+                    w = QUOTE(0.2 * safezoneW);
+                    h = QUOTE(0.33 * safezoneH);
+                };
+                class overwriteLoadoutEntries: RscButton {
+                    idc = -1;
+                    text = "Overwrite Selected Loadout";
+                    tooltip = "Overwrites a selected loadout on the server.";
+                    x = QUOTE(0.33 * safezoneW);
+                    y = QUOTE(0.41 * safezoneH);
+                    w = QUOTE(0.2 * safezoneW);
+                    h = QUOTE(0.05 * safezoneH);
+                    action = QUOTE([POTATO_LOADOUTS_BUTTON_OVERRIDE] call FUNC(uihook_loadoutButton));
+                };
+                class addLoadoutEntries: overwriteLoadoutEntries {
+                    text = "Add Additions to Selected Loadout";
+                    tooltip = "Add items in additions array to selected loadout.";
+                    y = QUOTE(0.465 * safezoneH);
+                    action = QUOTE([POTATO_LOADOUTS_BUTTON_ADD] call FUNC(uihook_loadoutButton));
+                };
+                class clearAdminLoadout: overwriteLoadoutEntries {
+                    text = "Clear Changes to Selected";
+                    tooltip = "Clear admin changes to selected loadout.";
+                    y = QUOTE(0.52 * safezoneH);
+                    action = QUOTE([POTATO_LOADOUTS_BUTTON_CLEAR] call FUNC(uihook_loadoutButton));
                 };
             };
         };
@@ -950,7 +1092,7 @@ class GVAR(markerDialog) {
             tooltip = "Should the marker be attached to the unit or unit's group";
             y = QUOTE(0.51 * safezoneH + safezoneY);
         };
-        class markerUnit_RscCheckBox: RscCheckbox {
+        class markerUnit_RscCheckBox: RscCheckBox {
             idc = POTATO_MARKER_UNIT_IDC;
             tooltip = "Should the marker be attached to the unit or unit's group";
             x = QUOTE(0.525 * safezoneW + safezoneX);

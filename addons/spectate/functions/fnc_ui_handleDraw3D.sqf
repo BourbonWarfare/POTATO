@@ -188,7 +188,42 @@ if !(GVAR(mapOpen) || GVAR(fullMapOpen)) then {
             nil
         }  count GVAR(grenades); // count used here for speed, ensure nil above this line
         GVAR(grenades) = _grenadesNew;
+
+        GVAR(timedExplosives) = GVAR(timedExplosives) select {
+            _x params ["_explosive", "_detTime"];
+            if (isNull _explosive) then { false } else {
+                private _timeStr = (_detTime - CBA_missionTime) toFixed 1;
+                private _hash = ["@position", "@texts"] createHashMapFromArray [[_explosive, 0.1], [[_timeStr]]];
+                _hash merge GVAR(timedExplosivesDrawHash);
+                drawIcon3D _hash;
+                true
+            };
+        };
         END_COUNTER(drawTracers);
+    };
+
+    // Draw bodies on map
+    if (GVAR(drawDeaths) != DEATH_VISIBLE_MODE_NONE) then {
+        private _drawName = GVAR(drawDeaths) == DEATH_VISIBLE_MODE_MARK;
+        private _cameraPosAGL = positionCameraToWorld [0,0,0];
+        {
+            _y params ["_pos", "_name", ["_side", civilian]];
+            private _color = switch (_side) do {
+                case (west): {[0, 0, 0.7, 0.6]};
+                case (east): {[0.7, 0, 0, 0.6]};
+                case (resistance): {[0, 0.7, 0, 0.6]};
+                case (civilian): {[0.5,0,0.5,0.6]};
+                default {[0.7, 0.7, 0.7, 0.6]};
+            };
+            private _dist = _cameraPosAGL distance _pos;
+            private _k = 1 min (2 / (1 max log _dist));
+            drawIcon3D [
+                "\z\ace\addons\medical_gui\ui\grave.paa",
+                _color, _pos, 0.7 * _k, 0.7 * _k, 0, ["", _name] select (_drawName && _dist < 350),
+                2, 0.04 * _k, "RobotoCondensed", "right",
+                false, 0.002 * _k, -0.019 * _k
+            ];
+        } forEach GVAR(deathHash);
     };
 };
 

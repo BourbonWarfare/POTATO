@@ -2,6 +2,7 @@
 
 if (isServer) then {
     [QGVAR(addToCurator), LINKFUNC(addToCuratorServer)] call CBA_fnc_addEventHandler;
+    call FUNC(init_serverScriptErrors);
 };
 
 GVAR(playerStartingSide) = sideUnknown;
@@ -69,6 +70,7 @@ if (hasInterface) then {
     params ["_msg", ["_from", "?"], ["_to", ""]];
     if (hasInterface) then {
         if ((_to == profileName) || {_to == "#ALL"} || {(GVAR(showNotifcations)) && {[] call FUNC(isAuthorized)}}) then {
+            if (_to == "#TECH" && {!GVAR(showTechNotifcations)}) exitWith {};
             systemChat format ["POTATO [%1>%2]: %3", _from, _to, _msg];
         };
     };
@@ -95,3 +97,14 @@ if (hasInterface) then {
 }] call CBA_fnc_addEventHandler;
 
 call FUNC(playerJipHint);
+
+// this is in core because potato_radios will run after acre, this should run first (ref https://github.com/BourbonWarfare/POTATO/pull/888)
+if (isServer) then {
+    private _list = allUnits select { !((_x getVariable ["acre_sys_radio_setup", ""]) isEqualType "") };
+    { WARNING_2("Unit %1 (%2) has bad acre var",vehicleVarName _x,name _x); } forEach _list;
+    ["potato_serverLog", {
+        params ["_addon", "_message", ["_user", "??"]];
+        diag_log formatText ["[POTATO|%1] Logging [%2]: %3", _addon, _user, _message];
+    }] call CBA_fnc_addEventHandler;
+};
+if (hasInterface) then { player setVariable ["acre_sys_radio_setup", nil]; };

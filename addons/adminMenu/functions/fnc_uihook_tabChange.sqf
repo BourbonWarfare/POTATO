@@ -1,5 +1,14 @@
 #include "script_component.hpp"
-
+/* Arguments:
+ * 0: Not used <ANY>
+ * 1: newly selected tab index <NUMBER>
+ *
+ * Return Value:
+ * None
+ *
+ * Example:
+ * [] call potato_adminMenu_fnc_uihook_tabChange
+ */
 params ["", "_sel"];
 TRACE_1("tabchange",_sel);
 
@@ -55,7 +64,7 @@ private _fnc_setListOfPlayers = {
 } forEach UI_TABS_CONTROLS;
 
 switch (_sel) do {
-case (0): {
+case UI_TABS_INDEX_ZEUS: {
         TRACE_1("showing zeus tab",_sel);
         [
             UI_TAB_ZEUS_PLAYERS,
@@ -72,7 +81,7 @@ case (0): {
             }
         ] call _fnc_setListOfPlayers;
     };
-case (1): {
+case UI_TABS_INDEX_SUPPLIES: {
         TRACE_1("showing supplies tab",_sel);
         lbClear UI_TAB_SUPPLIES_TYPE;
         GVAR(supplyClassNames) = [];
@@ -99,8 +108,9 @@ case (1): {
         {
             if ( ({(isPlayer _x)&&{alive _x}} count (units _x)) > 0) then {
                 GVAR(groupsArray) pushBack _x;
-                private _grpMembers = "";
-                {_grpMembers = _grpMembers + format ["%1, ", (name _x)];} forEach (units _x);
+                private _grpMembers = [];
+                {_grpMembers pushBack name _x;} forEach (units _x);
+                _grpMembers = _grpMembers joinString ", ";
                 private _txt = format ["%1 [%2]", _x, _grpMembers];
                 private _index = UI_TAB_SUPPLIES_GROUP lbAdd _txt;
                 UI_TAB_SUPPLIES_GROUP lbSetTooltip [_index, _grpMembers];
@@ -108,7 +118,7 @@ case (1): {
         } forEach allGroups;
         UI_TAB_SUPPLIES_GROUP lbSetCurSel 0;
     };
-case (2): {
+case UI_TABS_INDEX_END_MISSION: {
         TRACE_2("showing end mission tab",_sel,GVAR(openEndMission));
         if (GVAR(openEndMission)) then {
             UI_TAB_END_TEXT ctrlShow true;
@@ -124,11 +134,11 @@ case (2): {
             UI_TAB_END_UNLOCK ctrlShow true;
         };
     };
-case (3): {
+case UI_TABS_INDEX_TELEPORT: {
         TRACE_1("showing teleport tab",_sel);
         [
             UI_TAB_TELEPORT_PERSON,
-            nil, // default to ace name
+            {[[_this] call ACEFUNC(common,getName), 0, groupId group _this]}, // default to ace name
             {alive _this}
         ] call _fnc_setListOfPlayers;
 
@@ -137,8 +147,9 @@ case (3): {
         {
             if ( ({(isPlayer _x)&&(alive _x)} count (units _x)) != 0) then {
                 GVAR(groupsArray) pushBack _x;
-                private _grpMembers = "";
-                {_grpMembers = _grpMembers + format ["%1, ", (name _x)];} forEach (units _x);
+                private _grpMembers = [];
+                {_grpMembers pushBack name _x;} forEach (units _x);
+                _grpMembers = _grpMembers joinString ", ";
                 private _txt = format ["%1 [%2]", _x, _grpMembers];
                 private _index = UI_TAB_TELEPORT_GROUP lbAdd _txt;
                 UI_TAB_TELEPORT_GROUP lbSetTooltip [_index, _grpMembers];
@@ -146,7 +157,7 @@ case (3): {
         } forEach allGroups;
         UI_TAB_TELEPORT_GROUP lbSetCurSel 0;
     };
-case (6): {
+case UI_TABS_INDEX_HINT: {
         TRACE_1("showing mission hint tab",_sel);
         lbClear UI_TAB_MISSIONHINT_SIDE;
         lbClear UI_TAB_MISSIONHINT_RANK;
@@ -171,7 +182,7 @@ case (6): {
         } forEach MISSION_HINT_RANKS;
         UI_TAB_MISSIONHINT_RANK lbSetCurSel 0;
     };
-case (7): {
+case UI_TABS_INDEX_PLAYER_FIXES: {
         TRACE_1("showing fix unit tab",_sel);
 
         private _loadouts = [
@@ -183,6 +194,9 @@ case (7): {
             ["rifleman", ""],
             ["ftl", ""],
             ["coy", "CO and DC"],
+            ["srto", "Squad RTO"],
+            ["prto", "Plt RTO"],
+            ["crto", "Coy RTO"],
             ["uav", ""],
             ["sm", "Squad Medic"],
             ["mmgg", "MMG Gunner"],
@@ -206,8 +220,24 @@ case (7): {
             ["eng", "Logistics Engineer"],
             ["fac", ""],
             ["rifleman_02", ""],
+            ["rifleman_03", ""],
+            ["rifleman_04", ""],
             ["artl", "Artillery Leader"],
-            ["artg", "Artillery Gunner"]
+            ["artg", "Artillery Gunner"],
+            ["hmgg", "HMG Gunner"],
+            ["hmgag", "HMG Spotter/Ammo Bearer"],
+            ["hmgl", "HMG Lead"],
+            ["hatg", "HAT Gunner"],
+            ["hatag", "HAT Spotter/Ammo Bearer"],
+            ["hatl", "HAT Lead"],
+            ["sf_rifleman", "SF Rifle"],
+            ["sf_rifleman_02", "SF Rifle 2"],
+            ["sf_aar", "SF AAR"],
+            ["sf_ar", "SF AR"],
+            ["sf_lat", "SF RAT"],
+            ["sf_sl", "SF SL"],
+            ["sf_ftl", "SF FTL"],
+            ["sf_sm", "SF SM"]
         ];
         private _listGear = UI_TAB_FIX_UNIT_GEAR;
         lbClear _listGear;
@@ -368,5 +398,21 @@ Someone can't see any markers
                 }
             }
         ] call _fnc_setListOfPlayers;
+    };
+case UI_TABS_INDEX_LOADOUTS: {
+    TRACE_1("showing loadouts tab",_sel);
+    private _ctrlGrp = UI_TAB_LOADOUTS;
+    private _factionListCtrl = _ctrlGrp controlsGroupCtrl POTATO_LOADOUTS_FACTION_SELECT;
+    private _factions = allUnits apply {faction _x};
+    _factions = _factions arrayIntersect _factions;
+    private _missionConfigPath = missionConfigFile >> "CfgLoadouts";
+    lbClear _factionListCtrl;
+    {
+        if (isClass (_missionConfigPath >> _x)) then {
+            private _idx = _factionListCtrl lbAdd _x;
+            _factionListCtrl lbSetTooltip [_idx, getText (_missionConfigPath >> _x >> "description")];
+        };
+    } forEach _factions;
+    _factionListCtrl lbSetCurSel 0;
     };
 };

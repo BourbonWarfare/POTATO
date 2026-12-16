@@ -9,7 +9,7 @@
  *
  *
  * Arguments:
- * 0: The eventhandler tpye (SCALAR, default ZEUSUTILS_DEH_INVALID)
+ * 0: The eventhandler tpye <NUMBER> (default ZEUSUTILS_DEH_INVALID)
  *
  * Return Value:
  * None
@@ -46,6 +46,9 @@ switch (_ehType) do {
     };
     case ZEUSUTILS_DEH_MARKERS: {
         GVAR(draw3DFunctions) set [QGVAR(markerEH), {call FUNC(drawMarkers)}];
+    };
+    case ZEUSUTILS_DEH_ARTY: {
+        GVAR(draw3DFunctions) set [QGVAR(artyEH), {call FUNC(drawArty)}];
     };
     default {};
 };

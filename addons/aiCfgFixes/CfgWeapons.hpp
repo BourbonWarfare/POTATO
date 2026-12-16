@@ -2551,20 +2551,6 @@ class CfgWeapons {
             aiRateOfFireDistance = 500;
         };
     };
-    class ACE_VMM3: Pistol_Base_F {
-        modes[] = {"Single"};
-        class Single: Mode_SemiAuto {
-            minRange = 2;
-            minRangeProbab = 0.3;
-            midRange = 250;
-            midRangeProbab = 0.7;
-            maxRange = 400;
-            maxRangeProbab = 0.05;
-            showToPlayer = 1;
-            aiRateOfFire = 2;
-            aiRateOfFireDistance = 500;
-        };
-    };
     class CUP_arifle_ACR_BASE_556: Rifle_Base_F {
         modes[] = {"Single","FullAuto","Single_medium_optics1","Single_far_optics2","FullAuto_medium"};
         class Single: Mode_SemiAuto {
@@ -7193,7 +7179,8 @@ class CfgWeapons {
     class CUP_arifle_M4A1_BUIS_Base: CUP_arifle_M4_Base {
         modes[] = {"Single","FullAuto","Burst_medium","Single_medium_optics1","Single_medium_optics2"};
     };
-    class CUP_arifle_M4A1_MOE_short_black: CUP_arifle_M4A1_BUIS_Base {
+    class CUP_arifle_M4A1_BUIS_NoUnder_Base: CUP_arifle_M4_Base {}; // added in cupdate winter 2026?
+    class CUP_arifle_M4A1_MOE_short_black: CUP_arifle_M4A1_BUIS_NoUnder_Base {
         modes[] = {"Single","FullAuto","Burst_medium","Single_medium_optics1","Single_medium_optics2"};
         class Single: Single {
             minRange = 2;
@@ -7239,7 +7226,7 @@ class CfgWeapons {
 
         };
     };
-    class CUP_arifle_M4A1_standard_short_black: CUP_arifle_M4A1_BUIS_Base {
+    class CUP_arifle_M4A1_standard_short_black: CUP_arifle_M4A1_BUIS_NoUnder_Base {
         modes[] = {"Single","FullAuto","Burst_medium","Single_medium_optics1","Single_medium_optics2"};
         class Single: Single {
             minRange = 2;
@@ -7285,7 +7272,7 @@ class CfgWeapons {
 
         };
     };
-    class CUP_arifle_M4_MOE_BW: CUP_arifle_M4A1_BUIS_Base {
+    class CUP_arifle_M4_MOE_BW: CUP_arifle_M4A1_BUIS_NoUnder_Base {
         modes[] = {"Single","Single_medium_optics1","Single_medium_optics2"};
         class Single: Mode_SemiAuto {
             minRange = 2;

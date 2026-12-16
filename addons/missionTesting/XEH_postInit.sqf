@@ -13,7 +13,8 @@ GVAR(MissionTestingChecklistMaster) = [
             ,["Check the play area for terrain imbalances and make sure the mission maker has taken them into account (I.E. defenders need better equipment and/or more people if terrain is not in their favour",D_CHECK,MISSION_TYPE_APPLIES_TVT]
             ,["Ensure there is a signals tab, and the channel names make sense for the mission",D_CHECK,MISSION_TYPE_APPLIES_BOTH]
             ,["Ensure that if it is a night mission it is tagged as such in the mission description on the slotting screen",D_CHECK,MISSION_TYPE_APPLIES_BOTH]
-            ,["Ensure that if Safe Start ends automatically in Coop or uses a nonstandard length in a TvT (10 minutes is standard), it is clear from the slotting screen or a plan exists to inform leadership before mission start",D_CHECK,MISSION_TYPE_APPLIES_BOTH]
+            ,["Ensure that if Safe Start ends automatically or uses a nonstandard length in a TvT (10-12 minutes is standard), it is clear from the slotting screen or a plan exists to inform leadership before mission start",D_CHECK,MISSION_TYPE_APPLIES_TVT]
+            ,["Ensure that if Safe Start ends automatically in a Co-op, that it has a reason that makes sense for the mission - i.e. mission has time-sensitive mechanics",D_CHECK,MISSION_TYPE_APPLIES_COOP]
         ],D_PASSFAIL,"",D_NOTEFLAG
     ]
     ,["GEAR CHECKLIST",
@@ -37,6 +38,7 @@ GVAR(MissionTestingChecklistMaster) = [
     ,["COOP CHECKLIST",
         [
             ["Talk to the Zeus/mission-maker about their intent.",D_CHECK,MISSION_TYPE_APPLIES_COOP]
+            ,["Make sure there is resupply for loadouts (medical, AT, rifles, etc.) or another gameplay element in place.",D_CHECK,MISSION_TYPE_APPLIES_COOP]
             ,["Make sure the humans can kill whatever Zeus intends to spawn in.",D_CHECK,MISSION_TYPE_APPLIES_COOP]
             ,["Make sure that no heavy scripts are killing server FPS/CPS",D_CHECK,MISSION_TYPE_APPLIES_COOP]
             ,["Talk about the objectives and make a call on if they are doable within the time frame of 75-80 minutes assuming ideal player conditions. Essentially is it likely that we will have all objectives completed or nearing completion around the 90 minute mark (including Safe Start).",D_CHECK,MISSION_TYPE_APPLIES_COOP]
@@ -69,7 +71,7 @@ GVAR(GeneraMissionNotesForMM) = "";
 if (hasInterface) then { // Change briefing map's "Continue" button to red "BRIEF ON MAP" if it has the tag
     {
         private _missionTagVar = getMissionConfigValue _x;
-        private _missionTag = if(isNil QUOTE(_missionTagVar)) then {"NONE"} else {A_MISSION_TAGS select _missionTagVar};
+        private _missionTag = if (isNil QUOTE(_missionTagVar) || {_missionTagVar < 0 || _missionTagVar >= count A_MISSION_TAGS}) then {"NONE"} else {A_MISSION_TAGS select _missionTagVar};
         if (_missionTag == "BRIEF ON MAP") exitWith {
             INFO("brief on map");
             [{

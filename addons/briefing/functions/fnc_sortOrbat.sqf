@@ -9,7 +9,7 @@
  * 1: The array the diary entry for the orbat is built from <ARRAY>
  *
  * Examples:
- * [_orbatHash, []] call potato_briefing_fnc_addOrbat;
+ * [_orbatHash, []] call potato_briefing_fnc_sortOrbat
  *
  * TODO:
  * - Fix multiple friendly factions display overwriting eachother
@@ -172,14 +172,15 @@ private _sides = [];
             continue;
         };
         private _roleDescript = (_sideOrbatToSort get _leadKey)#0;
+        if (_roleDescript == "") then { WARNING_2("no description for %1: %2",_leadKey,_sideOrbatToSort get _leadKey); _roleDescript = _leadKey };
         _roleDescript = (toLowerANSI _roleDescript) splitString "@";
-        _roleDescript = _roleDescript#(count _roleDescript - 1);
+        _roleDescript = _roleDescript#-1;
         private _idx = _roleDescript find "(";
         private _keysToFind = if (_idx < 0) then {
             switch (true) do {
                 case ("1" in _leadStr): {["alpha", "bravo", "charlie"]};
-                case ("3" in _leadStr): {["delta", "echo", "foxtrot"]};
-                case ("2" in _leadStr): {["golf", "hotel", "india"]};
+                case ("2" in _leadStr): {["delta", "echo", "foxtrot"]};
+                case ("3" in _leadStr): {["golf", "hotel", "india"]};
                 default {["alpha", "bravo", "charlie"]};
             }
         } else {
@@ -291,16 +292,16 @@ private _sides = [];
     } forEach ["1pl", "2pl", "3pl"];
     if (_leadKey != "") then {
         {
-            private _groupID = (_y#3);
             private _key = _x;
-            _y params ["_roleDescript", "", "_used"];
+            _y params ["_roleDescript", "", "_used", "_groupID"];
             if (_used) then {continue};
             private _argArray = _y;
             private _lowerGroupID = toLowerANSI _groupID;
             private _lowerGroupDesc = toLowerANSI _roleDescript;
             {
                 if (_x in _lowerGroupDesc || _x in _lowerGroupID) exitWith {
-                    _subKeys pushBack (" | " + _key);
+                    _subKeys pushBack _key;
+                    _y set [3, " | " + _groupID];
                     _argArray set [2, true];
                 };
             } forEach ["logi", "eng"];

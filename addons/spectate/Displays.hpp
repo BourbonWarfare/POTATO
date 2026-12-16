@@ -192,7 +192,7 @@ class GVAR(overlay) {
 
                     x = 0.01;
                     y = 0.76;
-                    w = 0.29;
+                    w = 0.4;
                     h = 0.03;
 
                     text = "00:00:00";
@@ -510,7 +510,7 @@ class GVAR(overlay) {
             x = 0.25;
             y = 0.245;
             w = 0.5;
-            h = 0.65;
+            h = 0.68;
 
             text = QUOTE(HELP_TEXT);
             colorBackground[] = {0,0,0,0.5};

@@ -876,4 +876,24 @@ class CfgVehicles {
             };
         };
     };
+    class GVAR(garrisonFill): GVAR(build_a_group) {
+        displayName = "Spawn Units to Garrison Building";
+        function = QFUNC(garrisonFillModule);
+    };
+
+    class GVAR(cswTeam): GVAR(base_module) {
+        category = QGVAR(experimental);
+        EGVAR(missionModules,functionHandle) = QUOTE(call FUNC(ui_CSWTeam));
+        EGVAR(missionModules,iconText)[] = {CSWTEAM_WP_TEXT};
+        scopeCurator = 2;
+        isGlobal = 1;
+        displayName = "[EXP] Spawn CSW Team";
+        function = QEFUNC(missionModules,zeus_nClicKModule);
+    };
+
+    class GVAR(spawnAIVicAssault): GVAR(cswTeam) {
+        displayName = "[EXP] Spawn AI Movement";
+        EGVAR(missionModules,functionHandle) = QUOTE(call FUNC(ui_reinforceDialog));
+        EGVAR(missionModules,iconText)[] = {"Spawn","Unload","Move"};
+    };
 };

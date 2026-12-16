@@ -14,6 +14,7 @@
 #endif
 
 #include "\z\potato\addons\core\script_macros.hpp"
+#include "script_macros.hpp"
 
 #define TEXT_ORANGE [1,0.5,0,1]
 #define TEXT_H_LARGE 0.06
@@ -25,14 +26,6 @@
 #define D_CHECK false
 #define D_NOTEFLAG 0
 
-// Array Defines
-#define A_PASSFAIL ["FAIL","PASS","NA"]
-#define A_CHECK ["X","O"]
-#define A_YESNO ["No","Yes"]
-#define A_CHECK_TF [false,true]
-#define A_MISSION_TYPE ["BOTH","COOP","TVT"]
-#define A_MISSION_TAGS ["NONE","NIGHT","DAWN","MSV","TvT1","TvT2","AH","FOG","BRIEF ON MAP"]
-
 // BBCode Defines
 #define BBNOTEFLAG_A ["","[size=85][i](Check notes in spoiler tag!!!)[/i][/size]"]
 #define BBTRUE "[color=#00FF00]X[/color]"
@@ -42,14 +35,23 @@
 #define BBNA "[color=#FFFF00]Not Applicable[/color]"
 #define BBPASSFAIL_A [BBFAIL,BBPASS,BBNA]
 
+// Discord Markdown Defines
+#define MDTRUE ":white_check_mark:"
+#define MDFALSE ":x:"
+#define MDCHECK ":white_check_mark:"
+#define MDPASS "***PASS***"
+#define MDFAIL "***FAIL***"
+#define MDNA "***Not Applicable***"
+#define MDPASSFAIL_A [MDFAIL,MDPASS,MDNA]
+
 // Report Defines
 #define S_NEWTEXTLINE _textArray pushBack format
 #define S_NEWTEXTLINE_FORMATTEXT _textArray pushBack formatText
 #define S_NEWTEXTLINE_SHORT _textArrayShort pushBack format
 #define S_NEWTEXTLINE_FORMATTEXT_SHORT _textArrayShort pushBack formatText
-#define MISSION_TYPE_APPLIES_BOTH 0
-#define MISSION_TYPE_APPLIES_COOP 1
-#define MISSION_TYPE_APPLIES_TVT 2
+#define MISSION_TYPE_APPLIES_BOTH [0,1,2,3,4,5]
+#define MISSION_TYPE_APPLIES_COOP [0,1,3,5]
+#define MISSION_TYPE_APPLIES_TVT [0,2,4]
 
 // Menu Defines
 #define CONTROL_SIZE_H 0.05
@@ -77,3 +79,15 @@
 #define IDC_REPORT_L 7500
 #define IDC_REPORT_S 7501
 #define IDC_BREIFING 8000
+
+// Automating Armor Testing
+#define SHOTPOS_CHEST -1
+#define SHOTPOS_HEAD 0
+#define SHOTPOS_FACE 1
+
+#define OUTPUT_NONE 0
+#define OUTPUT_CLIPBOARD 1
+#define OUTPUT_RPT 2
+
+#define SELECT_OTHERCONSIDERATIONS -1
+#define SELECT_ARMOR_RESULTS 1 select 3 select 1

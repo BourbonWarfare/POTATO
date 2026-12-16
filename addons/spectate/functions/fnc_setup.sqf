@@ -139,6 +139,7 @@ GVAR(drawProjectiles) = false;
 
 // init misc GVARS
 GVAR(curList) = [];
+GVAR(drawDeaths) = DEATH_VISIBLE_MODE_NONE;
 GVAR(mapOpen) = false;
 GVAR(fullMapOpen) = false;
 GVAR(needToAddBriefings) = true;

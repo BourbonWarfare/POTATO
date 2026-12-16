@@ -18,6 +18,12 @@ GVAR(lastGarrisonRadiusValue) = sliderPosition GARRISON_RADIUS_SLIDER_IDC;
 GVAR(lastGarrisonMinValue) = sliderPosition GARRISON_MIN_SLIDER_IDC;
 GVAR(lastGarrisonMaxValue) = sliderPosition GARRISON_MAX_SLIDER_IDC;
 GVAR(lastGarrisonEnableLambs) = cbChecked (GARRISON_DISPLAY displayCtrl GARRISON_ENABLE_LAMBS_IDC);
+private _justCBA = cbChecked (GARRISON_DISPLAY displayCtrl GARRISON_JUST_CBA_POS_IDC);
+private _garrisonCBA = if (cbChecked (GARRISON_DISPLAY displayCtrl GARRISON_ENABLE_CBA_POS_IDC) || _justCBA) then {
+    [1, 2] select _justCBA
+} else {
+    0
+};
 
 [
     lbData [GARRISON_FACTIONS_IDC, GVAR(lastGarrisonFactionIndex)],
@@ -26,7 +32,8 @@ GVAR(lastGarrisonEnableLambs) = cbChecked (GARRISON_DISPLAY displayCtrl GARRISON
     GVAR(lastGarrisonRadiusValue),
     GVAR(lastGarrisonMinValue),
     GVAR(lastGarrisonMaxValue),
-    GVAR(garrisonLocation)
+    GVAR(garrisonLocation),
+    _garrisonCBA
 ] call FUNC(garrisonSpawn);
 
 // last thing, close dialog with success

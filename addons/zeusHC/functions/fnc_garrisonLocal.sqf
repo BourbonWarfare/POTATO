@@ -16,6 +16,10 @@
 #include "script_component.hpp"
 TRACE_1("Params",_this);
 
+if (isNil QGVAR(lastGarrisonEnableLambs)) then {
+    GVAR(lastGarrisonEnableLambs) = false;
+};
+
 _this spawn {
     params ["_unitsToAdd","_unitPositions","_side"];
 
@@ -39,7 +43,7 @@ _this spawn {
         _unit disableAI "PATH";
 
         if (isNull _building) then {
-            _building = (nearestObjects [_position, ["house"], 50]) select 0;
+            _building = (nearestObjects [_position, ["house", "CBA_BuildingPos"], 50]) select 0;
         };
 
         private _inside = [_unit, 0, 0] call FUNC(garrisonIsFacingWall);

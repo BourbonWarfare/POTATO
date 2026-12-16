@@ -103,18 +103,82 @@ class CfgAmmo {
         caliber = 40;
         hit = 400;
     };
-    
+
     // Custom Anti-Air Capable RPG rounds
-    class CUP_R_PG7VL_AT;
-    class CUP_R_PG7VM_AT;
-    class CUP_R_PG7V_AT;
-    class potato_R_PG7VL_AA: CUP_R_PG7VL_AT {
+    class RocketBase;
+    class CUP_R_PG7VL_AT: RocketBase {
         airLock = 1;
     };
-    class potato_R_PG7VM_AA: CUP_R_PG7VM_AT {
+    class CUP_R_PG7VM_AT: RocketBase {
         airLock = 1;
     };
-    class potato_R_PG7V_AA: CUP_R_PG7V_AT {
+    class CUP_R_PG7V_AT: RocketBase {
         airLock = 1;
+    };
+
+    // Carl Gustaf time
+    class R_MRAAWS_HEAT_F: RocketBase {
+        class EventHandlers;
+    };
+    class R_MRAAWS_HE_F: R_MRAAWS_HEAT_F {
+        class EventHandlers;
+    };
+    class GVARMAIN(R_FFV448_he): R_MRAAWS_HE_F {
+        ACEGVAR(frag,skip) = 0;
+        ACEGVAR(frag,charge) = 400; // unpublished, 2.7 kg total
+        ACEGVAR(frag,metal) = 400; // unpublished, shell casing approx
+        ACEGVAR(frag,gurney_c) = 2800;
+        ACEGVAR(frag,gurney_k) = 0.5;
+        ACEGVAR(frag,fragCount) = 5000; // ACE FRAG, when implemented reduce explosion PFX
+        ACEGVAR(frag,classes)[] = {QACEGVAR(frag,small),QACEGVAR(frag,small),QACEGVAR(frag,small),QACEGVAR(frag,medium),QACEGVAR(frag,tiny)};
+        explosionEffects = "ATMissileExplosion";
+        hit = 100;
+        indirectHit = 40;
+        indirectHitRange = 5;
+        class EventHandlers: EventHandlers {
+            class ADDON {
+                fired = QUOTE(_this call FUNC(carlGAB_DetonateLaser));
+            };
+        };
+    };
+    class GVARMAIN(R_FFV448_he_cup): GVARMAIN(R_FFV448_he) {
+        thrust = 280;
+    };
+    class GVARMAIN(R_ASM509_tb): R_MRAAWS_HE_F {
+        ACEGVAR(frag,skip) = 1; // thermobaric, no real details
+        ACEGVAR(frag,gurney_c) = 2745; // idk, PAX-42 or something
+        hit = 500;
+        indirectHit = 40;
+        indirectHitRange = 8;
+        model = "\A3\Weapons_F_Tank\Launchers\MRAWS\rocket_MRAWS_HEAT55_F.p3d";
+    };
+    class GVARMAIN(R_ASM509_tb_cup): GVARMAIN(R_ASM509_tb) {
+        thrust = 280;
+    };
+    class GVARMAIN(R_FFV469C_smoke): R_MRAAWS_HEAT_F {
+        ACEGVAR(frag,skip) = 1;
+        caliber = 0.1;
+        craterEffects = "ATRocketCrater";
+        explosive = 0.5;
+        explosionEffects = "";
+        explosionSoundEffect = "";
+        hit = 20;
+        indirectHit = 0.5;
+        indirectHitRange = 1;
+        model = "\A3\Weapons_F_Tank\Launchers\MRAWS\rocket_MRAWS_HEAT55_F.p3d";
+        class EventHandlers: EventHandlers {
+            class ADDON {
+                init = QUOTE(_this call FUNC(carlGSmoke));
+            };
+        };
+    };
+    class GVARMAIN(R_FFV469C_smoke_cup): GVARMAIN(R_FFV469C_smoke) {
+        thrust = 280;
+    };
+    // Smoke submunition
+    class SmokeShellArty;
+    class GVARMAIN(carlg_SmokeShell): SmokeShellArty {
+        effectsSmoke = "potato_filledSmoke_bigSmoke";
+        timeToLive = 30;
     };
 };

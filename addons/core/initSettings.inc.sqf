@@ -6,9 +6,25 @@
     true
 ] call cba_settings_fnc_init;
 [
+    QGVAR(showTechNotifcations),
+    "CHECKBOX",
+    ["Show #tech info", "Show more techincal/debug info in chat"],
+    ["POTATO - User", "Admin Chat"],
+    false
+] call cba_settings_fnc_init;
+[
     QGVAR(hideSystemPlayerConnecting),
     "CHECKBOX",
     ["Hide system player connection messages", "Hides ""Player is losing connection"" type messages"],
     ["POTATO - User", "Admin Chat"],
     false
+] call cba_settings_fnc_init;
+[
+    QGVAR(showPlayerStats),
+    "LIST",
+    ["Show Player Stats", "Show some bonus stats like distance walked and medical actions"],
+    ["POTATO - User"],
+    [[0, 1, 2], ["Disabled", "Enabled (Show At Bottom)", "Enabled (Show At Top)"], 0], // opt-in to give in a few sessions to test
+    0, // isGlobal
+    { call FUNC(init_stats); } // on change
 ] call cba_settings_fnc_init;
