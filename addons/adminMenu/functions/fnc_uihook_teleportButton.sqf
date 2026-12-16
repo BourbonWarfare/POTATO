@@ -76,6 +76,7 @@ private _joinNote = "";
 if (_joinGroup) then {
     _joinNote = " and joining";
     [_selectedUnit] joinSilent _selectedGroup;
+    [displayNull, UI_TABS_INDEX_TELEPORT] call FUNC(uihook_tabChange);
 };
 
 ["potato_adminMsg", [format ["Teleporting %1 to group %2 [%3]%4", name _selectedUnit, _selectedGroup, _return, _joinNote], profileName]] call CBA_fnc_globalEvent;
