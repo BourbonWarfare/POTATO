@@ -190,6 +190,7 @@ class CfgPatches {
             QGVAR(build_a_group),
             QGVAR(spawn_a_vehicle),
             QGVAR(garrison),
+            QGVAR(garrisonFill),
             QGVAR(cswTeam),
             QGVAR(spawnAIVicAssault)
         };

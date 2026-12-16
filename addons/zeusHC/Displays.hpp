@@ -222,11 +222,40 @@ class GVAR(garrison_dialog) {
             h = 1 * GUI_GRID_H;
             text = "Enable LAMBS for garrisoned units";
         };
+        class GVAR(garrison_enable_CBA_checkbox): GVAR(garrison_enable_lambs_checkbox) {
+            idc = GARRISON_ENABLE_CBA_POS_IDC;
+            x = 16 * GUI_GRID_W + GUI_GRID_X;
+            w = 1 * GUI_GRID_W;
+            tooltip = "Check placed CBA positions and garrison them";
+        };
+        class GVAR(garrison_enable_CBA_text): GVAR(garrison_enable_lambs_text) {
+            x = 17 * GUI_GRID_W + GUI_GRID_X;
+            w = 13 * GUI_GRID_W;
+            text = "Check and garrison CBA positions";
+        };
+        class GVAR(garrison_just_CBA_checkbox): GVAR(garrison_enable_lambs_checkbox) {
+            idc = GARRISON_JUST_CBA_POS_IDC;
+            x = 31 * GUI_GRID_W + GUI_GRID_X;
+            w = 1 * GUI_GRID_W;
+            tooltip = "Check CBA positions and ONLY garrison CBA positions";
+        };
+        class GVAR(garrison_just_CBA_text): GVAR(garrison_enable_lambs_text) {
+            x = 32 * GUI_GRID_W + GUI_GRID_X;
+            w = 13 * GUI_GRID_W;
+            text = "Just CBA positions";
+        };
+        class GVAR(garrison_map): RscMapControl {
+            idc = GARRISON_MAP_IDC;
+            x = 1 * GUI_GRID_W + GUI_GRID_X;
+            y = 2.5 * GUI_GRID_H + GUI_GRID_Y;
+            w = 20 * GUI_GRID_W;
+            h = 24.5 * GUI_GRID_H;
+        };
         class GVAR(garrison_factions): RscCombo {
             idc = GARRISON_FACTIONS_IDC;
-            x = 19.5 * GUI_GRID_W + GUI_GRID_X;
+            x = 28 * GUI_GRID_W + GUI_GRID_X;
             y = 1.5 * GUI_GRID_H + GUI_GRID_Y;
-            w = 8 * GUI_GRID_W;
+            w = 12 * GUI_GRID_W;
             h = 1 * GUI_GRID_H;
             tooltip = "Select a faction";
             sizeEx = 1 * GUI_GRID_H;
@@ -234,9 +263,9 @@ class GVAR(garrison_dialog) {
         class GVAR(garrison_units_slider): RscSlider {
             idc = GARRISON_UNITS_SLIDER_IDC;
             text = "Maximum Units to Spawn";
-            x = 10 * GUI_GRID_W + GUI_GRID_X;
+            x = 22 * GUI_GRID_W + GUI_GRID_X;
             y = 6 * GUI_GRID_H + GUI_GRID_Y;
-            w = 24.5 * GUI_GRID_W;
+            w = 18.5 * GUI_GRID_W;
             h = 2 * GUI_GRID_H;
             colorText[] = {1,1,1,1};
             tooltip = "The maximum units that will be spawned";
@@ -246,9 +275,9 @@ class GVAR(garrison_dialog) {
         class GVAR(garrison_chance_slider): RscSlider {
             idc = GARRISON_CHANCE_SLIDER_IDC;
             text = "Occupy Building Chance";
-            x = 10 * GUI_GRID_W + GUI_GRID_X;
+            x = 22 * GUI_GRID_W + GUI_GRID_X;
             y = 10 * GUI_GRID_H + GUI_GRID_Y;
-            w = 24.5 * GUI_GRID_W;
+            w = 18.5 * GUI_GRID_W;
             h = 2 * GUI_GRID_H;
             colorText[] = {1,1,1,1};
             tooltip = "The chance a building will be garrisoned";
@@ -258,9 +287,9 @@ class GVAR(garrison_dialog) {
         class GVAR(garrison_radius_slider): RscSlider {
             idc = GARRISON_RADIUS_SLIDER_IDC;
             text = "Occupy Radius";
-            x = 10 * GUI_GRID_W + GUI_GRID_X;
+            x = 22 * GUI_GRID_W + GUI_GRID_X;
             y = 14 * GUI_GRID_H + GUI_GRID_Y;
-            w = 24.5 * GUI_GRID_W;
+            w = 18.5 * GUI_GRID_W;
             h = 2 * GUI_GRID_H;
             colorText[] = {1,1,1,1};
             tooltip = "The radius from the placed module that the buildings will be occupied (meters)";
@@ -270,9 +299,9 @@ class GVAR(garrison_dialog) {
         class GVAR(garrison_min_slider): RscSlider {
             idc = GARRISON_MIN_SLIDER_IDC;
             text = "Occupy Min Units";
-            x = 10 * GUI_GRID_W + GUI_GRID_X;
+            x = 22 * GUI_GRID_W + GUI_GRID_X;
             y = 18 * GUI_GRID_H + GUI_GRID_Y;
-            w = 24.5 * GUI_GRID_W;
+            w = 18.5 * GUI_GRID_W;
             h = 2 * GUI_GRID_H;
             colorText[] = {1,1,1,1};
             tooltip = "Minimum units to occupy a building with";
@@ -282,9 +311,9 @@ class GVAR(garrison_dialog) {
         class GVAR(garrison_max_slider): RscSlider {
             idc = GARRISON_MAX_SLIDER_IDC;
             text = "Occupy Max Units";
-            x = 10 * GUI_GRID_W + GUI_GRID_X;
+            x = 22 * GUI_GRID_W + GUI_GRID_X;
             y = 22 * GUI_GRID_H + GUI_GRID_Y;
-            w = 24.5 * GUI_GRID_W;
+            w = 18.5 * GUI_GRID_W;
             h = 2 * GUI_GRID_H;
             colorText[] = {1,1,1,1};
             tooltip = "Maximum units to occupy a building with";
@@ -293,7 +322,7 @@ class GVAR(garrison_dialog) {
         };
         class GVAR(garrison_unit_edit): RscEdit {
             idc = GARRISON_UNITS_EDIT_IDC;
-            x = 36.5 * GUI_GRID_W + GUI_GRID_X;
+            x = 42.5 * GUI_GRID_W + GUI_GRID_X;
             y = 5.5 * GUI_GRID_H + GUI_GRID_Y;
             w = 3.5 * GUI_GRID_W;
             h = 2 * GUI_GRID_H;
@@ -302,7 +331,7 @@ class GVAR(garrison_dialog) {
         };
         class GVAR(garrison_chance_edit): RscEdit {
             idc = GARRISON_CHANCE_EDIT_IDC;
-            x = 36.5 * GUI_GRID_W + GUI_GRID_X;
+            x = 42.5 * GUI_GRID_W + GUI_GRID_X;
             y = 9.5 * GUI_GRID_H + GUI_GRID_Y;
             w = 3.5 * GUI_GRID_W;
             h = 2 * GUI_GRID_H;
@@ -311,7 +340,7 @@ class GVAR(garrison_dialog) {
         };
         class GVAR(garrison_radius_edit): RscEdit {
             idc = GARRISON_RADIUS_EDIT_IDC;
-            x = 36.5 * GUI_GRID_W + GUI_GRID_X;
+            x = 42.5 * GUI_GRID_W + GUI_GRID_X;
             y = 13.5 * GUI_GRID_H + GUI_GRID_Y;
             w = 3.5 * GUI_GRID_W;
             h = 2 * GUI_GRID_H;
@@ -320,7 +349,7 @@ class GVAR(garrison_dialog) {
         };
         class GVAR(garrison_min_edit): RscEdit {
             idc = GARRISON_MIN_EDIT_IDC;
-            x = 36.5 * GUI_GRID_W + GUI_GRID_X;
+            x = 42.5 * GUI_GRID_W + GUI_GRID_X;
             y = 17.5 * GUI_GRID_H + GUI_GRID_Y;
             w = 3.5 * GUI_GRID_W;
             h = 2 * GUI_GRID_H;
@@ -329,12 +358,79 @@ class GVAR(garrison_dialog) {
         };
         class GVAR(garrison_max_edit): RscEdit {
             idc = GARRISON_MAX_EDIT_IDC;
-            x = 36.5 * GUI_GRID_W + GUI_GRID_X;
+            x = 42.5 * GUI_GRID_W + GUI_GRID_X;
             y = 21.5 * GUI_GRID_H + GUI_GRID_Y;
             w = 3.5 * GUI_GRID_W;
             h = 2 * GUI_GRID_H;
             tooltip = "Maximum units to occupy a building with";
             onKillFocus = QUOTE([ARR_2(false,3)] call FUNC(garrisonDialogControlChange));
+        };
+    };
+};
+
+class GVAR(garrison_fill_dialog) {
+    idd = GARRISON_FILL_IDD;
+    movingEnable = 0;
+    onUnload = QUOTE(call FUNC(garrisonFillDialogClose));
+    class controls {
+        class GVAR(garrison_fill_bg): GVAR(bg) {
+            y = 12.5 * GUI_GRID_H + GUI_GRID_Y;
+            h = 5 * GUI_GRID_H;
+        };
+        class GVAR(garrison_fill_frame): GVAR(base_frame) {
+            y = 13 * GUI_GRID_H + GUI_GRID_Y;
+            h = 4 * GUI_GRID_H;
+            text = "Garrison Specific Building";
+        };
+        class GVAR(garrison_fill_cancel_btn): RscButtonMenuCancel {
+            x = 42.5 * GUI_GRID_W + GUI_GRID_X;
+            y = 15.5 * GUI_GRID_H + GUI_GRID_Y;
+            w = 4.5 * GUI_GRID_W;
+            h = 1 * GUI_GRID_H;
+            colorBackground[] = {0.5,0,0,1};
+            colorBackground2[] = {0.4,0,0,1};
+            colorBackgroundFocused[] = {0.8,0,0,1};
+            tooltip = "Cancel garrisoning";
+        };
+        class GVAR(garrison_fill_okay_btn): RscButtonMenuOK {
+            x = 39.5 * GUI_GRID_W + GUI_GRID_X;
+            y = 15.5 * GUI_GRID_H + GUI_GRID_Y;
+            w = 2 * GUI_GRID_W;
+            h = 1 * GUI_GRID_H;
+            colorBackground[] = {0,0.5,0,1};
+            colorBackground2[] = {0,0.4,0,1};
+            colorBackgroundFocused[] = {0,0.8,0,1};
+            tooltip = "Garrison single buidling";
+        };
+        class GVAR(garrison_fill_factions): RscCombo {
+            idc = GARRISON_FILL_FACTIONS_IDC;
+            x = 35 * GUI_GRID_W + GUI_GRID_X;
+            y = 14 * GUI_GRID_H + GUI_GRID_Y;
+            w = 12 * GUI_GRID_W;
+            h = 1 * GUI_GRID_H;
+            tooltip = "Select a faction";
+            sizeEx = 1 * GUI_GRID_H;
+        };
+        class GVAR(garrison_fill_units_slider): RscSlider {
+            idc = GARRISON_FILL_SLIDER_IDC;
+            text = "Number of Units to Spawn";
+            x = 5 * GUI_GRID_W + GUI_GRID_X;
+            y = 15 * GUI_GRID_H + GUI_GRID_Y;
+            w = 24.5 * GUI_GRID_W;
+            h = 2 * GUI_GRID_H;
+            colorText[] = {1,1,1,1};
+            tooltip = "The number of units to attempt to spawn";
+            sizeEx = 1 * GUI_GRID_H;
+            onSliderPosChanged = QUOTE([ARR_2(true,5)] call FUNC(garrisonDialogControlChange));
+        };
+        class GVAR(garrison_fill_unit_edit): RscEdit {
+            idc = GARRISON_FILL_EDIT_IDC;
+            x = 30.5 * GUI_GRID_W + GUI_GRID_X;
+            y = 14.5 * GUI_GRID_H + GUI_GRID_Y;
+            w = 3.5 * GUI_GRID_W;
+            h = 2 * GUI_GRID_H;
+            tooltip = "The number of units to attempt to spawn";
+            onKillFocus = QUOTE([ARR_2(false,5)] call FUNC(garrisonDialogControlChange));
         };
     };
 };
