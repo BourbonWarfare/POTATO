@@ -11,7 +11,7 @@
  * 1: The config path to the box contents to fill <CONFIG>
  * 2: Max recusion depth (Default, 1) <NUMBER>
  * 3: Name format string (Default, "%1") <STRING>
- * 4: Array of classnames to not craete (Default, []) <ARRAY>
+ * 4: Classname to not create (Default, "") <STRING>
  *
  * Return Value:
  * -2 - Recursion loop in objects (object creates itself)
@@ -30,18 +30,21 @@ params [
     ["_path", configNull, [configNull]],
     ["_maxDepth", 1, [1]],
     ["_formatString", "%1", [""]],
-    ["_blacklist", [], [[]]]
+    ["_blacklist", "", [""]]
 ];
 
 if (isNull _theObject || isNull _path) exitWith {
     TRACE_2("Bad object or path",_theObject,_path);
     -1
 };
-if (typeOf _theObject in _blacklist) exitWith {
+if (typeOf _theObject == _blacklist) exitWith {
     WARNING_2("Recursive box contents found for [%1] at depth [%2]",typeOf _theObject,count _blacklist);
     -2
 };
-_blacklist pushBack typeOf _theObject;
+if (_blacklist == "") then {
+    _blacklist = typeOf _theObject;
+};
+
 if (_theObject isKindOf "ReammoBox_F") then {
     [_theObject, 1] call ACEFUNC(cargo,setSize);
 };
