@@ -139,7 +139,7 @@ class GVAR(adminMenuDialog) {
         };
         class RscFramexxxx: RscFrame {
             idc = -1;
-            text = ""; //--- ToDo: Localize;
+            text = "";
             x = QUOTE(0.2 * safezoneW + safezoneX);
             y = QUOTE(0.2 * safezoneH + safezoneY);
             w = QUOTE(0.7 * safezoneW);
@@ -148,7 +148,7 @@ class GVAR(adminMenuDialog) {
         class RscText_1000: RscText {
             idc = -1;
             style = 2;
-            text = "POTATO (from BourbonWarfare)"; //--- ToDo: Localize;
+            text = "POTATO (from BourbonWarfare)";
             x = QUOTE(0.2 * safezoneW + safezoneX);
             y = QUOTE(0.78 * safezoneH + safezoneY);
             w = QUOTE(0.13 * safezoneW);
@@ -190,7 +190,7 @@ class GVAR(adminMenuDialog) {
                 };
                 class RscButton_160440: RscButton {
                     idc = -1;
-                    text = "Toggle Zeus Control"; //--- ToDo: Localize;
+                    text = "Toggle Zeus Control";
                     x = QUOTE(0.22 * safezoneW);
                     y = QUOTE(0.01 * safezoneH);
                     w = QUOTE(0.27 * safezoneW);
@@ -208,7 +208,7 @@ class GVAR(adminMenuDialog) {
             class controls {
                 class RscButton_unlockEnd: RscButton {
                     idc = 1101;
-                    text = "Unlock"; //--- ToDo: Localize;
+                    text = "Unlock";
                     x = QUOTE(0.01 * safezoneW);
                     y = QUOTE(0.01 * safezoneH);
                     w = QUOTE(0.52 * safezoneW);
@@ -224,7 +224,7 @@ class GVAR(adminMenuDialog) {
                 };
                 class RscButton_AllVictory: RscButton {
                     idc = -1;
-                    text = "All Victory"; //--- ToDo: Localize;
+                    text = "All Victory";
                     x = QUOTE(0.05 * safezoneW);
                     y = QUOTE(0.436 * safezoneH);
                     w = QUOTE(0.2 * safezoneW);
@@ -233,7 +233,7 @@ class GVAR(adminMenuDialog) {
                 };
                 class RscButton_Defeat: RscButton {
                     idc = -1;
-                    text = "All Defeat"; //--- ToDo: Localize;
+                    text = "All Defeat";
                     x = QUOTE(0.25 * safezoneW);
                     y = QUOTE(0.436 * safezoneH);
                     w = QUOTE(0.2 * safezoneW);
@@ -242,7 +242,7 @@ class GVAR(adminMenuDialog) {
                 };
                 class RscButton_16055: RscButton {
                     idc = -1;
-                    text = "West Victory"; //--- ToDo: Localize;
+                    text = "West Victory";
                     x = QUOTE(0.05 * safezoneW);
                     y = QUOTE(0.48 * safezoneH);
                     w = QUOTE(0.2 * safezoneW);
@@ -251,7 +251,7 @@ class GVAR(adminMenuDialog) {
                 };
                 class RscButton_1611: RscButton {
                     idc = -1;
-                    text = "East Victory"; //--- ToDo: Localize;
+                    text = "East Victory";
                     x = QUOTE(0.25 * safezoneW);
                     y = QUOTE(0.48 * safezoneH);
                     w = QUOTE(0.2 * safezoneW);
@@ -260,7 +260,7 @@ class GVAR(adminMenuDialog) {
                 };
                 class RscButton_1612: RscButton {
                     idc = -1;
-                    text = "Ind Victory"; //--- ToDo: Localize;
+                    text = "Ind Victory";
                     x = QUOTE(0.05 * safezoneW);
                     y = QUOTE(0.523 * safezoneH);
                     w = QUOTE(0.2 * safezoneW);
@@ -269,7 +269,7 @@ class GVAR(adminMenuDialog) {
                 };
                 class RscButton_1613: RscButton {
                     idc = -1;
-                    text = "Civ Victory"; //--- ToDo: Localize;
+                    text = "Civ Victory";
                     x = QUOTE(0.25 * safezoneW);
                     y = QUOTE(0.523 * safezoneH);
                     w = QUOTE(0.2 * safezoneW);
@@ -303,7 +303,7 @@ class GVAR(adminMenuDialog) {
                 };
                 class RscButton_1xxx60055: RscButton {
                     idc = -1;
-                    text = "Spawn Supplies"; //--- ToDo: Localize;
+                    text = "Spawn Supplies";
                     x = QUOTE(0.255 * safezoneW);
                     y = QUOTE(0.52 * safezoneH);
                     w = QUOTE(0.26 * safezoneW);
@@ -337,12 +337,18 @@ class GVAR(adminMenuDialog) {
                 };
                 class RscButton_160055: RscButton {
                     idc = -1;
-                    text = "Move to Group"; //--- ToDo: Localize;
-                    x = QUOTE(0.255 * safezoneW);
+                    text = "Move to Group";
+                    x = QUOTE(0.22 * safezoneW);
                     y = QUOTE(0.52 * safezoneH);
-                    w = QUOTE(0.26 * safezoneW);
+                    w = QUOTE(0.15 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([] call FUNC(uihook_teleportButton));
+                };
+                class RscButton_160056: RscButton_160055 {
+                    idc = -1;
+                    text = "Move to Group And Join-Group";
+                    x = QUOTE((.22 + 0.155) * safezoneW);
+                    action = QUOTE([true] call FUNC(uihook_teleportButton));
                 };
             };
         };
@@ -355,7 +361,7 @@ class GVAR(adminMenuDialog) {
             class controls {
                 class RscButton_1605412: RscButton {
                     idc = -1;
-                    text = "Turn ON (Make Safe)"; //--- ToDo: Localize;
+                    text = "Turn ON (Make Safe)";
                     x = QUOTE(0.01 * safezoneW);
                     y = QUOTE(0.01 * safezoneH);
                     w = QUOTE(0.52 * safezoneW);
@@ -364,13 +370,13 @@ class GVAR(adminMenuDialog) {
                 };
                 class RscButton_164122223: RscButton {
                     idc = -1;
-                    text = "Turn OFF (Start Mission)"; //--- ToDo: Localize;
+                    text = "Turn OFF (Start Mission)";
                     x = QUOTE(0.01 * safezoneW);
                     y = QUOTE(0.08 * safezoneH);
                     w = QUOTE(0.52 * safezoneW);
                     h = QUOTE(0.05 * safezoneH);
                     action = QUOTE([false] call FUNC(uihook_safeStart));
-                    tooltip = "Overrides Safe Start safety below"; //--- ToDo: Localize;
+                    tooltip = "Overrides Safe Start safety below";
                 };
                 class ctrlCheckbox_2410720: ctrlCheckbox {
                     idc = -1;
@@ -426,7 +432,7 @@ class GVAR(adminMenuDialog) {
             class controls {
                 class RscButton_1605412: RscButton {
                     idc = -1;
-                    text = "Verify Mods (experimental, might lag)"; //--- ToDo: Localize;
+                    text = "Verify Mods (experimental, might lag)";
                     x = QUOTE(0.01 * safezoneW);
                     y = QUOTE(0.01 * safezoneH);
                     w = QUOTE(0.52 * safezoneW);
@@ -650,7 +656,7 @@ class GVAR(adminMenuDialog) {
             class controls {
                 class GiveAdminGun: RscButton {
                     idc = -1;
-                    text = "Give Admin Gun"; //--- ToDo: Localize;
+                    text = "Give Admin Gun";
                     x = QUOTE(0.01 * safezoneW);
                     y = QUOTE(0.01 * safezoneH);
                     w = QUOTE(0.52 * safezoneW);

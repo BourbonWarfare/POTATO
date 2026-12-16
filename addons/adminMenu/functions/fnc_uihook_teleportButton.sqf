@@ -1,6 +1,6 @@
 #include "script_component.hpp"
 /* Arguments:
- * None
+ * 0: Join Group <BOOL> (Optional)
  *
  * Return Value:
  * None
@@ -8,6 +8,8 @@
  * Example:
  * [] call potato_adminMenu_fnc_uihook_teleportButton
  */
+
+params [["_joinGroup", false]];
 TRACE_1("params",_this);
 
 private _selectedUnit = missionNamespace getVariable [
@@ -70,4 +72,11 @@ private _return = if (_vehicle == _leader) then {
     }
 };
 
-["potato_adminMsg", [format ["Teleporting %1 to group %2 [%3]", name _selectedUnit, _selectedGroup, _return], profileName]] call CBA_fnc_globalEvent;
+private _joinNote = "";
+if (_joinGroup) then {
+    _joinNote = " and joining";
+    [_selectedUnit] joinSilent _selectedGroup;
+    [displayNull, UI_TABS_INDEX_TELEPORT] call FUNC(uihook_tabChange);
+};
+
+["potato_adminMsg", [format ["Teleporting %1 to group %2 [%3]%4", name _selectedUnit, _selectedGroup, _return, _joinNote], profileName]] call CBA_fnc_globalEvent;
