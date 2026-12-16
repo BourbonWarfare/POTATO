@@ -11,7 +11,7 @@
  * 1: The config path to the box contents to fill <CONFIG>
  * 2: Max recusion depth (Default, 1) <NUMBER>
  * 3: Name format string (Default, "%1") <STRING>
- * 4: Array of classnames to not craete (Default, []) <ARRAY>
+ * 4: Classname to not create (Default, "") <STRING>
  *
  * Return Value:
  * -2 - Recursion loop in objects (object creates itself)
