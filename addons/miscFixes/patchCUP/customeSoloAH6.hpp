@@ -7,6 +7,8 @@ class GVARMAIN(B_AH6M_USA_SOLO): CUP_B_AH6M_USA {
     displayName = "AH-6M (Solo)";
     driverWeaponsInfoType = "RscOptics_UAV_gunner";
     memoryPointDriverOptics = "FLIR_end";
+    weapons[] += {"Laserdesignator_mounted"};
+    magazines[] += {"Laserbatteries"};
     delete PilotCamera;
     class PilotCamera {
         ACEGVAR(missileguidance,usePilotCameraForTargeting) = 1;
@@ -14,39 +16,6 @@ class GVARMAIN(B_AH6M_USA_SOLO): CUP_B_AH6M_USA {
         gunBeg = "FLIR_end";
         gunEnd = "FLIR_begin";
         memoryPointGun = "FLIR_end";
-        discretedistance[] = {
-            100,
-            200,
-            300,
-            400,
-            500,
-            600,
-            700,
-            800,
-            900,
-            1000,
-            1100,
-            1200,
-            1300,
-            1400,
-            1500,
-            1600,
-            1700,
-            1800,
-            1900,
-            2000,
-            2100,
-            2200,
-            2300,
-            2400,
-            2500,
-            2600,
-            2700,
-            2800,
-            2900,
-            3000
-        };
-        discretedistanceinitindex = 3;
         weapons[] = {"Laserdesignator_mounted"};
         magazines[] = {"Laserbatteries"};
         minTurn = -180;
@@ -57,7 +26,7 @@ class GVARMAIN(B_AH6M_USA_SOLO): CUP_B_AH6M_USA {
         initElev = 0;
         maxXRotSpeed = 0.5;
         maxYRotSpeed = 0.5;
-        pilotOpticsShowCursor = 0;
+        pilotOpticsShowCursor = 1;
         class OpticsIn {
             class Wide {
                 opticsDisplayName = "WIDE";
@@ -67,50 +36,45 @@ class GVARMAIN(B_AH6M_USA_SOLO): CUP_B_AH6M_USA {
                 initAngleY = 0;
                 minAngleY = 0;
                 maxAngleY = 0;
-                initFov = 0.36;
-                minFov = 0.36;
-                maxFov = 0.36;
+                initFov = 0.466;
+                minFov = 0.466;
+                maxFov = 0.466  ;
                 visionMode[] = {"Normal", "NVG", "Ti"};
                 thermalMode[] = {0, 1};
-                directionStabilized = 0;
-                horizontallyStabilized = 0;
+                directionStabilized = 1;
                 gunnerOpticsModel = "\A3\Drones_F\Weapons_F_Gamma\Reticle\UAV_Optics_Gunner_wide_F.p3d";
                 opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur3"};
                 gunnerOpticsEffect[] = {"TankCommanderOptics2"};
             };
             class Medium: Wide {
                 opticsDisplayName = "MED";
-                initFov = 0.24;
-                minFov = 0.24;
-                maxFov = 0.24;
+                initFov = 0.2;
+                minFov = 0.2;
+                maxFov = 0.2;
                 gunnerOpticsModel = "\A3\Drones_F\Weapons_F_Gamma\Reticle\UAV_Optics_Gunner_medium_F.p3d";
             };
             class Narrow: Wide {
                 opticsDisplayName = "NAR1";
-                initFov = 0.12;
-                minFov = 0.12;
-                maxFov = 0.12;
+                initFov = 0.1;
+                minFov = 0.1;
+                maxFov = 0.1;
                 gunnerOpticsModel = "\A3\Drones_F\Weapons_F_Gamma\Reticle\UAV_Optics_Gunner_narrow_F.p3d";
             };
-            class Narrow2: Wide {
+            class Narrow2: Narrow {
                 opticsDisplayName = "NAR2";
-                initFov = 0.035;
-                minFov = 0.035;
-                maxFov = 0.035;
-                gunnerOpticsModel = "\A3\Drones_F\Weapons_F_Gamma\Reticle\UAV_Optics_Gunner_narrow_F.p3d";
+                initFov = 0.02;
+                minFov = 0.02;
+                maxFov = 0.02;
             };
-            class Narrow3: Wide {
+            class Narrow3: Narrow {
                 opticsDisplayName = "NAR3";
-                initFov = 0.015;
-                minFov = 0.015;
-                maxFov = 0.015;
-                gunnerOpticsModel = "\A3\Drones_F\Weapons_F_Gamma\Reticle\UAV_Optics_Gunner_narrow_F.p3d";
+                initFov = 0.0131579;
+                minFov = 0.0131579;
+                maxFov = 0.0131579;
             };
             showMiniMapInOptics = 0;
             showUAVViewpInOptics = 0;
             showSlingLoadManagerInOptics = 1;
         };
     };
-    weapons[] += {"Laserdesignator_mounted"};
-    magazines[] += {"Laserbatteries"};
 };

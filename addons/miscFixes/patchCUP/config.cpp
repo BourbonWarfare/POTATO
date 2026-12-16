@@ -5,7 +5,8 @@
 class CfgPatches {
     class ADDON {
         units[] = {
-            QGVARMAIN(CUP_I_Hilux_dragon)
+            QGVARMAIN(CUP_I_Hilux_dragon),
+            QGVARMAIN(B_AH6M_USA_SOLO)
         };
         weapons[] = {
             QGVARMAIN(CUP_launch_M47_veh),
