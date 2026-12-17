@@ -108,3 +108,13 @@ if (isServer) then {
     }] call CBA_fnc_addEventHandler;
 };
 if (hasInterface) then { player setVariable ["acre_sys_radio_setup", nil]; };
+
+// JSRS 2025, non/same-keyed optional configs
+if (EGVAR(assignGear,usePotato) && hasInterface) then {
+    private _hasFrontline = ["jsrs2025_config_audio_profile_frontline"] call ACEFUNC(common,isModLoaded);
+    private _hasRecon = ["jsrs2025_config_audio_profile_recon"] call ACEFUNC(common,isModLoaded);
+    if (_hasFrontline || _hasRecon) then {
+        private _text = ["error", ["Frontline", "Recon"] select _hasRecon] select (_hasFrontline || _hasRecon);
+        ["potato_adminMsg", [format ["Using JSRS Optionals [%1]", _text], profileName]] call CBA_fnc_globalEvent;
+    };
+};
