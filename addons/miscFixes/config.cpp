@@ -15,6 +15,20 @@ class CfgPatches {
         VERSION_CONFIG;
     };
     BWC_CONFIG(potato_fortify);
+    class jsrs_soundmod_complete_edition {
+        units[] = {};
+        weapons[] = {};
+        requiredVersion = 1;
+        requiredAddons[] = { "A3_Data_F_Decade_Loadorder" };
+        author = "Dummy";
+    };
+    class jsrs_soundmod_complete_edition_soundfiles {
+        units[] = {};
+        weapons[] = {};
+        requiredVersion = 1;
+        requiredAddons[] = { "A3_Data_F_Decade_Loadorder" };
+        author = "Dummy";
+    };
 };
 
 
