@@ -82,7 +82,7 @@ if ((inputAction "CuratorInterface") > 0 && {!isNull (getAssignedCuratorLogic pl
     [
         {!isNull curatorCamera},
         {
-            curatorCamera setPosASL positionCameraToWorld [0,0,0];
+            curatorCamera setPosASL AGLToASL positionCameraToWorld [0,0,0];
             curatorCamera setDir (getDirVisual GVAR(cam));
         }
     ] call CBA_fnc_waitUntilAndExecute;
@@ -96,7 +96,7 @@ if (CHECK_CBA_KEYBIND(toggleLight)) exitWith {
         { deleteVehicle _x; } forEach GVAR(camLights);
         GVAR(camLights) = [];
     } else {
-        private _cameraLight = "#lightpoint" createVehicleLocal getPosASL GVAR(cam);
+        private _cameraLight = "#lightpoint" createVehicleLocal ASLToAGL getPosASL GVAR(cam);
         _cameraLight setLightBrightness 2;
         _cameraLight setLightAmbient [1,1,1];
         _cameraLight setLightColor [0,0,0];

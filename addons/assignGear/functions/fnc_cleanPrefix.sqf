@@ -28,8 +28,7 @@ private _cleanedClassname = GVAR(classnameCache) getOrDefaultCall [_unitClassnam
         if ((_unitClassname select [0, _prefixLength]) == _x) exitWith {
             _cleanedClassname = _unitClassname select [_prefixLength]; // Select everything after the prefix
         };
-        nil
-    } count GVAR(prefixes);  // count used here for speed, make sure nil is above this line
+    } forEach GVAR(prefixes);
 
     _cleanedClassname;
 }, true];

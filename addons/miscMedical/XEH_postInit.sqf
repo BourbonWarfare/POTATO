@@ -403,7 +403,7 @@ DFUNC(generateVisuals) = {
                 drawIcon3D [
                     "\a3\ui_f\data\IGUI\Cfg\Cursors\explosive_ca.paa",
                     _colour,
-                    ASLToAGL _iconPosition,
+                    _iconPosition,
                     0.2, 0.2, 1,
                     format ["Distance: %1m Pressure: %2Pa Fatality Chance: %3 PsI: %4", _distance, _pressureAtPosition, _chanceOfFatality, _pressureAtPosition / 6895]
                 ];
