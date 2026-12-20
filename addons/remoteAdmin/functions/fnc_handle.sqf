@@ -10,7 +10,7 @@
  * None
  *
  * Examples:
- * ["notify", "hi world!"] call potato_remote_admin_handle;
+ * ["remote_admin:notify", [["message", "hi everyone!"]]] call potato_remote_admin_handle;
  *
  * Public: No
  */
