@@ -19,7 +19,9 @@
 TRACE_1("params",_this);
 
 params ["_command", "_payloadJson"];
-_command = (_command splitString ":") select 1;
+(_command splitString ":") params ["_namespace", "_command"];
+if (_namespace isNotEqualTo "remote_admin") exitWith {};
+
 private _payload = fromJSON _payloadJson;
 
 private _password = profileNamespace getVariable QGVAR(password);
