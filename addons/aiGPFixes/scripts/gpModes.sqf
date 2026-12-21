@@ -1,6 +1,26 @@
 #include "\z\potato\addons\aiGPFixes\script_component.hpp"
+/*
+ * Author: Lambda.Tiger
+ * Outputs useful information and relevant changes to align all grenade
+ * launchers accuracy with our desired values of AI inaccuracy. It outputs
+ * the required addons array, class changes, relevant base classes, etc for
+ * each addon requested. Will need some editing depending on whether firemodes
+ * should be changed.
+ *
+ * Arguments:
+ * 0: Array of pairs of mod cfgPatches regex string and short name for diag logging <ARRAY>
+ * 1: Base UGL classname <STRING>
+ *
+ * Return Value:
+ * None
+ *
+ * Example:
+ * call compileScript ["\z\potato\addons\aiGPFixes\scripts\gpModes.sqf"];
+ *
+ * Public: No
+ */
 params [["_mods", [
-    ["rhs_.*/gi", "RHS"],
+    ["rhs_.*/gi", "RHS AFRF"],
     ["cup_.*/gi", "CUP"],
     ["ptv_.*/gi", "PTV"],
     ["nia_.*|hlc_.*|hlc.*|sp_.*/gi", "NIArms", ["NIA_RifleGrenade"]],
