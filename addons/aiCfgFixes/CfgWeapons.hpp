@@ -11,12 +11,6 @@ class CfgWeapons {
     class GrenadeLauncher: Default {
         aiDispersionCoefX = 3;
     };
-    class UGL_F: GrenadeLauncher {
-        class Single: Mode_SemiAuto {
-            aiDispersionCoefX = 3;
-            aiDispersionCoefY = 6;
-        };
-    };
     class hgun_P07_F: Pistol_Base_F {
         modes[] = {"Single"};
         class Single: Mode_SemiAuto {
@@ -4008,7 +4002,7 @@ class CfgWeapons {
         };
     };
     class CUP_Vhmg_M2_veh: HMG_M2 {
-        aiDispersionCoefX = 3.5;
+        aiDispersionCoefX = 4;
         aiDispersionCoefY = 5;
         modes[] = {"Manual","close","short","medium","far"};
         class Manual: MGun {
