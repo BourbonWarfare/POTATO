@@ -15,6 +15,7 @@ if (isServer) then {
     [_winningSideSide, "Mission ended", _missionTypeStr] call ocap_fnc_exportData;
     private _debugMsg = format ["Saving OCAP recording with winning side %1 and mission type %2", _winningSide, _missionTypeStr];
     ["potato_adminMsg", [_debugMsg, profileName, "#ALL"]] call CBA_fnc_globalEvent;
+    ["potato_missionEnd"] call CBA_fnc_globalEvent;
 };
 
 if ((!hasInterface) || {EGVAR(core,playerStartingSide) isEqualTo _winningSide} || {_winningSide isEqualTo "all"}) then {
