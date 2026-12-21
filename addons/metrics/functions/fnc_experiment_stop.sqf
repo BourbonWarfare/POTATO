@@ -18,7 +18,7 @@
 
 params [["_name", "", [""]]];
 
-if (!isDedicated || {isNil QGVAR(experiments)} || {!(_name in GVAR(experiments))}) exitWith {false};
+if (!isDedicated || {!(_name in GVAR(experiments))}) exitWith {false};
 
 GVAR(experiments) deleteAt _name;
 profileNamespace setVariable [QGVAR(experiments), GVAR(experiments)];

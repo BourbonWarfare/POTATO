@@ -21,7 +21,7 @@ params ["_state", "_collector", "_condition"];
 _state params ["_active", "_sampleRate", "_deadline", "_rows"];
 
 private _now = potato_missionTime;
-if (!_active || {isNull player} || {_sampleRate > 0 && {_now < _deadline}}) exitWith {_state};
+if (!_active || {_sampleRate > 0 && {_now < _deadline}}) exitWith {_state};
 
 if (_sampleRate > 0) then {
     _state set [2, _now + (1 / _sampleRate)];

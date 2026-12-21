@@ -35,11 +35,9 @@ if (hasInterface) then {
     [LINKFUNC(client_doExperiments)] call CBA_fnc_addPerFrameHandler;
     [QGVAR(synchronize), LINKFUNC(client_synchronize)] call CBA_fnc_addEventHandler;
 
-    if (isMultiplayer && {!isServer}) then {
-        [{clientOwner > SERVER_CLIENT_ID && {SESSION_SECRET != ""}}, {
-            [QGVAR(requestSync), [clientOwner, SESSION_SECRET]] call CBA_fnc_serverEvent;
-        }] call CBA_fnc_waitUntilAndExecute;
-    };
+    [{clientOwner > SERVER_CLIENT_ID && {SESSION_SECRET != ""}}, {
+        [QGVAR(requestSync), [clientOwner, SESSION_SECRET]] call CBA_fnc_serverEvent;
+    }] call CBA_fnc_waitUntilAndExecute;
 
     [{call FUNC(client_drain)}, BUFFER_WINDOW] call CBA_fnc_addPerFrameHandler;
     ["potato_missionEnd", { call FUNC(client_drain) }] call CBA_fnc_addEventHandler;

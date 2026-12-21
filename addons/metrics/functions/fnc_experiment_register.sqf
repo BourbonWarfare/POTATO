@@ -28,8 +28,7 @@ params [
     ["_endDate", [2099, 1, 1, 0, 0, 0, 0], [[]]]
 ];
 
-if (!isDedicated || {isNil QGVAR(experiments)} || {_name == ""} || {_sampleRate < 0}) exitWith {false};
-if !(_endDate isEqualTypeArray [0, 0, 0, 0, 0, 0, 0]) exitWith {false};
+if (!isDedicated || {_name == ""} || {_sampleRate < 0}) exitWith {false};
 if ([systemTimeUTC, _endDate] call FUNC(server_isExpired)) exitWith {false};
 
 GVAR(experiments) set [_name, [_sampleRate, +_endDate, _collector, _condition]];
