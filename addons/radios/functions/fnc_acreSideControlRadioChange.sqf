@@ -24,5 +24,4 @@ lnbClear _ctrlChannels;
     _ctrlChannels lnbAddRow [str (_forEachIndex + 1), _x];
 } forEach _channels;
 
-private _sideIndex = lbCurSel _ctrlSide;
 _ctrlChannels lnbSetCurSelRow _channelIndex;

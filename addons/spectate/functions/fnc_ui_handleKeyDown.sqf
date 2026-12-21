@@ -93,7 +93,7 @@ if ((inputAction "CuratorInterface") > 0 && {!isNull (getAssignedCuratorLogic pl
 // handle spectate lights
 if (CHECK_CBA_KEYBIND(toggleLight)) exitWith {
     if (GVAR(camLightsOn)) then {
-        { deleteVehicle _x; } forEach GVAR(camLights);
+        deleteVehicle GVAR(camLights);
         GVAR(camLights) = [];
     } else {
         private _cameraLight = "#lightpoint" createVehicleLocal ASLToAGL getPosASL GVAR(cam);
