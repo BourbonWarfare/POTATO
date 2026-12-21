@@ -26,7 +26,7 @@ private _payload = fromJSON _payloadJson;
 
 private _password = profileNamespace getVariable QGVAR(password);
 if (isNil "_password") exitWith {
-    LOG(format ["%1 not defined in `profileNamespace`", QGVAR(password)]);
+    LOG("potato_remoteAdmin_password not defined in `profileNamespace`");
 };
 
 private _verify = {
