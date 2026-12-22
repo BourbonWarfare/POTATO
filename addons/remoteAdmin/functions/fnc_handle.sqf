@@ -19,7 +19,7 @@
 TRACE_1("params",_this);
 
 params ["_command", "_payloadJson"];
-(_command splitString ":") params ["_namespace", "_command"];
+(_command splitString ":") params [["_namespace", "", [""]], ["_command", "", [""]]];
 if (_namespace isNotEqualTo "remote_admin") exitWith {};
 
 private _payload = fromJSON _payloadJson;
@@ -55,7 +55,7 @@ switch (_command) do {
     };
     case "notify": {
         LOG_1("Notifying server",_payload);
-        [QGVAR(notify), _payload get "message"] call CBA_fnc_globalEvent;
+        ["potato_notify", _payload get "message"] call CBA_fnc_globalEvent;
     };
     default {
     };
