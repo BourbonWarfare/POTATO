@@ -36,3 +36,8 @@ enabled = true
 
 [sqf.string_concat_in_loop]
 enabled = "pedantic"
+
+[sqf.invalid_args]
+options.check_function_calls = ["potato"]
+#false warnings for bis_fnc_getVirtualItemCargo and cba_notify
+options.header_regex = "ace"

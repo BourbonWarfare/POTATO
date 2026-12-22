@@ -21,7 +21,6 @@
 //IGNORE_PRIVATE_WARNING["_localCuratorModule"];
 TRACE_1("diag marker Handle:",diag_frameNo);
 
-private _modulePosASL = getPosASL _localCuratorModule;
 if (isNil QEGVAR(artillery,artilleryGunArray)) exitWith {};
 if (isNil QGVAR(artyIcons)) then {
     GVAR(artyIcons) = createHashMap;
