@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 /*
  * Author: tcvm
  * Register or replace a persistent experiment. Call locally on the dedicated server.
