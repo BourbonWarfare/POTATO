@@ -8,7 +8,7 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"rhs_main_loadorder"};
+        requiredAddons[] = {"potato_strongerFlashlights", "rhs_main_loadorder"};
         skipWhenMissingDependencies = 1;
         author = "Potato";
         authors[] = {"Carl", "Chesheire", "Lambda.Tiger"};
