@@ -48,4 +48,4 @@ _smoke1 setParticleParams [
 _smoke1 setDropInterval 0.0075;
 triggerAmmo _projectile;
 
-[{{deleteVehicle _x} forEach _this}, [_smoke0, _smoke1], 0.2] call CBA_fnc_waitAndExecute;
+[{deleteVehicle _this}, [_smoke0, _smoke1], 0.2] call CBA_fnc_waitAndExecute;

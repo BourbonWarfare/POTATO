@@ -195,9 +195,7 @@ private _flyInHeight = _paradropInfo get "flyInHeight";
                     private _dot = (_planePos vectorDiff _egressPos) vectorDotProduct (_expandedPos vectorDiff _egressPos);
                     if (_dot * _origDot < 0) then {
                         private _v = _x;
-                        {
-                            _v deleteVehicleCrew _x;
-                        } forEach crew _v;
+                        deleteVehicleCrew _v;
                         deleteVehicle _x;
                         _x = objNull;
                     };

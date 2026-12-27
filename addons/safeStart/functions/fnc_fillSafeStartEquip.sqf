@@ -285,7 +285,7 @@ _itemBoolArray = [
     (_explosives arrayIntersect (_unitHash getOrDefault ["sl", []])) isNotEqualTo []
 ];
 _subString = switch (true) do {
-    case (_itemBoolArray#2 && _itemBoolArray#2): {"FTL+"};
+    case (_itemBoolArray#2 && _itemBoolArray#3): {"FTL+"};
     case (_itemBoolArray#2): {"FTL"};
     case (_itemBoolArray#3): {"SL+"};
     default {""};

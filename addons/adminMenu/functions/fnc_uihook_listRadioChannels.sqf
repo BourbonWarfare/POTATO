@@ -44,7 +44,7 @@ private _diaryBuilder = ["<font size=28 face=""PuristaBold"">Radio Channels</fon
     if (_groups isEqualTo [] && _units isEqualTo []) then {continue};
     _diaryBuilder pushBack format ["<font color=""%1"" size=20 face=""PuristaBold"">%2 Radios Channels</font>", _color, _sideStr];
     _diaryBuilder pushBack "<font size=16 face=""PuristaBold"">Group Default Channels</font>";
-    private _groupHash = createHashMap;
+
     {
         private _channels = [
             _x getVariable [QEGVAR(radios,srchannel),-1],
@@ -68,7 +68,7 @@ private _diaryBuilder = ["<font size=28 face=""PuristaBold"">Radio Channels</fon
     } forEach _groups;
 
     _diaryBuilder pushBack "<font size=16 face=""PuristaBold"">Specific Unit Channels</font>";
-    private _unitHash = createHashMap;
+
     {
         private _channels = [
             _x getVariable [QEGVAR(radios,srchannel),-1],

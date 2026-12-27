@@ -31,7 +31,7 @@ if (GVAR(running)) then {
     player switchCamera "INTERNAL";
     deleteVehicle GVAR(cam);
 
-    { deleteVehicle _x; } forEach GVAR(camLights);
+    deleteVehicle GVAR(camLights);
     GVAR(camLights) = [];
 
     // reset spectator view distance
