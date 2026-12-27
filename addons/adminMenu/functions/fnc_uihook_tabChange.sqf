@@ -106,7 +106,7 @@ case UI_TABS_INDEX_SUPPLIES: {
         lbClear UI_TAB_SUPPLIES_GROUP;
         GVAR(groupsArray) = [];
         {
-            if ( ({(isPlayer _x)&&{alive _x}} count (units _x)) > 0) then {
+            if ( (units _x) findIf {isPlayer _x && alive _x} != -1 ) then {
                 GVAR(groupsArray) pushBack _x;
                 private _grpMembers = [];
                 {_grpMembers pushBack name _x;} forEach (units _x);
@@ -145,7 +145,7 @@ case UI_TABS_INDEX_TELEPORT: {
         lbClear UI_TAB_TELEPORT_GROUP;
         GVAR(groupsArray) = [];
         {
-            if ( ({(isPlayer _x)&&(alive _x)} count (units _x)) != 0) then {
+            if ( (units _x) findIf {isPlayer _x && alive _x} != -1 ) then {
                 GVAR(groupsArray) pushBack _x;
                 private _grpMembers = [];
                 {_grpMembers pushBack name _x;} forEach (units _x);

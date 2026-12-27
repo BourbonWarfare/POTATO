@@ -9,7 +9,7 @@ if (isNull _factory) exitWith {
 
 // Filter groups
 _activeGroups = _activeGroups select {
-    (!isNull _x) && {({alive _x} count (units _x)) > 0}
+    (!isNull _x) && {(units _x) findIf {alive _x} != -1}
 };
 _args set [3, _activeGroups];
 

@@ -59,7 +59,6 @@ private _fnc_inheritsFrom = {
     {
         private _class = _x;
         private _added = false;
-        private _muzzles = (getArray (_x >> "muzzles")) apply {toLowerANSI _x};
         {
             private _inheritsFromUGL = false;
             private _temp = _x;
@@ -77,7 +76,6 @@ private _fnc_inheritsFrom = {
                     _added = true;
                 };
                 private _muzzle = _x;
-                private _modes = [];
                 _toPrint pushBack formatText ["    class %1: %2 {", configName _muzzle, configName inheritsFrom _muzzle];
                 {
                     private _firemode = _muzzle >> _x;
