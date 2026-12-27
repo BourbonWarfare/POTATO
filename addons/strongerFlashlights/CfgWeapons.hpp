@@ -650,9 +650,9 @@ class asdg_PistolUnderRail: asdg_SlotInfo {
     };
 };
 class rhs_russian_ak_barrel_slot: SlotInfo {
-	class compatibleItems {
-		rhs_acc_2dpZenit = 1;
-		rhs_acc_perst1ik = 1;
+    class compatibleItems {
+        rhs_acc_2dpZenit = 1;
+        rhs_acc_perst1ik = 1;
         GVAR(CUP_LED_flashlight_Flood) = 1;
         GVAR(CUP_LED_flashlight_Beam) = 1;
         GVAR(CUP_LED_flashlight) = 1;
@@ -661,5 +661,5 @@ class rhs_russian_ak_barrel_slot: SlotInfo {
         ACC_FLASHLIGHT_TRIPLET_LMD(04);
         ACC_FLASHLIGHT_TRIPLET_LMD(05);
         ACC_FLASHLIGHT_TRIPLET_LMD(06);
-	};
+    };
 };
