@@ -178,21 +178,6 @@ class CfgWeapons {
         };
     };
     
-    // RHS 6B28 retextures
-    
-    class rhs_6b28_green;
-    class potato_helmet_6b28_irreg: rhs_6b28_green {
-        author = "AChesheireCat";
-        scope = 2;
-        hiddenSelectionsTextures[] = {QPATHTOEF(customGear,uniforms\data\potato_6b28_2_irreg_co.paa)};
-    };
-    class rhs_6b28_green_ess;
-    class potato_helmet_6b28_irreg_ess: rhs_6b28_green_ess {
-        author = "AChesheireCat";
-        scope = 2;
-        hiddenSelectionsTextures[] = {QPATHTOEF(customGear,uniforms\data\potato_6b28_2_irreg_co.paa)};
-    };
-    
     // CWRIII LBV retextures
     class cwr3_b_vest_lbv;
     class potato_vest_grad2: cwr3_b_vest_lbv {
