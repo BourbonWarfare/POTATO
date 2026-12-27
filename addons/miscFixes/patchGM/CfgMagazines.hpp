@@ -4,7 +4,7 @@ class CfgMagazines {
         modelSpecial = "\gm\gm_weapons\gm_machineguns\gm_pk\gm_100rnd_762x54mm_pk_modelspecial";
         modelSpecialIsProxy = 1;
     };
-    class rhs_30Rnd_545x39_AK: CA_Magazine {};
+    class rhs_30Rnd_545x39_AK: CA_Magazine {}; // Works if RHS isn't loaded, maintaints scope = 1/0
     class rhs_30Rnd_545x39_7N6_AK: rhs_30Rnd_545x39_AK {};
     class rhs_100Rnd_762x54mmR: rhs_30Rnd_545x39_7N6_AK {
         modelSpecial = "\gm\gm_weapons\gm_machineguns\gm_pk\gm_100rnd_762x54mm_pk_modelspecial";

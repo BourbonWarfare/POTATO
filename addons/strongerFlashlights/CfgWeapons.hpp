@@ -620,7 +620,6 @@ class CfgWeapons {
 TRIPLES(GVAR(acc_cup_Flashlight),var1,Wide) = 1;\
 TRIPLES(GVAR(acc_cup_Flashlight),var1,Spot) = 1
 
-class SlotInfo;
 class asdg_SlotInfo;
 class asdg_FrontSideRail: asdg_SlotInfo {
     class compatibleItems {
@@ -648,18 +647,4 @@ class asdg_PistolUnderRail: asdg_SlotInfo {
         GVAR(Vanilla_HG_LED_flashlight_Beam) = 1;
         GVAR(Vanilla_HG_LED_flashlight) = 1;
     };
-};
-class rhs_russian_ak_barrel_slot: SlotInfo {
-	class compatibleItems {
-		rhs_acc_2dpZenit = 1;
-		rhs_acc_perst1ik = 1;
-        GVAR(CUP_LED_flashlight_Flood) = 1;
-        GVAR(CUP_LED_flashlight_Beam) = 1;
-        GVAR(CUP_LED_flashlight) = 1;
-        ACC_FLASHLIGHT_TRIPLET_LMD(02);
-        ACC_FLASHLIGHT_TRIPLET_LMD(03);
-        ACC_FLASHLIGHT_TRIPLET_LMD(04);
-        ACC_FLASHLIGHT_TRIPLET_LMD(05);
-        ACC_FLASHLIGHT_TRIPLET_LMD(06);
-	};
 };
