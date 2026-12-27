@@ -6,7 +6,7 @@ class CfgPatches {
         weapons[] = {};
         magazines[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = { "potato_core", "potato_aiCfgFixes", "A3_Data_F_Enoch_Loadorder", "CUP_Weapons_LoadOrder" };
+        requiredAddons[] = { "potato_core", "potato_aiCfgFixes", "A3_Data_F_Enoch_Loadorder" };
         skipWhenMissingDependencies = 1;
         author = "Potato";
         authors[] = {"PabstMirror", "AACO", "Dani (TCVM)"};
