@@ -5,10 +5,10 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"potato_core","CUP_Vehicles_LoadOrder"};
+        requiredAddons[] = {"potato_core"};
         skipWhenMissingDependencies = 1;
         author = "Potato";
-        authors[] = {"Dani (TCVM)"};
+        authors[] = {"TCVM"};
         authorUrl = "https://github.com/BourbonWarfare/POTATO";
         VERSION_CONFIG;
     };
