@@ -18,7 +18,7 @@ class CfgVehicles {
     class B_CombinationUnitRespirator_01_F; //Contact DLC - Combionation Unit Respirator
     class B_Battle_Belt_F: Bag_Base {
         picture = "\A3\Characters_F\data\ui\icon_V_Belt_CA.paa";
-        displayName = "Battle Belt";
+        displayName = "Battle Belt S";
         model = "\A3\weapons_f\empty";
         author = "SagJangi";
         maximumLoad = 80;
@@ -26,11 +26,23 @@ class CfgVehicles {
         mapSize = 0.47;
         scope = 2;
     };
+    class B_Battle_Belt_M_F: B_Battle_Belt_F {
+        displayName = "Battle Belt M";
+        author = "Landooze";
+        maximumLoad = 160;
+        mass = 16;
+    };
+    class B_Battle_Belt_L_F: B_Battle_Belt_F {
+        displayName = "Battle Belt L";
+        author = "Landooze";
+        maximumLoad = 240;
+        mass = 24;
+    };
     class B_Battle_Belt_XL_F: B_Battle_Belt_F {
         displayName = "Battle Belt XL";
         author = "Alablm";
         maximumLoad = 320;
-        mass = 60;
+        mass = 32;
     };
     class B_CombinationUnitRespirator_XL_F: B_CombinationUnitRespirator_01_F {
         displayName = "Combination Unit Respirator (Large)";
