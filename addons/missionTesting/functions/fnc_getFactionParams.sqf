@@ -55,7 +55,7 @@ GVAR(factionParams) getOrDefaultCall [_faction, {
             private _validMags = ((compatibleMagazines [_weapon, "this"]) apply {toLowerANSI _x}) arrayIntersect _magazines;
             _testPairs pushBackUnique [toLowerANSI _weapon, _validMags#0];
         } else {
-            if ({_x isEqualType []} count _weapons > 0) then {
+            if (_weapons findIf {_x isEqualType []} != -1) then {
                 {
                     _magazines = (_x#1) apply {toLowerANSI ((_x splitString ":")#0)};
                     private _validMag = (((compatibleMagazines [_x, "this"]) apply {toLowerANSI _x}) arrayIntersect _magazines)#0;

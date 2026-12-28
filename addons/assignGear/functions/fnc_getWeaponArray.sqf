@@ -35,7 +35,7 @@ private _attachables = [_weapon] call CBA_fnc_compatibleItems;
     if (_x != "") then {
         (_x splitString ":") params [["_classname", ""]]; // count makes no sense for attachments, ignore
         private _config = configFile >> "CfgWeapons" >> _classname;
-        if ({_x == _classname} count _attachables > 0) then {
+        if (_attachables findIf {_x == _classname} != -1) then {
             [_weaponArray, _config, _classname, _doOpticCheck] call FUNC(setWeaponAttachment);
         } else {
             WARNING_2("Attachment [%1] not compatible with [%2]",_classname,_weapon);
@@ -60,7 +60,7 @@ private _attachables = [_weapon] call CBA_fnc_compatibleItems;
             _configMagazines set [_forEachIndex, format ["%1:%2", _classname, ((parseNumber _amount) - 1)]];
         };
     } forEach _configMagazines; // for each used here, since we need the index
-} forEach getArray (configFile >> "CfgWeapons" >> _weapon >> "muzzles"); 
+} forEach getArray (configFile >> "CfgWeapons" >> _weapon >> "muzzles");
 
 
 if ((_weaponArray select LAW_PRIMARY_MUZZLE_MAG_INDEX) isEqualTo []) then {
@@ -75,7 +75,7 @@ if ((_weaponArray select LAW_PRIMARY_MUZZLE_MAG_INDEX) isEqualTo []) then {
     // ref cba_disposable_fnc_changeDisposableLauncherClass - we have to replace weapon and magazine
     if ([cba_disposable_normalLaunchers, _weapon, "in"] call FUNC(getDisposableInfo)) then {
         ([cba_disposable_normalLaunchers, _weapon, "get"] call FUNC(getDisposableInfo)) params ["_newWeapon", "_newMagazine"];
-        _weaponArray set [LAW_WEAPON_INDEX, _newWeapon];    
+        _weaponArray set [LAW_WEAPON_INDEX, _newWeapon];
         if (!isNil "_newMagazine") then {
             private _count = getNumber (configFile >> "CfgMagazines" >> _newMagazine >> "count");
             _weaponArray set [LAW_PRIMARY_MUZZLE_MAG_INDEX, [_newMagazine, _count]];

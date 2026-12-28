@@ -123,15 +123,15 @@ switch (_boxType) do {
         private _glMuzzle = (getArray (configFile >> "CfgWeapons" >> GVAR(loadout_glrifle) >> "muzzles")) param [1, "no2ndMuzzle"];
         private _glMags = [configFile >> "CfgWeapons" >> GVAR(loadout_glrifle) >> _glMuzzle] call CBA_fnc_compatibleMagazines;
         switch (true) do {
-            case (({"rhs_GRD40_White" == _x} count _glMags) > 0): {
+            case (_glMags findIf {"potato_1Rnd_Smoke_GRD40_shell" == _x} != -1): {
                 _transMags append [
-                    "rhs_GRD40_White:4",
-                    "rhs_GRD40_Green",
-                    "rhs_GRD40_Red",
-                    "rhs_VOG25:6"
+                    "potato_1Rnd_Smoke_GRD40_shell:4",
+                    "potato_1Rnd_SmokeGreen_GRD40_shell",
+                    "potato_1Rnd_SmokeRed_GRD40_shell",
+                    "potato_1Rnd_HE_VOG25_shell:6"
                 ];
             };
-            case (({"1Rnd_Smoke_Grenade_shell" == _x} count _glMags) > 0): {
+            case (_glMags findIf {"1Rnd_Smoke_Grenade_shell" == _x} != -1): {
                 _transMags append [
                     "1Rnd_Smoke_Grenade_shell:4",
                     "1Rnd_SmokeRed_Grenade_shell",

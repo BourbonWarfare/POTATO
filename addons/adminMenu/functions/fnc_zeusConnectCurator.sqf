@@ -31,7 +31,7 @@ if (_giveZeus) then {
         [
             {
                 params ["", "_canSkipWaiting", "_nonPlayerZeuses", "_timeOut"];
-                _canSkipWaiting || {{ !(isNull getAssignedCuratorUnit _x) } count _nonPlayerZeuses == 0} || {diag_tickTime > _timeOut}
+                _canSkipWaiting || {_nonPlayerZeuses findIf { !(isNull getAssignedCuratorUnit _x) } == -1} || {diag_tickTime > _timeOut}
             },
             {
                 params ["_unit"];
@@ -55,7 +55,7 @@ if (_giveZeus) then {
                     _zeusModule setVariable ["Forced", 0];
 
                     // ensure all units added to new curator
-                    private _configs = "isArray (_x >> 'units') && {count (getArray (_x >> 'units')) > 0}" configClasses (configFile >> "CfgPatches");
+                    private _configs = "isArray (_x >> 'units') && {(getArray (_x >> 'units')) isNotEqualTo []}" configClasses (configFile >> "CfgPatches");
                     _configs = _configs apply { configName _x };
                     _zeusModule addCuratorAddons _configs;
                 };

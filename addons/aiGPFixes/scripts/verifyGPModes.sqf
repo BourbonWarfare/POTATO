@@ -2,7 +2,6 @@
 private _cfgWps = configFile >> "cfgWeapons";
 private _allClasses = "getNumber (_x >> ""type"") == 1" configClasses _cfgWps;
 private _baseUGL = _cfgWps >> "GrenadeLauncher";
-private _baseUGLName = configName _baseUGL;
 private _errors = [];
 {
     private _class = _x;
