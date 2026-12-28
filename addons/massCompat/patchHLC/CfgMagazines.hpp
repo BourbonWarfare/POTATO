@@ -1,0 +1,31 @@
+#pragma hemtt suppress pw3_padded_arg file
+// so much padding
+
+class CfgMagazines {
+    class hlc_30Rnd_10mm_B_MP5;
+    class hlc_24Rnd_75x55_B_stgw;
+    class hlc_200Rnd_762x51_B_M60E4;
+    class hlc_50Rnd_762x51_B_MG3;
+    class hlc_250Rnd_762x51_B_MG3;
+    class hlc_50Rnd_792x57_B_MG42;
+    class hlc_100Rnd_792x57_B_MG42;
+    class hlc_200Rnd_792x57_B_MG42;
+    class hlc_25Rnd_9x19mm_M882_AUG;
+    class hlc_40Rnd_556x45_B_AUG;
+    class hlc_50Rnd_762x51_B_fal;
+    class hlc_50Rnd_762x51_B_G3;
+    class hlc_30rnd_556x45_EPR_HK33;
+    CREATE_MAGAZINE(9x19,9x19mm Parabellum ,25,hlc_25Rnd_9x19mm_M882_AUG,TYPICAL_SPEED_TINY);
+    CREATE_MAGAZINE(10x25,10mm Auto ,30,hlc_30Rnd_10mm_B_MP5,TYPICAL_SPEED_TINY);
+    CREATE_ALT_MAGAZINE(556x45,5.56x45mm ,30,hlc_30rnd_556x45_EPR_HK33,TYPICAL_SPEED_SMALL,hk33);
+    CREATE_MAGAZINE(556x45,5.56x45mm ,42,hlc_40Rnd_556x45_B_AUG,TYPICAL_SPEED_SMALL);
+    CREATE_ALT_MAGAZINE(762x51,7.62x51mm ,50,hlc_50Rnd_762x51_B_fal,TYPICAL_SPEED_MEDIUM,fal);
+    CREATE_ALT_MAGAZINE(762x51,7.62x51mm ,50,hlc_50Rnd_762x51_B_G3,TYPICAL_SPEED_MEDIUM,g3);
+    CREATE_BOX(762x51,7.62x51mm ,50,hlc_50Rnd_762x51_B_MG3,TYPICAL_SPEED_MEDIUM);
+    CREATE_BOX(762x51,7.62x51mm ,200,hlc_200Rnd_762x51_B_M60E4,TYPICAL_SPEED_MEDIUM);
+    CREATE_BOX(762x51,7.62x51mm ,250,hlc_250Rnd_762x51_B_MG3,TYPICAL_SPEED_MEDIUM);
+    CREATE_BOX(792x57,7.92x57mm Mauser ,50,hlc_50Rnd_792x57_B_MG42,TYPICAL_SPEED_MEDIUM);
+    CREATE_BOX(792x57,7.92x57mm Mauser ,100,hlc_100Rnd_792x57_B_MG42,TYPICAL_SPEED_MEDIUM);
+    CREATE_BOX(792x57,7.92x57mm Mauser ,200,hlc_200Rnd_792x57_B_MG42,TYPICAL_SPEED_MEDIUM);
+    CREATE_MAGAZINE(75x55,7.5x55mm Swiss ,24,hlc_24Rnd_75x55_B_stgw,TYPICAL_SPEED_MEDIUM);
+};
