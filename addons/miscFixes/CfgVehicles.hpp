@@ -30,19 +30,19 @@ class CfgVehicles {
         displayName = "Battle Belt M";
         author = "Landooze";
         maximumLoad = 160;
-        mass = 16;
+        mass = 20;
     };
     class B_Battle_Belt_L_F: B_Battle_Belt_F {
         displayName = "Battle Belt L";
         author = "Landooze";
         maximumLoad = 240;
-        mass = 24;
+        mass = 40;
     };
     class B_Battle_Belt_XL_F: B_Battle_Belt_F {
         displayName = "Battle Belt XL";
         author = "Alablm";
         maximumLoad = 320;
-        mass = 32;
+        mass = 60;
     };
     class B_CombinationUnitRespirator_XL_F: B_CombinationUnitRespirator_01_F {
         displayName = "Combination Unit Respirator (Large)";
