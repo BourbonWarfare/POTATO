@@ -188,33 +188,6 @@ class CfgVehicles {
         };
     };
     
-    // RHS 6B28 retextures
-    
-    class Item_rhs_6b28_green;
-    class potato_6b28_irreg: Item_rhs_6b28_green {
-        scope = 1;
-        scopeCurator = 1;
-        author = "AChesheireCat";
-        class TransportItems {
-            class potato_helmet_6b28_irreg {
-                name = "potato_helmet_6b28_irreg";
-                count = 1;
-            };
-        };
-    };
-    class Item_rhs_6b28_green_ess;
-    class potato_6b28_irreg_ess: Item_rhs_6b28_green_ess {
-        scope = 1;
-        scopeCurator = 1;
-        author = "AChesheireCat";
-        class TransportItems {
-            class potato_helmet_6b28_irreg_ess {
-                name = "potato_helmet_6b28_irreg_ess";
-                count = 1;
-            };
-        };
-    };
-    
     // CUP M88 retextures
     
     class CUP_Creatures_Military_RUS_Soldier_Base;

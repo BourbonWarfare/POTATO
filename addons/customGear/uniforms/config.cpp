@@ -14,8 +14,6 @@ class CfgPatches {
             "potato_u_g3cw_serp_m05wdlwint_v2",
             "potato_U_CRYE_G3C_MARWDL_v8_US",
             "potato_U_CRYE_G3C_MARWDL_v9_US",
-            "potato_helmet_6b28_irreg",
-            "potato_helmet_6b28_irreg_ess",
             "potato_vest_grad2",
             "potato_U_M88_kamysh",
             "potato_U_M88_kamysh_rolled",
@@ -42,8 +40,7 @@ class CfgPatches {
             "ptv_characters", 
             "ptv_characters_cfg", 
             "CUP_Weapons_LoadOrder", 
-            "CUP_Creatures_People_LoadOrder", 
-            "rhs_main_loadorder", 
+            "CUP_Creatures_People_LoadOrder",
             "gm_characters_ge_characters"
         };
         skipWhenMissingDependencies = 1;

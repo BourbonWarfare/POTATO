@@ -4,10 +4,10 @@
 
 class CfgPatches {
     class ADDON {
-        units[] = {"potato_Osprey_Mk4_Belt", "potato_Osprey_Mk4_Webbing", "potato_RPS_Smersh_AK_ModernOlive", "potato_RPS_Smersh_VOG_ModernOlive", "potato_RPS_Smersh_VOG_SPP_ModernOlive", "potato_RPS_Smersh_PKP_ModernOlive", "potato_RPS_Smersh_PKP_Light_ModernOlive", "potato_RPS_Smersh_PKP_SPP_ModernOlive", "potato_RPS_Smersh_SVD_ModernOlive", "potato_RPS_Smersh_AK_Coyote", "potato_V_TacVestIR_blk", "potato_6sh92_vog_headset", "potato_6sh92_vog", "potato_6sh92_radio", "potato_6sh92", "potato_6sh92_headset", "potato_RPS_Smersh_VOG_Coyote", "potato_RPS_Smersh_VOG_SPP_Coyote", "potato_RPS_Smersh_PKP_Coyote", "potato_RPS_Smersh_PKP_Light_Coyote", "potato_RPS_Smersh_PKP_SPP_Coyote", "potato_SLA_M23_1_OD", "potato_RPS_Smersh_SVD_Coyote", "potato_alice", "potato_alice_mg", "potato_alice_gl", "potato_alice_officer", "potato_TK_Vest_1", "potato_TK_Vest_2"};
+        units[] = {"potato_Osprey_Mk4_Belt", "potato_Osprey_Mk4_Webbing", "potato_RPS_Smersh_AK_ModernOlive", "potato_RPS_Smersh_VOG_ModernOlive", "potato_RPS_Smersh_VOG_SPP_ModernOlive", "potato_RPS_Smersh_PKP_ModernOlive", "potato_RPS_Smersh_PKP_Light_ModernOlive", "potato_RPS_Smersh_PKP_SPP_ModernOlive", "potato_RPS_Smersh_SVD_ModernOlive", "potato_RPS_Smersh_AK_Coyote", "potato_V_TacVestIR_blk", "potato_RPS_Smersh_VOG_Coyote", "potato_RPS_Smersh_VOG_SPP_Coyote", "potato_RPS_Smersh_PKP_Coyote", "potato_RPS_Smersh_PKP_Light_Coyote", "potato_RPS_Smersh_PKP_SPP_Coyote", "potato_SLA_M23_1_OD", "potato_RPS_Smersh_SVD_Coyote", "potato_alice", "potato_alice_mg", "potato_alice_gl", "potato_alice_officer", "potato_TK_Vest_1", "potato_TK_Vest_2"};
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = { "potato_core", "CUP_Weapons_LoadOrder", "CUP_Creatures_People_LoadOrder", "rhs_main_loadorder", "cwr3_soldiers_us" };
+        requiredAddons[] = { "potato_core", "CUP_Weapons_LoadOrder", "CUP_Creatures_People_LoadOrder", "cwr3_soldiers_us" };
         skipWhenMissingDependencies = 1;
         author = "Bourbon Warfare";
         authorUrl = "https://github.com/BourbonWarfare/POTATO";
@@ -263,56 +263,6 @@ class CfgVehicles {
         hiddenSelectionsTextures[] = {"\CUP\Creatures\People\Military\CUP_Creatures_People_Military_sla\data\m23_green_co.paa"};
         maximumLoad = 170;
         mass = 23;
-    };
-    class potato_6sh92: Bag_Base {
-        scope = 2;
-        displayName = "6Sh92 (Flora)";
-        picture = "\rhsafrf\addons\rhs_inventoryicons\data\vests\rhs_6sh92_ca.paa";
-        model = "\rhsafrf\addons\rhs_infantry\gear\vests\rhs_6sh92";
-        hiddenSelections[] = {"Camo1","Camo2"};
-        hiddenSelectionsTextures[] = {"\rhsafrf\addons\rhs_infantry\data\6b23_co.paa","\rhsafrf\addons\rhs_infantry\data\gearpack1_6sh92_co.paa"};
-        maximumLoad = 150;
-        mass = 16;
-    };
-    class potato_6sh92_headset: Bag_Base {
-        scope = 2;
-        displayName = "6Sh92 (Flora - Headset)";
-        picture = "\rhsafrf\addons\rhs_inventoryicons\data\vests\rhs_6sh92_headset_ca.paa";
-        model = "\rhsafrf\addons\rhs_infantry\gear\vests\rhs_6sh92_headset";
-        hiddenSelections[] = {"Camo1","Camo2"};
-        hiddenSelectionsTextures[] = {"\rhsafrf\addons\rhs_infantry\data\6b23_co.paa","\rhsafrf\addons\rhs_infantry\data\gearpack1_6sh92_co.paa"};
-        maximumLoad = 150;
-        mass = 16;
-    };
-    class potato_6sh92_radio: Bag_Base {
-        scope = 2;
-        displayName = "6Sh92 (Flora - Radio)";
-        picture = "\rhsafrf\addons\rhs_inventoryicons\data\vests\rhs_6sh92_radio_ca.paa";
-        model = "\rhsafrf\addons\rhs_infantry\gear\vests\rhs_6sh92_radio";
-        hiddenSelections[] = {"Camo1","Camo2"};
-        hiddenSelectionsTextures[] = {"\rhsafrf\addons\rhs_infantry\data\6b23_co.paa","\rhsafrf\addons\rhs_infantry\data\gearpack1_6sh92_co.paa"};
-        maximumLoad = 150;
-        mass = 16;
-    };
-    class potato_6sh92_vog: Bag_Base {
-        scope = 2;
-        displayName = "6Sh92 (Flora - VOG)";
-        picture = "\rhsafrf\addons\rhs_inventoryicons\data\vests\rhs_6sh92_vog_ca.paa";
-        model = "\rhsafrf\addons\rhs_infantry\gear\vests\rhs_6sh92_vog";
-        hiddenSelections[] = {"Camo1","Camo2"};
-        hiddenSelectionsTextures[] = {"\rhsafrf\addons\rhs_infantry\data\6b23_co.paa","\rhsafrf\addons\rhs_infantry\data\gearpack1_6sh92_co.paa"};
-        maximumLoad = 170;
-        mass = 18;
-    };
-    class potato_6sh92_vog_headset: Bag_Base {
-        scope = 2;
-        displayName = "6Sh92 (Flora - VOG/Headset)";
-        picture = "\rhsafrf\addons\rhs_inventoryicons\data\vests\rhs_6sh92_vog_headset_ca.paa";
-        model = "\rhsafrf\addons\rhs_infantry\gear\vests\rhs_6sh92_vog_headset";
-        hiddenSelections[] = {"Camo1","Camo2"};
-        hiddenSelectionsTextures[] = {"\rhsafrf\addons\rhs_infantry\data\6b23_co.paa","\rhsafrf\addons\rhs_infantry\data\gearpack1_6sh92_co.paa"};
-        maximumLoad = 170;
-        mass = 18;
     };
     class potato_V_TacVestIR_blk: Bag_Base {
         scope = 2;
