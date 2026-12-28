@@ -1,3 +1,6 @@
+#define HIDE_CLASS scope = 1;\
+scopeCurator = 1
+
 class CfgVehicles {
     class Logic;
     class Module_F: Logic {};
@@ -81,202 +84,252 @@ class CfgVehicles {
         GVAR(createVic) = "O_APC_Tracked_02_AA_F";
     };
     class GVAR(east_rhsZsu): GVAR(east_rifleman) {
-        displayName = "AA: ZSU 23 Shilka (RHS)";
-        GVAR(createVic) = "rhs_zsu234_aa";
+        HIDE_CLASS;
+        displayName = "AA: ZSU 23 Shilka (CUP)";
+        GVAR(createVic) = "CUP_O_ZSU23_SLA";
     };
     class GVAR(east_cupZsu): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "AA: ZSU 23 Shilka (CUP)";
         GVAR(createVic) = "CUP_O_ZSU23_SLA";
     };
     class GVAR(east_cupTunguska): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "AA: 2S6M Tunguska (CUP)";
         GVAR(createVic) = "CUP_O_2S6M_RU";
     };
     class GVAR(east_apcModern): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: Otokar GMG/HMG (A3)";
         GVAR(createVic) = "O_APC_Wheeled_02_rcws_F";
     };
     class GVAR(east_rhsBTR60): GVAR(east_rifleman) {
-        displayName = "APC: BTR-60 (RHS)";
-        GVAR(createVic) = "rhs_btr60_msv";
+        HIDE_CLASS;
+        displayName = "APC: BTR-60 (CUP)";
+        GVAR(createVic) = "CUP_O_BTR60_SLA";
     };
     class GVAR(east_cupBTR60): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: BTR-60 (CUP)";
         GVAR(createVic) = "CUP_O_BTR60_SLA";
     };
     class GVAR(east_cupMTLB): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: MTLB (CUP)";
         GVAR(createVic) = "CUP_O_MTLB_pk_WDL_RU";
     };
     class GVAR(east_rhsBTR70): GVAR(east_rifleman) {
-        displayName = "APC: BTR-70 (RHS)";
-        GVAR(createVic) = "rhs_btr70_msv";
+        HIDE_CLASS;
+        displayName = "APC: BTR-60 (CUP)";
+        GVAR(createVic) = "CUP_O_BTR60_SLA";
     };
     class GVAR(east_rhsBTR80): GVAR(east_rifleman) {
-        displayName = "APC: BTR-80 (RHS)";
-        GVAR(createVic) = "rhs_btr80_msv";
+        HIDE_CLASS;
+        displayName = "APC: BTR-80 (CUP)";
+        GVAR(createVic) = "CUP_O_BTR80_SLA";
     };
     class GVAR(east_carOffroad): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Offroad HMG (A3)";
         GVAR(createVic) = "O_G_Offroad_01_armed_F";
     };
     class GVAR(east_a3QilinHmg): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Qilin Minigun (A3)";
         GVAR(createVic) = "O_LSV_02_armed_F";
     };
     class GVAR(east_carModernGmg): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Punisher GMG (A3)";
         GVAR(createVic) = "O_MRAP_02_gmg_F";
     };
     class GVAR(east_carModernHmg): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Punisher HMG (A3)";
         GVAR(createVic) = "O_MRAP_02_hmg_F";
     };
     class GVAR(east_cupUazGmg): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: UAZ GMG (CUP)";
         GVAR(createVic) = "CUP_O_UAZ_AGS30_RU";
     };
     class GVAR(east_cupUazHmg): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: UAZ HMG (CUP)";
         GVAR(createVic) = "CUP_O_UAZ_MG_RU";
     };
     class GVAR(east_cupUazSpg): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: UAZ SPG-9 (CUP)";
         GVAR(createVic) = "CUP_O_UAZ_SPG9_RU";
     };
     class GVAR(east_cupUazAtgm): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: UAZ Metis (CUP)";
         GVAR(createVic) = "CUP_O_UAZ_METIS_RU";
     };
     class GVAR(east_rhsGazGmgMmg): GVAR(east_rifleman) {
-        displayName = "Car: GAZ GMG/MMG (RHS)";
-        GVAR(createVic) = "rhs_tigr_sts_msv";
+        HIDE_CLASS;
+        displayName = "Car: GAZ GMG/MMG (CUP)";
+        GVAR(createVic) = "CUP_O_Tigr_233014_PK_SLA";
     };
     class GVAR(east_cupVodnikMmg): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Vodnik MMG (CUP)";
         GVAR(createVic) = "CUP_O_GAZ_Vodnik_PK_RU";
     };
     class GVAR(east_cupVodnikGmgMmg): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Vodnik GMG/MMG (CUP)";
         GVAR(createVic) = "CUP_O_GAZ_Vodnik_AGS_RU";
     };
     class GVAR(east_cupBrdm): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: BRDM-2 (CUP)";
         GVAR(createVic) = "CUP_O_BRDM2_SLA";
     };
     class GVAR(east_cupBrdmAtgm): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: BRDM-2 Konkers (CUP)";
         GVAR(createVic) = "CUP_O_BRDM2_ATGM_SLA";
     };
     class GVAR(east_heliAttack): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Light): PO-30 Orca (A3)";
         GVAR(createVic) = "O_Heli_Light_02_v2_F";
     };
     class GVAR(east_rhsMi8): GVAR(east_rifleman) {
-        displayName = "Heli-Attack (Light): MI-8 (RHS)";
-        GVAR(createVic) = "RHS_Mi8MTV3_vvs";
+        HIDE_CLASS;
+        displayName = "Heli-Attack (Light): MI-8 (CUP)";
+        GVAR(createVic) = "CUP_O_Mi8_SLA_2";
     };
     class GVAR(east_cupMi8): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Light): MI-8 (CUP)";
         GVAR(createVic) = "CUP_O_Mi8_RU";
     };
     class GVAR(east_cupMi24): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Heavy): MI-24P Hind (CUP)";
         GVAR(createVic) = "CUP_O_Mi24_P_RU";
     };
     class GVAR(east_rhsMi28): GVAR(east_rifleman) {
-        displayName = "Heli-Attack (Heavy): MI-28 Havok (RHS)";
-        GVAR(createVic) = "rhs_mi28n_vvs";
+        HIDE_CLASS;
+        displayName = "Heli-Attack (Heavy): MI-35 Hind (CUP)";
+        GVAR(createVic) = "CUP_B_Mi35_Dynamic_CZ";
     };
     class GVAR(east_heliAttackHeavy): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Heavy): Mi-48 Kajman (A3)";
         GVAR(createVic) = "O_Heli_Attack_02_F";
     };
     class GVAR(east_cupKa50): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Heavy): Ka-50 (CUP)";
         GVAR(createVic) = "CUP_O_Ka50_RU";
     };
     class GVAR(east_rhsKa52): GVAR(east_rifleman) {
-        displayName = "Heli-Attack (Heavy): Ka-52 (RHS)";
-        GVAR(createVic) = "RHS_Ka52_vvsc";
+        HIDE_CLASS;
+        displayName = "Heli-Attack (Heavy): Ka-52 (CUP)";
+        GVAR(createVic) = "CUP_O_Ka52_RU";
     };
     class GVAR(east_cupKa52): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Heavy): Ka-52 (CUP)";
         GVAR(createVic) = "CUP_O_Ka52_RU";
     };
     class GVAR(east_ifvModern): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: BM-2T Stalker (A3)";
         GVAR(createVic) = "O_APC_Tracked_02_cannon_F";
     };
     class GVAR(east_rhsBTR80A): GVAR(east_rifleman) {
-        displayName = "IFV: BTR-80A (RHS)";
-        GVAR(createVic) = "rhs_btr80a_msv";
+        HIDE_CLASS;
+        displayName = "IFV: BTR-80A (CUP)";
+        GVAR(createVic) = "CUP_O_BTR80A_SLA";
     };
     class GVAR(east_cupBTR90): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: BTR-90 (CUP)";
         GVAR(createVic) = "CUP_O_BTR90_RU";
     };
     class GVAR(east_rhsBmd1): GVAR(east_rifleman) {
-        displayName = "IFV: BMD-1P (RHS)";
-        GVAR(createVic) = "rhs_bmd1p";
+        HIDE_CLASS;
+        displayName = "IFV: BMP-1P (CUP)";
+        GVAR(createVic) = "CUP_O_BMP1P_TKA";
     };
     class GVAR(east_rhsBmd2): GVAR(east_rifleman) {
-        displayName = "IFV: BMD-2 (RHS)";
-        GVAR(createVic) = "rhs_bmd2";
+        HIDE_CLASS;
+        displayName = "IFV: BMP-2 (CUP)";
+        GVAR(createVic) = "CUP_I_BMP2_NAPA";
     };
     class GVAR(east_rhsBmd4): GVAR(east_rifleman) {
-        displayName = "IFV: BMD-4M (RHS)";
-        GVAR(createVic) = "rhs_bmd4ma_vdv";
+        HIDE_CLASS;
+        displayName = "IFV: BMP-2 (CUP)";
+        GVAR(createVic) = "CUP_I_BMP2_NAPA";
     };
     class GVAR(east_rhsBmp1): GVAR(east_rifleman) {
-        displayName = "IFV: BMP-1P (RHS)";
-        GVAR(createVic) = "rhs_bmp1p_vdv";
+        HIDE_CLASS;
+        displayName = "IFV: BMP-1P (CUP)";
+        GVAR(createVic) = "CUP_O_BMP1P_TKA";
     };
     class GVAR(east_rhsBmp2): GVAR(east_rifleman) {
-        displayName = "IFV: BMP-2D (RHS)";
-        GVAR(createVic) = "rhs_bmp2d_vdv";
+        HIDE_CLASS;
+        displayName = "IFV: BMP-2 (CUP)";
+        GVAR(createVic) = "CUP_I_BMP2_NAPA";
     };
     class GVAR(east_cupBmp2): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: BMP-2 (CUP)";
         GVAR(createVic) = "CUP_I_BMP2_NAPA";
     };
     class GVAR(east_rhsBmp3): GVAR(east_rifleman) {
-        displayName = "IFV: BMP-3 (RHS)";
-        GVAR(createVic) = "rhs_bmp3mera_msv";
+        HIDE_CLASS;
+        displayName = "IFV: BMP-3 (CUP)";
+        GVAR(createVic) = "CUP_O_BMP3_RU";
     };
     class GVAR(east_cupBmp3): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: BMP-3 (CUP)";
         GVAR(createVic) = "CUP_O_BMP3_RU";
     };
     class GVAR(east_rhsSprut): GVAR(east_rifleman) {
-        displayName = "Tank: 2S25 Sprut (RHS)";
-        GVAR(createVic) = "rhs_sprut_vdv";
+        HIDE_CLASS;
+        displayName = "IFV: BMP-3 (CUP)";
+        GVAR(createVic) = "CUP_O_BMP3_RU";
     };
     class GVAR(east_cupT55): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Tank: T-55 (CUP)";
         GVAR(createVic) = "CUP_O_T55_SLA";
     };
     class GVAR(east_rhsT72): GVAR(east_rifleman) {
-        displayName = "Tank: T-72B (RHS)";
-        GVAR(createVic) = "rhs_t72bb_tv";
+        HIDE_CLASS;
+        displayName = "Tank: T-72 (CUP)";
+        GVAR(createVic) = "CUP_O_T72_SLA";
     };
     class GVAR(east_cupT72): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Tank: T-72 (CUP)";
         GVAR(createVic) = "CUP_O_T72_SLA";
     };
     class GVAR(east_rhsT80): GVAR(east_rifleman) {
-        displayName = "Tank: T-80UE (RHS)";
-        GVAR(createVic) = "rhs_t80ue1";
+        HIDE_CLASS;
+        displayName = "Tank: T-90M (CUP)";
+        GVAR(createVic) = "CUP_O_T90M_RU";
     };
     class GVAR(east_rhsT90): GVAR(east_rifleman) {
-        displayName = "Tank: T-90A (RHS)";
-        GVAR(createVic) = "rhs_t90a_tv";
+        HIDE_CLASS;
+        displayName = "Tank: T-90A (CUP)";
+        GVAR(createVic) = "CUP_O_T90_RU";
     };
     class GVAR(east_cupT90): GVAR(east_rifleman) {
-        displayName = "Tank: T-90 (CUP)";
+        HIDE_CLASS;
+        displayName = "Tank: T-90A (CUP)";
         GVAR(createVic) = "CUP_O_T90_RU";
     };
     class GVAR(east_tankModern): GVAR(east_rifleman) {
+        HIDE_CLASS;
         displayName = "Tank: T-100 (A3)";
         GVAR(createVic) = "O_MBT_02_cannon_F";
     };
@@ -345,246 +398,307 @@ class CfgVehicles {
         GVAR(createUnits)[] = {"potato_w_sl","potato_w_ftl","potato_w_ar","potato_w_ar","potato_w_lat","potato_w_rifleman","potato_w_rifleman_02","potato_w_rifleman_03"};
     };
     class GVAR(west_cupAvenger): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "AA: Avenger (CUP)";
         GVAR(createVic) = "CUP_B_HMMWV_Avenger_USMC";
     };
     class GVAR(west_cupVADS): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "AA: VADS (CUP)";
         GVAR(createVic) = "CUP_B_M163_USA";
     };
     class GVAR(west_aaModern): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "AA: Bardelas (A3)";
         GVAR(createVic) = "B_APC_Tracked_01_AA_F";
     };
     class GVAR(west_cupLinebackerD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "AA: M6A2 Linebacker (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_M6LineBacker_USA_D";
     };
     class GVAR(west_cupLinebackerW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "AA: M6A2 Linebacker (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_M6LineBacker_USA_W";
     };
     class GVAR(west_cupM113HmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: M113 HMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_M113_USA";
     };
     class GVAR(west_cupFV432HmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: FV432 Bulldog HMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_FV432_Bulldog_GB_D_RWS";
     };
     class GVAR(west_cupFV432MmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: FV432 Bulldog MMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_FV432_Bulldog_GB_D";
     };
     class GVAR(west_cupFV432HmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: FV432 Bulldog HMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_FV432_Bulldog_GB_W_RWS";
     };
     class GVAR(west_cupFV432MmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: FV432 Bulldog MMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_FV432_Bulldog_GB_W";
     };
     class GVAR(west_apcModern): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: Namer GMG/HMG (A3)";
         GVAR(createVic) = "B_APC_Tracked_01_rcws_F";
     };
     class GVAR(west_strykerGmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: Stryker GMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_M1126_ICV_MK19_Desert";
     };
     class GVAR(west_strykerHmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: Stryker HMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_M1126_ICV_M2_Desert";
     };
     class GVAR(west_strykerGmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: Stryker GMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_M1126_ICV_MK19_Woodland";
     };
     class GVAR(west_strykerHmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: Stryker HMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_M1126_ICV_M2_Woodland";
     };
     class GVAR(west_cupAAVPW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: AAVP (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_AAV_USMC";
     };
     class GVAR(west_a3ProwlerHmg): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Prowler HMG (A3)";
         GVAR(createVic) = "B_LSV_01_armed_F";
     };
     class GVAR(west_cupHmmwvAtgmD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: HMMWV TOW (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_HMMWV_TOW_USA";
     };
     class GVAR(west_cupHmmwvGmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: HMMWV GMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_HMMWV_MK19_USA";
     };
     class GVAR(west_cupHmmwvHmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: HMMWV HMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_HMMWV_M2_USA";
     };
     class GVAR(west_cupHmmwvAtgmW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: HMMWV TOW (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_HMMWV_TOW_USMC";
     };
     class GVAR(west_cupHmmwvGmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: HMMWV GMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_HMMWV_MK19_USMC";
     };
     class GVAR(west_cupHmmwvHmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: HMMWV HMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_HMMWV_M2_USMC";
     };
     class GVAR(west_cupLandRoverGmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Land Rover GMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_LR_Special_GMG_GB_D";
     };
     class GVAR(west_cupLandRoverHmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Land Rover HMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_LR_Special_M2_GB_D";
     };
     class GVAR(west_cupLandRoverGmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Land Rover GMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_LR_Special_GMG_GB_W";
     };
     class GVAR(west_cupLandRoverHmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Land Rover HMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_LR_Special_M2_GB_W";
     };
     class GVAR(west_cupJackalGmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: MWMIK Jackal GMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_Jackal2_GMG_GB_D";
     };
     class GVAR(west_cupJackalHmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: MWMIK Jackal HMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_Jackal2_L2A1_GB_D";
     };
     class GVAR(west_cupJackalGmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: MWMIK Jackal GMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_Jackal2_GMG_GB_W";
     };
     class GVAR(west_cupJackalHmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: MWMIK Jackal HMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_Jackal2_L2A1_GB_W";
     };
     class GVAR(west_cupCoyoteGmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: TSV Coyote GMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_BAF_Coyote_GMG_D";
     };
     class GVAR(west_cupCoyoteHmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: TSV Coyote HMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_BAF_Coyote_L2A1_D";
     };
     class GVAR(west_cupCoyoteGmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: TSV Coyote GMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_BAF_Coyote_GMG_W";
     };
     class GVAR(west_cupCoyoteHmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: TSV Coyote HMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_BAF_Coyote_L2A1_W";
     };
     class GVAR(west_cupRG31GmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: RG-31 Nyala GMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_RG31_Mk19_USMC";
     };
     class GVAR(west_cupRG31HmgD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: RG-31 Nyala HMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_RG31_M2_USMC";
     };
     class GVAR(west_cupRG31GmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: RG-31 Nyala GMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_RG31_Mk19_OD_USMC";
     };
     class GVAR(west_cupRG31HmgW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: RG-31 Nyala HMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_RG31_M2_OD_USMC";
     };
     class GVAR(west_carModernGmg): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: M-ATV GMG (A3)";
         GVAR(createVic) = "B_MRAP_01_gmg_F";
     };
     class GVAR(west_carModernHmg): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: M-ATV HMG (A3)";
         GVAR(createVic) = "B_MRAP_01_hmg_F";
     };
     class GVAR(west_carOffroad): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Offroad HMG (A3)";
         GVAR(createVic) = "B_G_Offroad_01_armed_F";
     };
     class GVAR(west_heliAttackHeavy): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Heavy): RAH-66 Comanche (A3)";
         GVAR(createVic) = "B_Heli_Attack_01_F";
     };
     class GVAR(west_cupHeliAttackHeavy): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Heavy): AH-1Z Viper (CUP)";
         GVAR(createVic) = "CUP_B_AH1Z_USMC";
     };
     class GVAR(west_cupAH64): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Heavy): AH-64D Apache (CUP)";
         GVAR(createVic) = "CUP_B_AH64D_USA";
     };
     class GVAR(west_heliAttack): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Light): AH-9 Littlebird (A3)";
         GVAR(createVic) = "B_Heli_Light_01_armed_F";
     };
     class GVAR(west_cupHeliAttack): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Light): AH-6 Littlebird (CUP)";
         GVAR(createVic) = "CUP_B_AH6J_Escort_USA";
     };
     class GVAR(west_a3Wildcat): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Light): AW-159 Wildcat (A3)";
         GVAR(createVic) = "I_Heli_light_03_F";
     };
     class GVAR(west_cupWildcat): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack (Light): AW-159 Wildcat (CUP)";
         GVAR(createVic) = "CUP_B_AW159_Cannon_GB";
     };
     class GVAR(west_cupWarriorD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: FV510 Warrior (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_FV510_GB_D_SLAT";
     };
     class GVAR(west_cupWarriorW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: FV510 Warrior (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_FV510_GB_W_SLAT";
     };
     class GVAR(west_cupLAVD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: LAV-25 (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_LAV25M240_desert_USMC";
     };
     class GVAR(west_cupLAVW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: LAV-25 (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_LAV25M240_USMC";
     };
     class GVAR(west_cupBradleyD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: M2A2 Bradley (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_M2Bradley_USA_D";
     };
     class GVAR(west_cupBradleyW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: M2A2 Bradley (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_M2Bradley_USA_W";
     };
     class GVAR(west_ifvModern): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: Marshall (A3)";
         GVAR(createVic) = "B_APC_Wheeled_01_cannon_F";
     };
     class GVAR(west_cupM1A1D): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Tank: M1A1 (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_M1A1_DES_US_Army";
     };
     class GVAR(west_cupM1A1W): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Tank: M1A1 (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_M1A1_Woodland_US_Army";
     };
     class GVAR(west_cupChallengerD): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Tank: FV4034 Challenger 2 (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_Challenger2_Desert_BAF";
     };
     class GVAR(west_cupChallengerW): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Tank: FV4034 Challenger 2 (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_Challenger2_Woodland_BAF";
     };
     class GVAR(west_tankModern): GVAR(west_rifleman) {
+        HIDE_CLASS;
         displayName = "Tank: Merkava TUSK (A3)";
         GVAR(createVic) = "B_MBT_01_TUSK_F";
     };
@@ -653,118 +767,147 @@ class CfgVehicles {
         GVAR(createUnits)[] = {"potato_i_sl","potato_i_ftl","potato_i_ar","potato_i_ar","potato_i_lat","potato_i_rifleman","potato_i_rifleman_02","potato_i_rifleman_03"};
     };
     class GVAR(ind_rhsZsu): GVAR(ind_rifleman) {
-        displayName = "AA: ZSU 23 Shilka (RHS)";
-        GVAR(createVic) = "rhs_zsu234_aa";
+        HIDE_CLASS;
+        displayName = "AA: ZSU 23 Shilka (CUP)";
+        GVAR(createVic) = "CUP_B_ZSU23_CDF";
     };
     class GVAR(ind_cupZsu): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "AA: ZSU 23 Shilka (CUP)";
         GVAR(createVic) = "CUP_B_ZSU23_CDF";
     };
     class GVAR(ind_cupBTR40): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: BTR-40 (CUP)";
         GVAR(createVic) = "CUP_I_BTR40_MG_TKG";
     };
     class GVAR(ind_cupBTR60): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "APC: BTR-60 (CUP)";
         GVAR(createVic) = "CUP_B_BTR60_CDF";
     };
     class GVAR(ind_technical): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Offroad HMG (A3)";
         GVAR(createVic) = "I_G_Offroad_01_armed_F";
     };
     class GVAR(ind_cupUazGmg): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: UAZ GMG (CUP)";
         GVAR(createVic) = "CUP_O_UAZ_AGS30_CHDKZ";
     };
     class GVAR(ind_cupUazHmg): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: UAZ HMG (CUP)";
         GVAR(createVic) = "CUP_O_UAZ_MG_CHDKZ";
     };
     class GVAR(ind_cupUazSpg): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: UAZ SPG-9 (CUP)";
         GVAR(createVic) = "CUP_O_UAZ_SPG9_CHDKZ";
     };
     class GVAR(ind_cupUazAtgm): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: UAZ Metis (CUP)";
         GVAR(createVic) = "CUP_O_UAZ_METIS_CHDKZ";
     };
     class GVAR(ind_cupDatsunMmg): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Datsun MMG (CUP)";
         GVAR(createVic) = "CUP_I_Datsun_PK_TK_Random";
     };
     class GVAR(ind_cupLandRoverHmg): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Land Rover HMG (CUP)";
         GVAR(createVic) = "CUP_I_LR_MG_RACS";
     };
     class GVAR(ind_cupLandRoverSpg): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Land Rover SPG-9 (CUP)";
         GVAR(createVic) = "CUP_O_LR_SPG9_TKA";
     };
     class GVAR(ind_cupSuvMinigun): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: SUV Minigun (CUP)";
         GVAR(createVic) = "CUP_I_SUV_Armored_ION";
     };
     class GVAR(ind_cupBrdm): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: BRDM-2 (CUP)";
         GVAR(createVic) = "CUP_B_BRDM2_CDF";
     };
     class GVAR(ind_cupBrdmAtgm): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: BRDM-2 Konkers (CUP)";
         GVAR(createVic) = "CUP_B_BRDM2_ATGM_CDF";
     };
     class GVAR(ind_carModernGmg): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Fennek GMG (A3)";
         GVAR(createVic) = "I_MRAP_03_gmg_F";
     };
     class GVAR(ind_carModernHmg): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Fennek HMG (A3)";
         GVAR(createVic) = "I_MRAP_03_hmg_F";
     };
     class GVAR(ind_cupDingoGmgD): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Dingo 2 GMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_Dingo_GL_CZ_Des";
     };
     class GVAR(ind_cupDingoGmgW): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Dingo 2 GMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_Dingo_GL_CZ_Wdl";
     };
     class GVAR(ind_cupDingoHmgD): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Dingo 2 HMG (Desert) (CUP)";
         GVAR(createVic) = "CUP_B_Dingo_CZ_Des";
     };
     class GVAR(ind_cupDingoHmgW): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Car: Dingo 2 HMG (Woodland) (CUP)";
         GVAR(createVic) = "CUP_B_Dingo_CZ_Wdl";
     };
     class GVAR(ind_heliAttack): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Heli-Attack: Wildcat (A3)";
         GVAR(createVic) = "I_Heli_light_03_F";
     };
     class GVAR(ind_cupBmp): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: BMP-1 (CUP)";
         GVAR(createVic) = "CUP_O_BMP1_TKA";
     };
     class GVAR(ind_ifvModern): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: Warrior (A3)";
         GVAR(createVic) = "I_APC_tracked_03_cannon_F";
     };
     class GVAR(ind_ifvModern2): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "IFV: Pandur II (A3)";
         GVAR(createVic) = "I_APC_Wheeled_03_cannon_F";
     };
     class GVAR(ind_cupT34): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Tank: T34 (CUP)";
         GVAR(createVic) = "CUP_O_T34_TKA";
     };
     class GVAR(ind_cupT55): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Tank: T55 (CUP)";
         GVAR(createVic) = "CUP_O_T55_TK";
     };
     class GVAR(ind_cupT72): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Tank: T72 (CUP)";
         GVAR(createVic) = "CUP_B_T72_CDF";
     };
     class GVAR(ind_tankModern): GVAR(ind_rifleman) {
+        HIDE_CLASS;
         displayName = "Tank: Kuma (A3)";
         GVAR(createVic) = "I_MBT_03_cannon_F";
     };
