@@ -26,13 +26,13 @@ class CfgVehicles {
         mapSize = 0.47;
         scope = 2;
     };
-    class B_Battle_Belt_M_F: B_Battle_Belt_F {
+    class GVARMAIN(Battle_Belt_M_F): B_Battle_Belt_F {
         displayName = "Battle Belt M";
         author = "Landooze";
         maximumLoad = 160;
         mass = 20;
     };
-    class B_Battle_Belt_L_F: B_Battle_Belt_F {
+    class GVARMAIN(Battle_Belt_L_F): B_Battle_Belt_F {
         displayName = "Battle Belt L";
         author = "Landooze";
         maximumLoad = 240;
