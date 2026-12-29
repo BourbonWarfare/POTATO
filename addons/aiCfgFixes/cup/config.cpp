@@ -1,6 +1,6 @@
 #include "\z\potato\addons\aiCfgFixes\script_component.hpp"
 #undef COMPONENT
-#define COMPONENT aiCfgFixes_rhs_hlc
+#define COMPONENT aiCfgFixes_cup
 
 class CfgPatches {
     class ADDON {
@@ -8,10 +8,9 @@ class CfgPatches {
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
-            "potato_core", "ace_ai",
-            "hlcweapons_AUG", "hlcweapons_g3", "hlcweapons_G36", "hlcweapons_MG3s", "hlcweapons_mp5", "hlcweapons_stgw57", "hlcweapons_Johnson",
-            "rhs_main_loadorder",
-            "weapons_v_f_vietnam_04_c"
+            "potato_core", "ace_ai", "potato_aiCfgFixes",
+            "A3_Data_F_Decade_Loadorder",
+            "CUP_Weapons_LoadOrder"
         };
         skipWhenMissingDependencies = 1;
         author = "Bourbon Warfare";
@@ -20,5 +19,6 @@ class CfgPatches {
     };
 };
 
-#include "CfgWeapons.hpp"
 #include "CfgAmmo.hpp"
+#include "CfgWeapons.hpp"
+

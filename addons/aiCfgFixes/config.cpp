@@ -6,7 +6,7 @@ class CfgPatches {
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
-            "potato_core", "ace_ai", "CUP_Weapons_LoadOrder"
+            "potato_core", "ace_ai", "A3_Data_F_Decade_Loadorder"
         };
         skipWhenMissingDependencies = 1;
         author = "Potato";
@@ -16,7 +16,6 @@ class CfgPatches {
     };
 };
 
-#include "CfgEventHandlers.hpp"
 #include "CfgWeapons.hpp"
 #include "CfgAmmo.hpp"
 #include "CfgMagazines.hpp"

@@ -10,7 +10,7 @@
  * None
  *
  * Example:
- * [] call potato_aiCfgFixes_fnc_ensurePlayerBurst;
+ * [] call compileScript ["\z\potato\addons\aiCfgFixes\functions\fnc_ensurePlayerBurst.sqf"];
  *
  * Public: Yes
  */
