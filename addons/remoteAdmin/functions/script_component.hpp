@@ -1,1 +1,1 @@
-#include "\z\potato\addons\ratios\script_component.hpp"
+#include "\z\potato\addons\remoteAdmin\script_component.hpp"

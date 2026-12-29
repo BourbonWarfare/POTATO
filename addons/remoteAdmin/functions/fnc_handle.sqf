@@ -49,6 +49,10 @@ switch (_command) do {
         LOG_1("Selecting mission",_payload);
         (_password serverCommand format ["#mission %1", _payload get "mission"]) call _verify;
     };
+    case "kick": {
+        LOG_1("Kicking player",_payload);
+        (_password serverCommand format ["#kick %1", _payload get "player"]) call _verify;
+    };
     case "mission_browser": {
         LOG("Returning to mission browser");
         (_password serverCommand "#missions") call _verify;
