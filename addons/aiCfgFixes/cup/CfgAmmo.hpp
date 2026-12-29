@@ -44,7 +44,7 @@ class CfgAmmo {
     };
     class CUP_B_127x108_Ball_Green_Tracer: BulletBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
     };
     class CUP_B_762x25_Ball: BulletBase {
         audibleFire = 45;
@@ -57,14 +57,14 @@ class CfgAmmo {
     };
     class CUP_B_765x17_Ball: BulletBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
     };
     class CUP_B_9x19_AP: BulletBase {
         audibleFire = 5;
     };
     class CUP_B_9x19_Ball: BulletBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
     };
     class CUP_B_9x18_Ball: BulletBase {
         audibleFire = 5;
@@ -74,24 +74,24 @@ class CfgAmmo {
     };
     class CUP_B_9x39_SP5: BulletBase {
         audibleFire = AI_AUDIBLE_FIRE_1;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_1";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_1";
     };
     class CUP_B_762x54_Ball_White_Tracer: BulletBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
     };
     class CUP_B_303_Ball: BulletBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
     };
     class CUP_B_762x39_Ball: BulletBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
     };
     class RocketBase;
     class CUP_R_SMAW_HEDP_N: RocketBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
         aiAmmoUsageFlags = 64 + 128 + 256 + 512;
         allowAgainstInfantry = 1;
         cost = 50;
@@ -104,7 +104,7 @@ class CfgAmmo {
     };
     class CUP_R_RPG18_AT: RocketBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
         aiAmmoUsageFlags = 64 + 128 + 256 + 512;
         allowAgainstInfantry = 1;
         cost = 50;
@@ -114,21 +114,21 @@ class CfgAmmo {
     };
     class CUP_R_MEEWS_HEDP: RocketBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
         aiAmmoUsageFlags = 64 + 128 + 256 + 512;
         allowAgainstInfantry = 1;
         cost = 150;
     };
     class CUP_R_M136_AT: RocketBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
         aiAmmoUsageFlags = 64 + 128 + 256 + 512;
         allowAgainstInfantry = 1;
         cost = 50;
     };
     class CUP_R_SMAW_HEDP: RocketBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
         aiAmmoUsageFlags = 64 + 128 + 256 + 512;
         allowAgainstInfantry = 1;
         cost = 50;
@@ -143,42 +143,42 @@ class CfgAmmo {
     };
     class CUP_R_OG7_AT: RocketBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
         aiAmmoUsageFlags = 64 + 128 + 256;
         allowAgainstInfantry = 1;
         cost = 50;
     };
     class CUP_R_TBG7V_AT: RocketBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
         aiAmmoUsageFlags = 64 + 128 + 256;
         allowAgainstInfantry = 1;
         cost = 150;
     };
     class CUP_R_PG7VR_AT: RocketBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
         aiAmmoUsageFlags = 64 + 128 + 256 + 512;
         allowAgainstInfantry = 1;
         cost = 50;
     };
     class CUP_R_PG7VL_AT: RocketBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
         aiAmmoUsageFlags = 64 + 128 + 256 + 512;
         allowAgainstInfantry = 1;
         cost = 50;
     };
     class CUP_R_PG7VM_AT: RocketBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
         aiAmmoUsageFlags = 64 + 128 + 256 + 512;
         allowAgainstInfantry = 1;
         cost = 50;
     };
     class CUP_R_PG7V_AT: RocketBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
         aiAmmoUsageFlags = 64 + 128 + 256 + 512;
         allowAgainstInfantry = 1;
         cost = 50;
@@ -195,7 +195,7 @@ class CfgAmmo {
     };
     class CUP_B_9x18_SD: CUP_B_9x18_Ball {
         audibleFire = AI_AUDIBLE_FIRE_1;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_1";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_1";
     };
     class CUP_B_762x51_noTracer;
     class B_762x51_Ball: BulletBase {};
@@ -204,18 +204,18 @@ class CfgAmmo {
     };
     class CUP_B_762x51_White_Tracer_3RndBurst: CUP_B_762x51_noTracer {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
     };
     class CUP_B_762x51_Red_Tracer_3RndBurst: CUP_B_762x51_noTracer {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
     };
     class CUP_B_762x39_Ball_Subsonic: CUP_B_762x39_Ball {
         audibleFire = 3;
     };
     class CUP_B_762x39_Ball_Tracer_Green: CUP_B_762x39_Ball {
         audibleFire = AI_AUDIBLE_FIRE_0;
-        GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
+        EGVAR(aiCfgFixes,macroUsed) = "AI_AUDIBLE_FIRE_0";
     };
     class CUP_R_57mm_HE: RocketBase {
         aiAmmoUsageFlags = 64 + 128 + 256 + 512;
