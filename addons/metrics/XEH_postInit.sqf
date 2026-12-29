@@ -39,8 +39,8 @@ if (hasInterface) then {
         [QGVAR(requestSync), [clientOwner, SESSION_SECRET]] call CBA_fnc_serverEvent;
     }] call CBA_fnc_waitUntilAndExecute;
 
-    [{call FUNC(client_drain)}, BUFFER_WINDOW] call CBA_fnc_addPerFrameHandler;
-    ["potato_missionEnd", { call FUNC(client_drain) }] call CBA_fnc_addEventHandler;
+    [{ false call FUNC(client_drain) }, BUFFER_WINDOW] call CBA_fnc_addPerFrameHandler;
+    ["potato_missionEnd", { false call FUNC(client_drain) }] call CBA_fnc_addEventHandler;
     // Drain when the client disconnects
     [{!isNull findDisplay 46}, {
         findDisplay 46 displayAddEventHandler ["Unload", {
