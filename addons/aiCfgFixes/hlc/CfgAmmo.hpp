@@ -1,10 +1,11 @@
 class CfgAmmo {
     class B_556x45_Ball;
+    class B_762x51_Ball;
     class HLC_9x19_Ball: B_556x45_Ball {};
     class HLC_303Brit_B: B_556x45_Ball {};
     class HLC_300Blackout_Ball: B_556x45_Ball {};
     class HLC_10mm_FMJ: HLC_9x19_Ball {};
-    class HLC_GP11_FMJ: B_556x45_Ball {};
+    class HLC_GP11_FMJ: B_762x51_Ball {};
     class HLC_300WM_BTSP: B_556x45_Ball {};
     class HLC_3006_FMJ: B_556x45_Ball {
         audibleFire = AI_AUDIBLE_FIRE_0;

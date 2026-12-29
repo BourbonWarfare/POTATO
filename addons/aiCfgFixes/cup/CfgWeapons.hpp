@@ -3375,7 +3375,7 @@ class CfgWeapons {
     };
     class CUP_arifle_RPK74_45: CUP_arifle_RPK74 {
         modes[] = {"FullAuto","Single","Manual","close","short","medium","far_optic1","far_optic2"};
-        class FullAuto: Mode_FullAuto {
+        class FullAuto: FullAuto {
             minRange = 1;
             minRangeProbab = 0.2;
             midRange = 30;

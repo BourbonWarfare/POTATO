@@ -1,44 +1,12 @@
 class CfgAmmo {
-    class Default;
-    class BulletCore: Default {
-        audibleFire = 16;
-    };
-    class RocketCore: Default {
-        audibleFire = 32;
-    };
-    class GrenadeCore: Default {
-        audibleFire = 0.25;
-    };
-    class ShellCore: Default {
-        audibleFire = 16;
-    };
-    class SubmunitionCore: Default {
-        audibleFire = 16;
-    };
-    class MissileCore: Default {
-        audibleFire = 32;
-    };
-    class Grenade: Default {
-        audibleFire = 0.25;
-    };
-    class LaserCore: Default {
-        audibleFire = 32;
-    };
-    class TimeBombCore: Default {
-        audibleFire = 0;
-    };
-    class ShotDeployCore: Default {
-        audibleFire = 16;
-    };
-    class ShotgunCore: Default {
-        audibleFire = 16;
-    };
+    class BulletCore;
+    class RocketCore;
+    class ShellCore;
+    class MissileCore;
+    class Grenade;
     class BulletBase: BulletCore {
         audibleFire = AI_AUDIBLE_FIRE_0;
         GVAR(macroUsed) = "AI_AUDIBLE_FIRE_0";
-    };
-    class FakeAmmo: BulletCore {
-        audibleFire = 16;
     };
     class B_127x107_Ball: BulletBase {
         audibleFire = AI_AUDIBLE_FIRE_0;
@@ -146,9 +114,6 @@ class CfgAmmo {
     };
     class GrenadeBase;
     class FlareCore;
-    class SmokeShellCore: GrenadeCore {
-        audibleFire = 0.25;
-    };
     class G_40mm_HE: GrenadeBase {
         audibleFire = 30;
     };

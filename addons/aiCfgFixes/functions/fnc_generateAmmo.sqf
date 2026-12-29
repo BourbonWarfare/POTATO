@@ -1,5 +1,5 @@
 /*
- * Author: Dani (TCVM)
+ * Author: tcvm
  * Pulls classes and some inheritance information for classes that need
  * configuration
  *

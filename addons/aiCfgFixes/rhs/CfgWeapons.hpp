@@ -510,8 +510,6 @@ class CfgWeapons {
             showToPlayer = 1;
             aiRateOfFireDistance = 500;
         };
-        class Single_medium_optics1: Single {};
-        class Single_far_optics2: Single_medium_optics1 {};
         class FullAuto_medium: FullAuto {
             showToPlayer = 0;
             burst = 2;
@@ -564,8 +562,6 @@ class CfgWeapons {
             showToPlayer = 1;
             aiRateOfFireDistance = 500;
         };
-        class Single_medium_optics1: Single_medium_optics1 {};
-        class Single_far_optics2: Single_far_optics2 {};
         class FullAuto_medium: FullAuto_medium {
             showToPlayer = 0;
             burst = 2;
@@ -615,8 +611,6 @@ class CfgWeapons {
             showToPlayer = 1;
             aiRateOfFireDistance = 500;
         };
-        class Single_medium_optics1: Single {};
-        class Single_far_optics2: Single_far_optics2 {};
         class FullAuto_medium: FullAuto {
             showToPlayer = 0;
             burst = 2;
@@ -654,8 +648,6 @@ class CfgWeapons {
             showToPlayer = 1;
             aiRateOfFireDistance = 500;
         };
-        class Single_medium_optics1: Single {};
-        class Single_far_optics2: Single_far_optics2 {};
         class FullAuto_medium: FullAuto {
             showToPlayer = 0;
             burst = 2;
@@ -683,8 +675,6 @@ class CfgWeapons {
             aiRateOfFire = 2;
             aiRateOfFireDistance = 500;
         };
-        class Single_medium_optics1: Single {};
-        class Single_far_optics2: Single_far_optics2 {};
     };
     class rhs_weap_ak103_2: rhs_weap_ak103_base {
         modes[] = {"Single","Burst","Single_medium_optics1","Single_far_optics2"};
@@ -710,8 +700,6 @@ class CfgWeapons {
             aiRateOfFire = 2;
             aiRateOfFireDistance = 500;
         };
-        class Single_medium_optics1: Single {};
-        class Single_far_optics2: Single_far_optics2 {};
     };
     class rhs_weap_ak104: rhs_weap_ak103_base {
         modes[] = {"Single","FullAuto","Single_medium_optics1","Single_far_optics2","FullAuto_medium"};
@@ -737,8 +725,6 @@ class CfgWeapons {
             showToPlayer = 1;
             aiRateOfFireDistance = 500;
         };
-        class Single_medium_optics1: Single_medium_optics1 {};
-        class Single_far_optics2: Single_far_optics2 {};
         class FullAuto_medium: FullAuto_medium {
             showToPlayer = 0;
             burst = 2;
@@ -782,8 +768,6 @@ class CfgWeapons {
             aiRateOfFire = 2;
             aiRateOfFireDistance = 500;
         };
-        class Single_medium_optics1: Single {};
-        class Single_far_optics2: Single_medium_optics1 {};
         class FullAuto_medium: FullAuto {
             showToPlayer = 0;
             burst = 2;
@@ -821,8 +805,6 @@ class CfgWeapons {
             showToPlayer = 1;
             aiRateOfFireDistance = 500;
         };
-        class Single_medium_optics1: Single {};
-        class Single_far_optics2: Single {};
         class FullAuto_medium: FullAuto {
             showToPlayer = 0;
             burst = 2;
@@ -874,9 +856,6 @@ class CfgWeapons {
             aiRateOfFire = 2;
             aiRateOfFireDistance = 500;
         };
-        class Single_Close_optics1: Single {};
-        class Single_medium_optics1: Single_Close_optics1 {};
-        class Single_far_optics1: Single_Close_optics1 {};
     };
     class rhs_weap_svdp: rhs_weap_svd {
         modes[] = {"Single","Single_Close_optics1","Single_medium_optics1","Single_far_optics1"};
@@ -891,9 +870,6 @@ class CfgWeapons {
             aiRateOfFire = 2;
             aiRateOfFireDistance = 500;
         };
-        class Single_Close_optics1: Single {};
-        class Single_medium_optics1: Single_Close_optics1 {};
-        class Single_far_optics1: Single_Close_optics1 {};
     };
     class rhs_weap_svds: rhs_weap_svdp {
         modes[] = {"Single","Single_Close_optics1","Single_medium_optics1","Single_far_optics1"};
@@ -922,9 +898,6 @@ class CfgWeapons {
             aiRateOfFire = 2;
             aiRateOfFireDistance = 500;
         };
-        class far_optic1: Single {};
-        class medium_optic2: Single {};
-        class far_optic2: far_optic1 {};
     };
     class pdw2000_base_F: Rifle_Short_Base_F {
         modes[] = {"Single","FullAuto"};
@@ -950,7 +923,6 @@ class CfgWeapons {
             aiRateOfFireDistance = 50;
             showToPlayer = 1;
         };
-        class Burst: Mode_Burst {};
     };
     class hgun_PDW2000_F: pdw2000_base_F {
         modes[] = {"Single","FullAuto"};
@@ -976,7 +948,6 @@ class CfgWeapons {
             aiRateOfFire = 2;
             aiRateOfFireDistance = 500;
         };
-        class Burst: Mode_Burst {};
     };
     class rhs_weap_pp2000: hgun_PDW2000_F {
         modes[] = {"Single","FullAuto"};
@@ -1050,8 +1021,6 @@ class CfgWeapons {
             showToPlayer = 1;
             aiRateOfFireDistance = 500;
         };
-        class Single_medium_optics1: Single {};
-        class Single_far_optics2: Single_medium_optics1 {};
         class FullAuto_medium: FullAuto {
             showToPlayer = 0;
             burst = 2;
@@ -1126,8 +1095,6 @@ class CfgWeapons {
             maxRangeProbab = 0.1;
             showToPlayer = 0;
         };
-        class far_optic1: close {};
-        class far_optic2: far_optic1 {};
     };
     class rhs_weap_pkp: rhs_pkp_base {
         modes[] = {"FullAuto","Single","close","short","medium","far_optic1","far_optic2"};
@@ -1181,8 +1148,6 @@ class CfgWeapons {
             maxRangeProbab = 0.1;
             showToPlayer = 0;
         };
-        class far_optic1: medium {};
-        class far_optic2: far_optic1 {};
     };
     class rhs_weap_rpk_base: Rifle_Long_Base_F {
         modes[] = {"Single","Manual","close","short","medium","far_optic1","far_optic2"};
@@ -1244,8 +1209,6 @@ class CfgWeapons {
             maxRangeProbab = 0.1;
             showToPlayer = 0;
         };
-        class far_optic1: medium {};
-        class far_optic2: far_optic1 {};
     };
     class rhs_weap_rpk74_base: rhs_weap_rpk_base {
         modes[] = {"Single","Manual","close","short","medium","far_optic1","far_optic2"};

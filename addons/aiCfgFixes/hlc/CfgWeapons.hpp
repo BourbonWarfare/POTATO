@@ -811,29 +811,6 @@ class CfgWeapons {
     };
     class hlc_rifle_auga3: hlc_rifle_aug {
         modes[] = {"FullAuto","Single","AI_Single","AI_FullAuto","AI_Burst_close","AI_Single_optics1","AI_Single_optics2","SemiAuto","AI_far"};
-        class Single: Single {
-            showToPlayer = 1;
-            maxRange = 500;
-            aiRateOfFire = 1;
-            aiRateOfFireDistance = 350;
-            minRange = 20;
-            minRangeProbab = 0.7;
-            midRange = 150;
-            midRangeProbab = 0.5;
-            maxRangeProbab = 0.1;
-        };
-        class AI_Single: Single {
-            showToPlayer = 0;
-            aiRateOfFire = 1;
-            aiRateOfFireDistance = 350;
-            minRange = 20;
-            minRangeProbab = 0.7;
-            midRange = 150;
-            midRangeProbab = 0.5;
-            maxRange = 500;
-            maxRangeProbab = 0.1;
-            burst = 1;
-        };
         class AI_FullAuto: FullAuto {
             showToPlayer = 0;
             aiRateOfFire = 0.1;
@@ -858,34 +835,17 @@ class CfgWeapons {
             maxRange = 20;
             maxRangeProbab = 0.2;
         };
-        class AI_Single_optics1: Single {};
-        class AI_Single_optics2: AI_Single_optics1 {};
-        class SemiAuto: Single {
-            showToPlayer = 0;
+        class Single: Single {
+            showToPlayer = 1;
+            maxRange = 500;
             aiRateOfFire = 1;
-            aiRateOfFireDistance = 300;
-            minRange = 0;
-            minRangeProbab = 0.9;
+            aiRateOfFireDistance = 350;
+            minRange = 20;
+            minRangeProbab = 0.7;
             midRange = 150;
             midRangeProbab = 0.5;
-            maxRange = 500;
             maxRangeProbab = 0.1;
-            burst = 1;
         };
-        class AI_far: Single {
-            showToPlayer = 0;
-            burst = 5;
-            aiRateOfFire = 5;
-            aiRateOfFireDistance = 600;
-            minRange = 400;
-            minRangeProbab = 0.1;
-            midRange = 600;
-            midRangeProbab = 0.05;
-            maxRange = 800;
-            maxRangeProbab = 0.01;
-        };
-        class Burst3: Single {};
-        class Burst2: Burst3 {};
     };
     class hlc_G36_base: Rifle_Base_F {
         modes[] = {"Single","FullAuto","AI_Single","AI_FullAuto","AI_Burst_close","AI_Single_optics1","AI_Single_optics2","SemiAuto","AI_far"};
