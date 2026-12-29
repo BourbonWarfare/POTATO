@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 /*
  * Author: tcvm
  * Synchronize experiments with all clients or a single joining client.

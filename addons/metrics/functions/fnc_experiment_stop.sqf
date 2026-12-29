@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 /*
  * Author: tcvm
  * Remove a persistent experiment from the dedicated server and its profile.

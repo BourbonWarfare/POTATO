@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 /*
  * Author: tcvm
  * Run collectors for active experiments. Called once per frame.
