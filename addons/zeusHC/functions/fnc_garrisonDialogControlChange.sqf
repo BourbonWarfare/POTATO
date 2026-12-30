@@ -61,24 +61,29 @@ private _newValue = if (_isSlider) then {
     [_returnValue,_min,_max] call EFUNC(core,ensureRange)
 };
 
-if (_controlIndex == 1) then {
+sliderSetPosition [_sliderIdc, _newValue];
+ctrlSetText [_editIdc, str _newValue];
+
+if (_controlIndex >= 1 && _controlIndex <= 3) then {
     private _drawArr = [];
     private _baseArrBox = [[0,0,1,1], "#(rgb,8,8,3)color(0,0,1,1)"];
     private _baseArrIcon = ["\A3\ui_f\data\map\markers\military\dot_CA.paa", [1,0,0,1]];
+    private _rad = floor sliderPosition GARRISON_RADIUS_SLIDER_IDC;
+    private _min = floor sliderPosition GARRISON_MIN_SLIDER_IDC;
     {
-        if (count (_x buildingPos -1) < 1) then {continue};
+        private _poses = [_x] call FUNC(garrrisonBuildPos);
+        if (_poses isEqualTo []) then {continue};
         if (_x isKindOf "CBA_BuildingPos") then {
             _drawArr pushBack [true, _baseArrIcon + [getPosASL _x]];
         } else {
-            private _bounds = 0 boundingBoxReal _x;
-            _drawArr pushBack [false, [getPosASL _x, _bounds#0#0, _bounds#0#1, getDir _x] + _baseArrBox];
+            if (count _poses >= _min) then {
+                private _bounds = 0 boundingBoxReal _x;
+                _drawArr pushBack [false, [getPosASL _x, _bounds#0#0, _bounds#0#1, getDir _x] + _baseArrBox];
+            };
         };
-    } forEach (nearestObjects [GVAR(garrisonLocation), ["house", "CBA_BuildingPos"], _newValue]);
+    } forEach (nearestObjects [GVAR(garrisonLocation), ["house", "BagBunker_base_F", "ruins", "CBA_BuildingPos"], _rad]);
     (findDisplay GARRISON_IDD) setVariable [QGVAR(builds), _drawArr];
 };
-
-sliderSetPosition [_sliderIdc, _newValue];
-ctrlSetText [_editIdc, str _newValue];
 
 if (_checkMinMax) then {
     [] call FUNC(garrisonDialogCheckMinMax);
