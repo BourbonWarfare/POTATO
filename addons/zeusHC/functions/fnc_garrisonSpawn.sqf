@@ -87,7 +87,7 @@ if (_garrisonCBAPos == 2) then {_occupyMin = 1; _occupyMax = 1;};
             private _position = selectRandom _x;
             _x = _x - [_position];
 
-            _unitsToAdd pushBack "CUP_O_RUS_M_Soldier_Ratnik_Autumn"; //(selectRandom _units);
+            _unitsToAdd pushBack (selectRandom _units);
             _unitPositions pushBack _position;
             _index = _index + 1;
         };
