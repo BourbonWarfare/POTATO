@@ -55,7 +55,7 @@ private _buildingPositions = [];
         };
     };
     nil
-} count (nearestObjects [_garrisonLocation, [["house", "ruins"], ["house", "ruins", "CBA_BuildingPos"], ["CBA_BuildingPos"]] select _garrisonCBAPos, _occupyRadius]);
+} count (nearestObjects [_garrisonLocation, [["house", "BagBunker_base_F", "ruins"], ["house", "BagBunker_base_F", "ruins", "CBA_BuildingPos"], ["CBA_BuildingPos"]] select _garrisonCBAPos, _occupyRadius]);
 
 TRACE_3("",_garrisonLocation,_occupyChance,count _buildingPositions);
 
