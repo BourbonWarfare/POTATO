@@ -16,7 +16,7 @@
  */
 private _export = ["class potato_zeusHC_garrison_positions {"];
 {
-    _export pushBack format ["    %1[] = %2;", _x, ((str _y) regexReplace ["\[", "\{"]) regexReplace ["\]", "\}"]];
+    _export pushBack format ["    %1[] = {%2};", _x, (str _y) regexReplace ["(\[|\[\[)([\-\,0-9\.]*)(\]|\]\])","\{$2\}"]];
 } forEach GVAR(cacheBuildPos);
 _export pushBack "};";
 _export pushBack "";
