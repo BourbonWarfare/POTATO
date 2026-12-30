@@ -34,7 +34,7 @@ params ["_faction","_unitLimit","_occupyChance","_occupyRadius","_occupyMinNumbe
 _unitLimit = [_unitLimit, 1, [] call FUNC(garrisonUnitLimit)] call EFUNC(core,ensureRange);
 _occupyChance = [_occupyChance, 0, 100] call EFUNC(core,ensureRange);
 _occupyRadius = [_occupyRadius, 0, 2000] call EFUNC(core,ensureRange);
-([_occupyMinNumber, _occupyMaxNumber, 1, 20] call EFUNC(core,ensureBoundedMinMax)) params ["_occupyMin","_occupyMax"];
+([_occupyMinNumber, _occupyMaxNumber, 1, 50] call EFUNC(core,ensureBoundedMinMax)) params ["_occupyMin","_occupyMax"];
 
 
 private _side = switch (getNumber (configFile >> "CfgFactionClasses" >> _faction >> "side")) do { case 0: {east}; case 1: {west}; case 2: {resistance}; default {civilian}; };
@@ -49,13 +49,13 @@ private _units = (GVAR(garrisonCache) select 1) select ((GVAR(garrisonCache) sel
 private _buildingPositions = [];
 {
     if ((floor random 100) <= _occupyChance) then {
-        private _positions = (_x buildingPos -1);
+        private _positions = [_x] call FUNC(garrrisonBuildPos);
         if ((count _positions) >= _occupyMinNumber || {_x isKindOf "CBA_BuildingPos"}) then {
             _buildingPositions pushBack _positions;
         };
     };
     nil
-} count (nearestObjects [_garrisonLocation, [["house"], ["house", "CBA_BuildingPos"], ["CBA_BuildingPos"]] select _garrisonCBAPos, _occupyRadius]);
+} count (nearestObjects [_garrisonLocation, [["house", "BagBunker_base_F", "ruins"], ["house", "BagBunker_base_F", "ruins", "CBA_BuildingPos"], ["CBA_BuildingPos"]] select _garrisonCBAPos, _occupyRadius]);
 
 TRACE_3("",_garrisonLocation,_occupyChance,count _buildingPositions);
 

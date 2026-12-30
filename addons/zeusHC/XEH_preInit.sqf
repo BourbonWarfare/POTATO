@@ -11,6 +11,7 @@ if (isServer) then {
 };
 
 #include "initSettings.inc.sqf"
+GVAR(cacheBuildPos) = +(uiNamespace getVariable [QGVAR(cacheBuildPos), createHashMap]);
 
 ADDON = true;
 

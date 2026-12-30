@@ -37,7 +37,7 @@ private _maxValue = if (isNil QGVAR(lastGarrisonMaxValue)) then { 5 } else { GVA
 sliderSetRange [GARRISON_UNITS_SLIDER_IDC, 1, _unitLimit];
 sliderSetRange [GARRISON_CHANCE_SLIDER_IDC, 0, 100];
 sliderSetRange [GARRISON_RADIUS_SLIDER_IDC, 0, 2000];
-sliderSetRange [GARRISON_MIN_SLIDER_IDC, 1, 20];
+sliderSetRange [GARRISON_MIN_SLIDER_IDC, 1, 50];
 sliderSetRange [GARRISON_MAX_SLIDER_IDC, 1, 50];
 
 sliderSetSpeed [GARRISON_UNITS_SLIDER_IDC,2,10];
