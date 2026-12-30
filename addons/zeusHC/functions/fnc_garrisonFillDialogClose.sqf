@@ -37,7 +37,7 @@ if (_posAGL isEqualTo [0,0,0]) exitWith {
     [ace_player, "Invalid Position"] call BIS_fnc_showCuratorFeedbackMessage;
 };
 private _build = nearestBuilding _posAGL;
-private _buildPoses = _build buildingPos -1;
+private _buildPoses = [_build] call FUNC(garrrisonBuildPos);
 if (_buildPoses isEqualTo []) exitWith {
     ["Found a building with no relevant positions"] call FUNC(sendCuratorHint);
 };

@@ -27,16 +27,16 @@ if !(local _logic) exitWith {};
 private _posAGL = ASLToAGL getPosASL _logic;
 deleteVehicle _logic;
 private _build = nearestBuilding _posAGL;
-private _poseCount = count (_build buildingPos -1);
+private _poseCount = count ([_build] call FUNC(garrrisonBuildPos));
 if (_poseCount == 0) then {
-    private _builds = nearestObjects [_posAGL, ["house"], 20, true];
+    private _builds = nearestObjects [_posAGL, ["house",  "BagBunker_base_F", "ruins"], 20, true];
     _builds = _builds apply {[_x distance2D _posAGL, _x]};
     _builds sort true;
     _builds = _builds apply {_x#1};
-    _builds = _builds select {(_x buildingPos -1) isNotEqualTo []};
+    _builds = _builds select {([_x] call FUNC(garrrisonBuildPos)) isNotEqualTo []};
     if (_builds isNotEqualTo []) then {
         _build = _builds#0;
-        _poseCount = count (_build buildingPos -1);
+        _poseCount = count ([_build] call FUNC(garrrisonBuildPos));
     };
 };
 if (_poseCount == 0 || _posAGL distance2D _build > 20) exitWith {

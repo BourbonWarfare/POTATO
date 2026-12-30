@@ -49,13 +49,13 @@ private _units = (GVAR(garrisonCache) select 1) select ((GVAR(garrisonCache) sel
 private _buildingPositions = [];
 {
     if ((floor random 100) <= _occupyChance) then {
-        private _positions = (_x buildingPos -1);
+        private _positions = [_x] call FUNC(garrrisonBuildPos);
         if ((count _positions) >= _occupyMinNumber || {_x isKindOf "CBA_BuildingPos"}) then {
             _buildingPositions pushBack _positions;
         };
     };
     nil
-} count (nearestObjects [_garrisonLocation, [["house"], ["house", "CBA_BuildingPos"], ["CBA_BuildingPos"]] select _garrisonCBAPos, _occupyRadius]);
+} count (nearestObjects [_garrisonLocation, [["house", "ruins"], ["house", "ruins", "CBA_BuildingPos"], ["CBA_BuildingPos"]] select _garrisonCBAPos, _occupyRadius]);
 
 TRACE_3("",_garrisonLocation,_occupyChance,count _buildingPositions);
 
@@ -87,7 +87,7 @@ if (_garrisonCBAPos == 2) then {_occupyMin = 1; _occupyMax = 1;};
             private _position = selectRandom _x;
             _x = _x - [_position];
 
-            _unitsToAdd pushBack (selectRandom _units);
+            _unitsToAdd pushBack "CUP_O_RUS_M_Soldier_Ratnik_Autumn"; //(selectRandom _units);
             _unitPositions pushBack _position;
             _index = _index + 1;
         };

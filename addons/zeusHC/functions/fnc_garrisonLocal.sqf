@@ -33,7 +33,7 @@ _this spawn {
     {
         private _unit = _x;
         private _position = _unitPositions select _forEachIndex;
-        _unit setPos _position;
+        _unit setPosASL AGLToASL _position;
 
         // nail the dude to the floor
         if !(GVAR(lastGarrisonEnableLambs)) then {
@@ -43,7 +43,7 @@ _this spawn {
         _unit disableAI "PATH";
 
         if (isNull _building) then {
-            _building = (nearestObjects [_position, ["house", "CBA_BuildingPos"], 50]) select 0;
+            _building = (nearestObjects [_position, ["house", "ruins", "CBA_BuildingPos"], 50]) select 0;
         };
 
         private _inside = [_unit, 0, 0] call FUNC(garrisonIsFacingWall);

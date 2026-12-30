@@ -41,6 +41,7 @@ PREP(garrisonLocal);
 PREP(garrisonSpawn);
 PREP(garrisonModule);
 PREP(garrisonUnitLimit);
+PREP(garrrisonBuildPos);
 PREP(garrisonDialogLoad);
 PREP(garrisonDialogSpawn);
 PREP(garrisonIsFacingWall);
