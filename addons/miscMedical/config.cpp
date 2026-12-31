@@ -5,7 +5,7 @@ class CfgPatches {
         units[] = {"potato_naloxoneItem"};
         weapons[] = {"potato_naloxone"};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"potato_core", "ace_medical"};
+        requiredAddons[] = {"potato_core", "ace_medical", "ace_medical_treatment"};
         author = "Potato";
         authorUrl = "https://github.com/BourbonWarfare/POTATO";
         VERSION_CONFIG;

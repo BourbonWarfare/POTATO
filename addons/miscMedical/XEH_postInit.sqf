@@ -1,7 +1,6 @@
 #include "script_component.hpp"
 LOG("Post init start");
 
-
 if (isServer) then {
     [QGVAR(sLog), {
         params ["_type", "_msg"];
@@ -35,9 +34,6 @@ if (isServer) then {
     /*/
 };
 
-
-
-
 // Add ability to examine unconcscious and determine cause of not waking up (should be temporary?)
 DFUNC(vitalsStableExamine) = {
     params ["_unit", "_return"];
@@ -45,11 +41,11 @@ DFUNC(vitalsStableExamine) = {
     private _status = call {
         // based on ace_medical_status_fnc_hasStableVitals
         if (_unit getVariable ["ace_medical_inCardiacArrest", false]) exitWith { "Unstable: Cardiac Arrest" };
-        if ((_unit getVariable ["ace_medical_bloodVolume", 6.0 ]) < 5.100 ) exitWith { "Unstable: Low Blood Volume" };
+        if ((_unit getVariable ["ace_medical_bloodVolume", 6.0]) < 5.100) exitWith { "Unstable: Low Blood Volume" };
 
         private _cardiacOutput = [_unit] call ace_medical_status_fnc_getCardiacOutput;
         private _bloodLoss = ([_unit] call ace_medical_status_fnc_getBloodLoss);
-        if (_bloodLoss > (0.5  * _cardiacOutput) / 2) exitWith { "Unstable: Bleeding" };
+        if (_bloodLoss > (0.5 * _cardiacOutput) / 2) exitWith { "Unstable: Bleeding" };
 
         private _bloodPressure = ([_unit] call ace_medical_status_fnc_getBloodPressure);
         _bloodPressure params ["_bloodPressureL", "_bloodPressureH"];
@@ -77,8 +73,16 @@ DFUNC(checkUnconcCondition) = {
 
 [QGVAR(vitalsStableExamine), {call FUNC(vitalsStableExamine)}] call CBA_fnc_addEventHandler;
 if (hasInterface) then {
-    private _action = [QGVAR(checkUncon), "Check why unconcscious","\A3\ui_f\data\igui\cfg\simpleTasks\types\unknown_ca.paa",{call FUNC(checkUnconcStatement)},{call FUNC(checkUnconcCondition)}] call ace_interact_menu_fnc_createAction;
+    private _action = [QGVAR(checkUncon), "Check why unconcscious", "\A3\ui_f\data\igui\cfg\simpleTasks\types\unknown_ca.paa", {call FUNC(checkUnconcStatement)}, {call FUNC(checkUnconcCondition)}] call ace_interact_menu_fnc_createAction;
     ["CaManBase", 0, ["ACE_Head"], _action, true] call ace_interact_menu_fnc_addActionToClass;
+};
+
+if (hasInterface) then {
+    [QGVAR(setFatigue), {
+        params ["_unit", "_fatigue"];
+        if !(local _unit) exitWith {};
+        _unit setFatigue _fatigue;
+    }] call CBA_fnc_addEventHandler;
 };
 
 // overpressure from explosions
@@ -119,7 +123,7 @@ GVAR(gurneyVelocityTable) = [
     ["hmx",              2800],
     ["nitro",            2643],
     ["tnt",              2440],
-  //["blasting-gelatin", 1],
+    //["blasting-gelatin", 1],
     ["dynamite",         2060],
     ["semtex",           2930],
     ["h-6",              2580],
@@ -334,7 +338,7 @@ FUNC(calculateHemisphericalBlastWeight) = {
 
 FUNC(calculateScaledDistance) = {
     params ["_distanceFromEpicenter", "_explosiveMassTNT"];
-    _distanceFromEpicenter / (_explosiveMassTNT ^ (1/3));
+    _distanceFromEpicenter / (_explosiveMassTNT ^ (1 / 3));
 };
 
 FUNC(calculatePressure) = {
@@ -424,7 +428,7 @@ if (isServer) then {
         if (_filler isEqualTo "") then {
             private _gurneyC = getNumber (_explosiveConfig >> QACEGVAR(frag,gurney_c));
             _filler = (GVAR(gurneyVelocityTable) select 0) select 0;
-            if (_gurneyC > 0) then  {
+            if (_gurneyC > 0) then {
                 private _bestGurney = (GVAR(gurneyVelocityTable) select 0) select 1;
                 // estimate type of explosive by figuring out which is closest in velocity
                 {
@@ -483,8 +487,7 @@ if (hasInterface) then {
         //[_originASL, _mass, _filler] call DFUNC(generateVisuals);
     }] call CBA_fnc_addEventHandler;
 
-
-// rem instakill code. This feels so lame for how many hours I put into this shit.
+    // rem instakill code. This feels so lame for how many hours I put into this shit.
 
     /*/ Increase lethality when taking sustained critical damage to body/head
 
