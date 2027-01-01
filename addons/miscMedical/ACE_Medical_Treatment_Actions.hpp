@@ -20,4 +20,7 @@ class ace_medical_treatment_actions {
     class Painkillers: Morphine {
         items[] = {"ACE_painkillers", "potato_pkblister"};
     };
+    class Epinephrine: Morphine {
+        callbackSuccess = QFUNC(epinephrine);
+    };
 };
