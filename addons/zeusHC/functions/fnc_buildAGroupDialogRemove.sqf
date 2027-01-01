@@ -4,7 +4,7 @@
  * Should only be called from UI events
  *
  * Arguments:
- * 0: index of the unit in the pending list <NUMBER>
+ * 0: index of the unit in the pending list <NUMBER> (default: currently selected index)
  *
  * Examples:
  * [1] call potato_zeusHC_fnc_buildAGroupDialogRemove; //unit in the first index
