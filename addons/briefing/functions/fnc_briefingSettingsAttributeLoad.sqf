@@ -4,7 +4,7 @@
  * Should only be called from 3DEN
  *
  * Arguments:
- * 0: Control group of the briefing component <CONTROL>
+ * 0: Control group of the briefing component <CONTROL>(optional)
  * 1: The stored settings <STRING> (or <BOOL> ?)
  *
  * Examples:

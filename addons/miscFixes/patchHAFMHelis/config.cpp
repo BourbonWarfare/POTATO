@@ -53,7 +53,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#26ff00'>HMD ON</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [0,1]";
+                statement="this setUserMFDValue [0,1]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -65,7 +65,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#ffff00'>HMD OFF</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [0,0]";
+                statement="this setUserMFDValue [0,0]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -77,7 +77,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#26ff00'>HMD IMPERIAL</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [1,1]";
+                statement="this setUserMFDValue [1,1]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -89,7 +89,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#ffff00'>HMD METRIC</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [1,0]";
+                statement="this setUserMFDValue [1,0]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -101,7 +101,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#26ff00'>HMD FULL</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [2,0]";
+                statement="this setUserMFDValue [2,0]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -113,7 +113,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#ffff00'>HMD DECLUTTER</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [2,1]";
+                statement="this setUserMFDValue [2,1]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -125,7 +125,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#00ff00'>HMD GREEN</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [3,0];this SetUserMFDvalue [4,1];this SetUserMFDvalue [5,0];";
+                statement="this setUserMFDValue [3,0];this setUserMFDValue [4,1];this setUserMFDValue [5,0];";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -137,7 +137,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#ffff00'>HMD YELLOW</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [3,1];this SetUserMFDvalue [4,0.65];this SetUserMFDvalue [5,0];";
+                statement="this setUserMFDValue [3,1];this setUserMFDValue [4,0.65];this setUserMFDValue [5,0];";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -149,7 +149,7 @@ class CfgVehicles {
             {
                 displayName="HMD BRT HIGH";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [6,0.5]";
+                statement="this setUserMFDValue [6,0.5]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -161,7 +161,7 @@ class CfgVehicles {
             {
                 displayName="HMD BRT MED";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [6,0.2]";
+                statement="this setUserMFDValue [6,0.2]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -173,7 +173,7 @@ class CfgVehicles {
             {
                 displayName="HMD BRT LOW";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [6,0.05]";
+                statement="this setUserMFDValue [6,0.05]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -323,7 +323,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#26ff00'>HMD ON</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [0,1]";
+                statement="this setUserMFDValue [0,1]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -335,7 +335,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#ffff00'>HMD OFF</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [0,0]";
+                statement="this setUserMFDValue [0,0]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -347,7 +347,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#26ff00'>HMD IMPERIAL</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [1,1]";
+                statement="this setUserMFDValue [1,1]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -359,7 +359,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#ffff00'>HMD METRIC</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [1,0]";
+                statement="this setUserMFDValue [1,0]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -371,7 +371,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#26ff00'>HMD FULL</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [2,0]";
+                statement="this setUserMFDValue [2,0]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -383,7 +383,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#ffff00'>HMD DECLUTTER</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [2,1]";
+                statement="this setUserMFDValue [2,1]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -395,7 +395,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#00ff00'>HMD GREEN</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [3,0];this SetUserMFDvalue [4,1];this SetUserMFDvalue [5,0];";
+                statement="this setUserMFDValue [3,0];this setUserMFDValue [4,1];this setUserMFDValue [5,0];";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -407,7 +407,7 @@ class CfgVehicles {
             {
                 displayName="<t color='#ffff00'>HMD YELLOW</t>";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [3,1];this SetUserMFDvalue [4,0.65];this SetUserMFDvalue [5,0];";
+                statement="this setUserMFDValue [3,1];this setUserMFDValue [4,0.65];this setUserMFDValue [5,0];";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -419,7 +419,7 @@ class CfgVehicles {
             {
                 displayName="HMD BRT HIGH";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [6,0.5]";
+                statement="this setUserMFDValue [6,0.5]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -431,7 +431,7 @@ class CfgVehicles {
             {
                 displayName="HMD BRT MED";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [6,0.2]";
+                statement="this setUserMFDValue [6,0.2]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;
@@ -443,7 +443,7 @@ class CfgVehicles {
             {
                 displayName="HMD BRT LOW";
                 condition="(player in [driver this, this turretUnit [0]]) && (alive this)";
-                statement="this SetUserMFDvalue [6,0.05]";
+                statement="this setUserMFDValue [6,0.05]";
                 position="pilotcontrol";
                 radius=20;
                 onlyforplayer=1;

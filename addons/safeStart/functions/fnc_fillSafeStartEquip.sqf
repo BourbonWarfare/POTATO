@@ -88,21 +88,23 @@ private _flashLightTestHash = createHashMap;
     _gearArray = _gearArray arrayIntersect _gearArray;
     {
         _equipmentCheck getOrDefaultCall [_x, {
-            if (getText (_cfgMagazines >> _x >> QACEGVAR(explosives,setupObject)) != "") exitWith {
-                _explosives pushBackUnique _x;
-                0
-            };
-            private _cfgPath = _cfgWeapons >> _x;
-            if (!isClass _cfgPath) then {continue};
-            if ("NVG" in (getText (_cfgPath >> "simulation"))) exitWith {
-                _nvgs pushBackUnique _x;
-                1
-            };
-            if (!(_x in _flashLights) && {_flashLightTestHash getOrDefaultCall [_x, {[_cfgPath] call _fnc_isFlashlight}, true]}) exitWith {
-                _flashLights pushBackUnique _x;
-                2
-            };
-            -1
+            call {
+                if (getText (_cfgMagazines >> _x >> QACEGVAR(explosives,setupObject)) != "") exitWith {
+                    _explosives pushBackUnique _x;
+                    0
+                };
+                private _cfgPath = _cfgWeapons >> _x;
+                if (!isClass _cfgPath) then {continue};
+                if ("NVG" in (getText (_cfgPath >> "simulation"))) exitWith {
+                    _nvgs pushBackUnique _x;
+                    1
+                };
+                if (!(_x in _flashLights) && {_flashLightTestHash getOrDefaultCall [_x, {[_cfgPath] call _fnc_isFlashlight}, true]}) exitWith {
+                    _flashLights pushBackUnique _x;
+                    2
+                };
+                -1
+            }
         }, true];
     } forEach _gearArray;
     _unitHash set [toLowerANSI configName _x, _gearArray];

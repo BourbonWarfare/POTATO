@@ -4,7 +4,7 @@
  * Should only be called from events
  *
  * Arguments:
- * 1: List index <NUMBER>
+ * 0: Is Single Click <BOOL>
  *
  * Return Value:
  * Nothing
