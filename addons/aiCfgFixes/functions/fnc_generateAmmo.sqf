@@ -1,6 +1,7 @@
 /*
- * Author: Dani (TCVM)
- * Generates default config data for all ammo in the mod pack
+ * Author: tcvm
+ * Pulls classes and some inheritance information for classes that need
+ * configuration
  *
  * Arguments:
  * None
@@ -9,8 +10,8 @@
  * None
  *
  * Example:
- * [[], ["potato_bullet", "rhs_", "hlc_", "vn_", "hafm"]] call potato_aiCfgFixes_fnc_generateAmmo
- * [["rhs_", "hlc_", "vn_", "hafm"], ["potato_bullet"]] call potato_aiCfgFixes_fnc_generateAmmo
+ * ["rhs_.*", "a3_.*"] call compileScript ["\z\potato\addons\aiCfgFixes\functions\fnc_generateAmmo.sqf"];
+ * ["cup_.*"] call compileScript ["\z\potato\addons\aiCfgFixes\functions\fnc_generateAmmo.sqf"];
  *
  * Public: Yes
  */
@@ -19,20 +20,18 @@
 
 diag_log text "Generating...";
 
-params [["_filterAllow", []], ["_filterBlock", []]];
-_filterAllow = _filterAllow apply { toLower _x };
-_filterBlock = _filterBlock apply { toLower _x };
+params [["_filterAllow", ""], ["_filterBlock", ""]];
+private _requiredAddons = [];
+private _cfgAmmo = configFile >> "CfgAmmo";
 private _fnc_filter = {
     params ["_class"];
-    _class = toLower _class;
-    private _ret = (_filterAllow isEqualTo []);
-    {
-        if ((_class find _x) == 0) exitWith { _ret = true; };
-    } forEach _filterAllow;
-    {
-        if ((_class find _x) == 0) exitWith { _ret = false; };
-    } forEach _filterBlock;
-    _ret
+    private _addonList = configSourceAddonList _class;
+    if (_addonList select {_x regexMatch _filterBlock} isNotEqualTo []) exitWith {false};
+    if (_addonList select {_x regexMatch _filterAllow} isNotEqualTo []) exitWith {
+        _requiredAddons pushBackUnique _addonList#0;
+        true
+    };
+    false
 };
 
 private _ammoToGenerate = [];
@@ -40,7 +39,7 @@ private _baseClasses = [];
 {
     // _x = ammo_config
     if (((toLower configName _x) find "potato_bullet") == 0) then { continue; };
-    if (!([toLower configName _x] call _fnc_filter)) then { continue; };
+    if (!([_x] call _fnc_filter)) then { continue; };
     if ((configProperties[_x, SEARCH_CONFIG, false]) isNotEqualTo []) then {
         private _inherited = inheritsFrom(_x);
         private _prevInherited = [];
@@ -54,7 +53,7 @@ private _baseClasses = [];
         };
         _ammoToGenerate append _prevInherited;
     };
-} forEach configProperties [configFile >> "CfgAmmo", "isClass _x"];
+} forEach configProperties [_cfgAmmo, "isClass _x"];
 
 diag_log text "Reversing...";
 reverse _ammoToGenerate;
@@ -86,7 +85,7 @@ private _retAmmo = [];
             private _currentAmmo = _x;
             {
                 if (count configProperties[_currentAmmo, "configName(_x) isEqualTo 'potato_aiCfgFixes_macroUsed'", false] <= 0) then {
-                    _newData pushBack [configName(_x), str(getNumber(_x))];
+                    //_newData pushBack [configName(_x), str(getNumber(_x))];
                 } else {
                     private _macro = getText(configProperties[_currentAmmo, "configName(_x) isEqualTo 'potato_aiCfgFixes_macroUsed'", false] select 0);
                     _newData pushBack [configName(_x), _macro];
@@ -108,24 +107,26 @@ private _setAiUsageFlags = {
     private _setUsageFlags = {
         params["_retAmmo", "_ammo", "_flags", ["_extra", []]];
 
-        if (!([toLower _ammo] call _fnc_filter)) exitWith { _retAmmo };
+        if (!([_cfgAmmo >> _ammo] call _fnc_filter)) exitWith { _retAmmo };
 
-        private _ammoUsageFlags = ['"'];
+        private _ammoUsageFlags = [];
         {
             _ammoUsageFlags pushBack str(_x);
             if (_foreachindex != (count _flags) - 1) then {
                 _ammoUsageFlags pushBack " + ";
             };
         } forEach _flags;
-        _ammoUsageFlags pushBack ['"'];
         _ammoUsageFlags = _ammoUsageFlags joinString "";
         private _pos = _retAmmo findIf { ((_x select 0) select 1) isEqualTo _ammo };
         if (_pos < 0) then {
-            if ((_retAmmo findIf {((_x select 0) select 1) isEqualTo configName(inheritsFrom(configFile >> "CfgAmmo" >> _ammo)) }) < 0) then {
-                _retAmmo pushBack [[inheritsFrom(configFile >> "CfgAmmo" >> _ammo), configName(inheritsFrom(configFile >> "CfgAmmo" >> _ammo))], []];
+            if ((_retAmmo findIf {((_x select 0) select 1) isEqualTo configName(inheritsFrom(_cfgAmmo >> _ammo)) }) < 0) then {
+                _retAmmo pushBack [[inheritsFrom(_cfgAmmo >> _ammo), configName(inheritsFrom(_cfgAmmo >> _ammo))], []];
             };
-            _retAmmo pushBack [[configFile >> "CfgAmmo" >> _ammo, _ammo], []];
+            _retAmmo pushBack [[_cfgAmmo >> _ammo, _ammo], []];
             _pos = (count _retAmmo) - 1;
+        };
+        if (256 in _flags) then {
+            ((_retAmmo select _pos) select 1) pushBack ["airLock", "1"];
         };
 
         ((_retAmmo select _pos) select 1) pushBack ["aiAmmoUsageFlags", _ammoUsageFlags];
@@ -141,6 +142,9 @@ private _setAiUsageFlags = {
     _retAmmo = [_retAmmo, "potato_aiCfgFixes_he_rocket",    [64, 128, 512],         [["cost", "100"]]] call _setUsageFlags;
     _retAmmo = [_retAmmo, "CUP_R_70mm_Hydra_HE",            [64, 128, 512],         [["cost", "100"]]] call _setUsageFlags;
     _retAmmo = [_retAmmo, "rhs_rpg26_rocket",               [64, 128, 256, 512],    [["cost", "50"]]] call _setUsageFlags;
+
+    _retAmmo = [_retAmmo, "gm_rocket_40mm_HEAT_pg7v",       [64, 128, 512],         [["cost", "50"]]] call _setUsageFlags;
+    _retAmmo = [_retAmmo, "gm_rocket_40mm_HEAT_pg7vl",      [64, 128, 512],         [["cost", "50"]]] call _setUsageFlags;
 
     _retAmmo = [_retAmmo, "CUP_R_SMAW_HEDP_N",              [64, 128, 256, 512],    [["cost", "50"]]] call _setUsageFlags;
     _retAmmo = [_retAmmo, "CUP_R_RPG18_AT",                 [64, 128, 256, 512],    [["cost", "50"]]] call _setUsageFlags;
@@ -179,6 +183,7 @@ diag_log text "Printing modified classes...";
     if ((count _printValues) > 0) then {
         _classText = _classText + _inherit + " {" + LINE_BREAK;
         {
+            diag_log formatText ["[%1][%2]", _x#0, _x#1];
             _classText = _classText + CFG_CLASS_DATA((_x select 0),(_x select 1));
         } forEach _printValues;
         _classText = _classText + INDENT + "}";
@@ -187,6 +192,7 @@ diag_log text "Printing modified classes...";
 } forEach _retAmmo;
 
 _finalStr = _finalStr + CFG_FOOTER;
+_finalStr = _finalStr + str _requiredAddons;
 
 copyToClipboard _finalStr;
 diag_log text "Done Generating CfgAmmo";

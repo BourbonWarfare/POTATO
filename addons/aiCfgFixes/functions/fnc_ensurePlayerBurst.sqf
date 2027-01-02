@@ -1,5 +1,5 @@
 /*
- * Author: Dani (TCVM)
+ * Author: tcvm
  * Ensures that the burst value of a weapons firemode is properly defined and log it if it breaks the test
  * I.E if a firemode has a burst = "3 + random 3" and it is shown to the player, this will log to rpt
  *
@@ -10,7 +10,7 @@
  * None
  *
  * Example:
- * [] call potato_aiCfgFixes_fnc_ensurePlayerBurst;
+ * [] call compileScript ["\z\potato\addons\aiCfgFixes\functions\fnc_ensurePlayerBurst.sqf"];
  *
  * Public: Yes
  */
