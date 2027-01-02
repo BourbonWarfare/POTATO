@@ -15,7 +15,7 @@ class CfgPatches {
     };
 };
 
-class Mode_SemiAuto;
+/*class Mode_SemiAuto;
 class Mode_Burst;
 class Mode_FullAuto;
 class CfgWeapons {
@@ -23,7 +23,7 @@ class CfgWeapons {
     class cup_vlmg_m134_veh: mgun {
         class lowrof: Mode_FullAuto {
             class standardsound {
-                // JSRS uses 
+                // JSRS uses
                 // soundsetshot[] = {"jsrs_m134_shot_soundset","jsrs_5x56mm_reverb_soundset"};
                 // but you cannot hear at range?? Just revert back to cup's
                 // soundSetShot[] = {"CUP_M134_Shot_SoundSet","CUP_mmg1_Tail_SoundSet"};
@@ -42,7 +42,7 @@ class CfgWeapons {
             class basesoundmodetype;
             class standardsound: basesoundmodetype {
                 // soundsetshot[] = {"jsrs_m4_shot_soundset","jsrs_5x56mm_reverb_soundset"};
-                // JSRSTODO: now soundsetshot[] = {"jsrs_2025_m4a1_shot_soundset","jsrs_2025_tailsystem_556mm_rifle_soundset"}; 
+                // JSRSTODO: now soundsetshot[] = {"jsrs_2025_m4a1_shot_soundset","jsrs_2025_tailsystem_556mm_rifle_soundset"};
                 // pretty sure we can remove
             };
             class silencedsound: basesoundmodetype {
@@ -63,7 +63,7 @@ class CfgWeapons {
             };
         };
     };
-    
+
     class CUP_arifle_RPK74;
     class CUP_arifle_RPK74_45: CUP_arifle_RPK74 {
         class FullAuto: Mode_FullAuto {
@@ -91,4 +91,4 @@ class CfgWeapons {
             };
         };
     };
-};
+};*/
