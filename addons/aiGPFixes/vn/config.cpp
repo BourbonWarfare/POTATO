@@ -39,10 +39,10 @@ class CfgWeapons {
             UGL_AI_DISPERSION_VN(Single,Single);
         };
         class vn_m4956_22mm_gl_muzzle: vn_22mm_gl_muzzle {
-            UGL_AI_DISPERSION_VN(Sinlge,Single);
+            UGL_AI_DISPERSION_VN(Single,Single);
         };
         class vn_sks_22mm_gl_muzzle: vn_22mm_gl_muzzle {
-            UGL_AI_DISPERSION_VN(Sinlge,Single);
+            UGL_AI_DISPERSION_VN(Single,Single);
         };
         class vn_m79_muzzle: vn_ugl {
             UGL_AI_DISPERSION_VN(Single,Single);
@@ -54,10 +54,10 @@ class CfgWeapons {
             UGL_AI_DISPERSION_VN(Single,Mode_SemiAuto);
         };
         class vn_m1_garand_22mm_gl_muzzle: vn_sks_22mm_gl_muzzle {
-            UGL_AI_DISPERSION_VN(Sinlge,Single);
+            UGL_AI_DISPERSION_VN(Single,Single);
         };
         class vn_l1a1_22mm_gl_muzzle: vn_m1_garand_22mm_gl_muzzle {
-            UGL_AI_DISPERSION_VN(Sinlge,Single);
+            UGL_AI_DISPERSION_VN(Single,Single);
         };
         class vn_m1903_22mm_gl_muzzle: vn_22mm_gl_muzzle {
             UGL_AI_DISPERSION_VN(Single,Single);

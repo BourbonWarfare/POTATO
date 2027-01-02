@@ -40,6 +40,14 @@ if !(_unit diarySubjectExists QGVAR(resupply)) then {
 };
 
 private _title = "Resupply Boxes";
+switch (_diaryType) do {
+    case LOADOUT_DIARY_TYPE_VEHICLE: {
+        _title = "Vehicle Infantry Resupply";
+    };
+    case LOADOUT_DIARY_TYPE_BOXOFBOX: {
+        _title = "Resupply Box Heiarchy";
+    };
+};
 // find existing page
 private _diaryEntries = _unit allDiaryRecords QGVAR(resupply);
 private _recordIdx = -1;
