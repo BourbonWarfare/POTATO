@@ -64,6 +64,12 @@ if (hasInterface) then {
           };
           _returnValue // don't use exitWith in eh
     }];
+
+    ["potato_notify", {
+        params ["_message"];
+        hint _message;
+        systemChat _message;
+    }] call CBA_fnc_addEventHandler;
 };
 
 ["potato_adminMsg", {
